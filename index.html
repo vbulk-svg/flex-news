@@ -15,7 +15,6 @@
     --muted: #63677e;
     --rule: #dde3f5;
 
-    /* Палитра */
     --c1: #FC6732;
     --c2: #6044C4;
     --c3: #7C9AFC;
@@ -275,6 +274,9 @@
     padding-bottom: 5px;
     border-bottom: 1px solid var(--c3);
     color: var(--c2);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
   }
   .company-row { padding: 9px 0; border-top: 1px solid #eef1fa; }
   .company-row:first-of-type { border-top: none; }
@@ -346,6 +348,8 @@
 </main>
 
 <script>
+let ARCHIVE = [];
+
 function esc(s) {
   return String(s || "").replace(/[&<>"']/g, c => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -383,7 +387,7 @@ function renderKpis(d) {
     <div class="kpi"><div class="num">${d.fresh_total ?? 0}</div><div class="label">Новостей за неделю</div></div>
     <div class="kpi"><div class="num">${s.market_fresh ?? 0}</div><div class="label">Рынок</div></div>
     <div class="kpi"><div class="num">${s.competitor_fresh ?? 0}</div><div class="label">Конкуренты</div></div>
-    <div class="kpi"><div class="num">${s.companies_with_news ?? 0}</div><div class="label">Компаний в новостях</div></div>
+    <div class="kpi"><div class="num">${d.archive_total ?? ARCHIVE.length}</div><div class="label">Архив конкурентов (30 дн.)</div></div>
   `;
 }
 
@@ -467,14 +471,12 @@ function renderMarket(d) {
   document.getElementById("tab-market").innerHTML = html;
 }
 
-function renderCompetitors(d) {
-  const items = (d.items || []).filter(x => x.category === "competitor");
-  const fresh = items.filter(x => x.is_fresh);
-  const dig = d.digest || {};
-  let html = summaryBlock("Обзор активности конкурентов", dig.competitor_summary, dig.competitor_bullets);
-
+function renderArchiveBlock(items) {
+  if (!items.length) {
+    return '<div class="empty">Архив за 30 дней пока пуст — заполнится при следующих запусках</div>';
+  }
   const grouped = {};
-  for (const it of (fresh.length ? fresh : items)) {
+  for (const it of items) {
     const h = it.holding || "Другие";
     const c = it.company || it.source || "Компания";
     grouped[h] = grouped[h] || {};
@@ -482,15 +484,55 @@ function renderCompetitors(d) {
     grouped[h][c].push(it);
   }
 
+  let html = "";
   for (const [holding, comps] of Object.entries(grouped)) {
-    html += `<div class="holding-block"><div class="holding-title">${esc(holding)}</div>`;
+    const total = Object.values(comps).reduce((acc, arr) => acc + arr.length, 0);
+    html += `<div class="holding-block"><div class="holding-title"><span>${esc(holding)}</span><span class="company-fin">${total} публ.</span></div>`;
     for (const [company, list] of Object.entries(comps)) {
       html += `<div class="company-row"><div class="company-head"><span>${esc(company)}</span><span class="company-fin">${list.length} публ.</span></div>`;
-      html += list.slice(0, 4).map(cardHtml).join("");
+      html += list.slice(0, 15).map(cardHtml).join("");
       html += `</div>`;
     }
     html += `</div>`;
   }
+  return html;
+}
+
+function renderCompetitors(d) {
+  const items = (d.items || []).filter(x => x.category === "competitor");
+  const fresh = items.filter(x => x.is_fresh);
+  const dig = d.digest || {};
+  let html = summaryBlock("Обзор активности конкурентов за неделю", dig.competitor_summary, dig.competitor_bullets);
+
+  // Свежие за 7 дней
+  html += `<div class="section-head">Свежие новости конкурентов <small>7 дней</small></div>`;
+  const grouped = {};
+  for (const it of fresh) {
+    const h = it.holding || "Другие";
+    const c = it.company || it.source || "Компания";
+    grouped[h] = grouped[h] || {};
+    grouped[h][c] = grouped[h][c] || [];
+    grouped[h][c].push(it);
+  }
+
+  if (Object.keys(grouped).length) {
+    for (const [holding, comps] of Object.entries(grouped)) {
+      html += `<div class="holding-block"><div class="holding-title"><span>${esc(holding)}</span></div>`;
+      for (const [company, list] of Object.entries(comps)) {
+        html += `<div class="company-row"><div class="company-head"><span>${esc(company)}</span><span class="company-fin">${list.length} публ.</span></div>`;
+        html += list.slice(0, 5).map(cardHtml).join("");
+        html += `</div>`;
+      }
+      html += `</div>`;
+    }
+  } else {
+    html += '<div class="empty">За последние 7 дней новостей по конкурентам нет</div>';
+  }
+
+  // Архив за 30 дней
+  html += `<div class="section-head">Архив новостей по конкурентам <small>30 дней</small></div>`;
+  html += renderArchiveBlock(ARCHIVE);
+
   document.getElementById("tab-competitors").innerHTML = html;
 }
 
@@ -514,7 +556,7 @@ function renderTable(d) {
   }).join("");
 
   document.getElementById("tab-table").innerHTML = `
-    <div class="section-head">Финансовые показатели конкурентов <small>млн ₽ · автообновление</small></div>
+    <div class="section-head">Финансовые показатели конкурентов <small>млн ₽</small></div>
     <table>
       <thead>
         <tr>
@@ -542,9 +584,12 @@ document.querySelectorAll(".tab").forEach(btn => {
   });
 });
 
-fetch("news.json")
-  .then(r => r.json())
-  .then(data => {
+Promise.all([
+  fetch("news.json").then(r => r.json()),
+  fetch("archive.json").then(r => (r.ok ? r.json() : { items: [] })).catch(() => ({ items: [] }))
+])
+  .then(([data, arch]) => {
+    ARCHIVE = arch.items || [];
     document.getElementById("meta").innerHTML =
       `Выпуск: <strong>${esc(data.period_from || "")} — ${esc(data.period_to || "")}</strong><br>Обновлено: ${esc(data.updated_human || "—")}`;
     renderKpis(data);
