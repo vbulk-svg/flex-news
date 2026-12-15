@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15T09:07:03.134878+00:00",
-  "updated_human": "15.12.2026 09:07 UTC",
+  "updated_at": "2026-12-15T09:14:14.017904+00:00",
+  "updated_human": "15.12.2026 09:14 UTC",
   "period_from": "08.12.2026",
   "period_to": "15.12.2026",
   "total": 18,
@@ -11,7 +11,7 @@
     "companies_with_news": 0
   },
   "digest": {
-    "executive_summary": "В Туркестанской области открыли завод пластиковой упаковки Check-point.kz В Туркестанской области открыли завод пластиковой упаковки В Туркестане открыли завод по производству пластиковой упаковки Check-point.kz В Туркестане открыли завод по производству пластиковой упаковки",
+    "executive_summary": "За отчетный период собрано 11 публикаций по рынку гибкой PE-упаковки и конкурентам. Основные темы: технологии и оборудование (6), общие новости отрасли (2), сырьё и материалы (2).",
     "bullets": [
       "В Туркестанской области открыли завод пластиковой упаковки - Check-point.kz (Отраслевые СМИ, 14.12.2026)",
       "Мешки для Казахстана на $40 млн: что надо знать о рынке упаковки (Отраслевые СМИ, 14.12.2026)",
@@ -20,13 +20,13 @@
       "В Туркестане ввели производство пластиковой упаковки — Тазабек CA (Отраслевые СМИ, 11.12.2026)"
     ],
     "ai_generated": false,
-    "model": ""
+    "model": "local-fallback"
   },
   "items": [
     {
       "title": "В Туркестанской области открыли завод пластиковой упаковки - Check-point.kz",
-      "summary": "В Туркестанской области открыли завод пластиковой упаковки Check-point.kz В Туркестанской области открыли завод пластиковой упаковки",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8yMTdtcklyYmU0dE1NOFBSMk1WMXRwdWgzQXlOaW13SnBtSzBfZVRIVUk1R21pVjR3OTJFdlpPYUY3V1VwRUNRZEdwYjVBMGdERzVNbFlB?oc=5",
+      "summary": "",
+      "link": "https://lh3.googleusercontent.com/-DR60l-K8vnyi99NZovm9HlXyZwQ85GMDxiwJWzoasZYCUrPuUM_P_4Rb7ei03j-0nRs0c4F=w16",
       "source": "Отраслевые СМИ",
       "published": "2026-12-14T16:43:54+00:00",
       "published_human": "14.12.2026",
@@ -70,8 +70,8 @@
     },
     {
       "title": "В Туркестане открыли завод по производству пластиковой упаковки - Check-point.kz",
-      "summary": "В Туркестане открыли завод по производству пластиковой упаковки Check-point.kz В Туркестане открыли завод по производству пластиковой упаковки",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9RcnJLMF9NVFdLX1h2WThpcllPWE16RTNRaG83cGRIWEREdUlKMUMxYVVPNHUtbjNnMnBMb3RTQXUyTWZyakJ6RVY3N0VTVWtXSm5pbHFn?oc=5",
+      "summary": "",
+      "link": "https://lh3.googleusercontent.com/-DR60l-K8vnyi99NZovm9HlXyZwQ85GMDxiwJWzoasZYCUrPuUM_P_4Rb7ei03j-0nRs0c4F=w16",
       "source": "Отраслевые СМИ",
       "published": "2026-12-11T16:21:32+00:00",
       "published_human": "11.12.2026",
@@ -129,11 +129,11 @@
       "ai_written": false
     },
     {
-      "title": "В Туркестане развивается производство отечественной упаковки",
+      "title": "В ТУРКЕСТАНЕ РАЗВИВАЕТСЯ ПРОИЗВОДСТВО ОТЕЧЕСТВЕННОЙ УПАКОВКИ",
       "summary": "",
       "link": "https://lh3.googleusercontent.com/-DR60l-K8vnyi99NZovm9HlXyZwQ85GMDxiwJWzoasZYCUrPuUM_P_4Rb7ei03j-0nRs0c4F=w16",
       "source": "Отраслевые СМИ",
-      "published": "2026-12-11T06:19:08+00:00",
+      "published": "2026-12-11T05:57:16+00:00",
       "published_human": "11.12.2026",
       "is_fresh": true,
       "category": "market",
@@ -235,8 +235,8 @@
     },
     {
       "title": "Как и из чего производят упаковку для товаров в Казахстане",
-      "summary": "If a network you use, including VPN networks, seems to be sending automated traffic to Google Search, you might get the message “Our systems have detected unusual traffic from your computer",
-      "link": "https://support.google.com/websearch/answer/86640",
+      "summary": "",
+      "link": "https://lh3.googleusercontent.com/-DR60l-K8vnyi99NZovm9HlXyZwQ85GMDxiwJWzoasZYCUrPuUM_P_4Rb7ei03j-0nRs0c4F=w16",
       "source": "Отраслевые СМИ",
       "published": "2026-11-22T08:00:00+00:00",
       "published_human": "22.11.2026",
@@ -280,8 +280,8 @@
     },
     {
       "title": "В Кыргызстане запрещают производство и продажу пластиковых пакетов",
-      "summary": "If a network you use, including VPN networks, seems to be sending automated traffic to Google Search, you might get the message “Our systems have detected unusual traffic from your computer",
-      "link": "https://support.google.com/websearch/answer/86640",
+      "summary": "",
+      "link": "https://lh3.googleusercontent.com/-DR60l-K8vnyi99NZovm9HlXyZwQ85GMDxiwJWzoasZYCUrPuUM_P_4Rb7ei03j-0nRs0c4F=w16",
       "source": "Отраслевые СМИ",
       "published": "2026-11-16T08:00:00+00:00",
       "published_human": "16.11.2026",
