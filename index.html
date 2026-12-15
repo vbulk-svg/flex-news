@@ -156,6 +156,7 @@
   .badge.competitor { background: var(--comp); }
   .badge.theme { background: #64748b; }
   .badge.fresh { background: var(--warn); }
+  .badge.ai { background: #4f46e5; }
 
   .holding-block {
     background: var(--card);
@@ -251,13 +252,14 @@ function cardHtml(it) {
     : '<span class="badge competitor">Конкурент</span>';
   const fresh = it.is_fresh ? '<span class="badge fresh">за 7 дней</span>' : '';
   const theme = it.theme ? `<span class="badge theme">${esc(it.theme)}</span>` : '';
+  const ai = it.ai_written ? '<span class="badge ai">AI-пересказ</span>' : '';
   const summary = it.summary ? `<div class="summary">${esc(it.summary)}</div>` : '';
   return `
     <div class="card">
       <h3><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a></h3>
       ${summary}
       <div class="meta">
-        ${badge} ${theme} ${fresh}
+        ${badge} ${theme} ${fresh} ${ai}
         <span>${esc(it.source)}</span>
         <span>${esc(it.published_human)}</span>
       </div>
@@ -277,8 +279,8 @@ function renderKpis(d) {
 function digestHeroHtml(d) {
   const dig = d.digest || {};
   const mark = dig.ai_generated
-    ? '<span class="ai-mark">AI-редактура</span>'
-    : '<span class="ai-mark off">без AI — добавьте LLM_API_KEY</span>';
+    ? `<span class="ai-mark">AI-редактура${dig.model ? ": " + esc(dig.model) : ""}</span>`
+    : '<span class="ai-mark off">без AI — проверьте LLM_API_KEY</span>';
   const bullets = (dig.bullets || []).length
     ? `<ul class="digest-bullets">${dig.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`
     : "";
