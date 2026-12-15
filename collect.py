@@ -14,8 +14,9 @@ import requests
 from bs4 import BeautifulSoup
 
 # ---------------- настройки ----------------
-MAX_AGE_DAYS = 30
-FRESH_DAYS = 7
+MAX_AGE_DAYS = 30          # сколько дней вообще собираем в news.json
+FRESH_DAYS = 7             # свежие новости для еженедельного дайджеста
+ARCHIVE_DAYS = 30          # архив новостей по конкурентам (ровно 30 дней)
 REQUEST_DELAY = 0.5
 MAX_ITEMS_PER_FEED = 25
 MAX_PAGE_FETCH = 45
@@ -29,7 +30,7 @@ HEADERS = {
     "Accept-Language": "ru-RU,ru;q=0.9,en;q=0.8",
 }
 
-# Российские отраслевые источники через Google News site: (прямых RSS у них нет)
+# Российские отраслевые источники через Google News site:
 INDUSTRY_SOURCES = [
     ("Unipack.ru", "site:unipack.ru гибкая упаковка OR пленка OR полиэтилен"),
     ("Полимеры & Пак", "site:polymerbranch.com гибкая упаковка OR полиэтилен"),
@@ -339,6 +340,55 @@ def enrich_leads(items):
     return items
 
 
+def update_competitor_archive(all_items):
+    """Ведёт archive.json по конкурентам ровно за 30 дней."""
+    archive_path = "archive.json"
+    archive_items = []
+    if os.path.exists(archive_path):
+        try:
+            with open(archive_path, "r", encoding="utf-8") as f:
+                old_arch = json.load(f)
+                archive_items = old_arch.get("items", [])
+        except Exception:
+            archive_items = []
+
+    new_comp_items = [x for x in all_items if x["category"] == "competitor"]
+    merged_arch = new_comp_items + archive_items
+
+    seen_links, seen_titles, final_arch = set(), set(), []
+    now = datetime.now(timezone.utc)
+    for it in sorted(merged_arch, key=lambda x: x.get("published", ""), reverse=True):
+        link = it.get("link", "")
+        nt = norm_text(it.get("title", ""))[:90]
+        if link and link in seen_links:
+            continue
+        if nt and nt in seen_titles:
+            continue
+        try:
+            dt = datetime.fromisoformat(it["published"])
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            if (now - dt).days > ARCHIVE_DAYS:
+                continue
+        except Exception:
+            pass
+        seen_links.add(link)
+        seen_titles.add(nt)
+        final_arch.append(it)
+
+    with open(archive_path, "w", encoding="utf-8") as f:
+        json.dump({
+            "updated_at": now.isoformat(),
+            "updated_human": now.strftime("%d.%m.%Y %H:%M UTC"),
+            "archive_days": ARCHIVE_DAYS,
+            "total": len(final_arch),
+            "items": final_arch,
+        }, f, ensure_ascii=False, indent=2)
+
+    print(f"[i] Архив по конкурентам (30 дней): {len(final_arch)} новостей")
+    return final_arch
+
+
 # ---------------- LLM (Groq) ----------------
 
 def clean_json_response(content: str):
@@ -456,22 +506,21 @@ def call_groq(prompt: str):
 # ---------------- Email ----------------
 
 def build_email_html(result, digest, top_competitors):
-    """Формирует красивый HTML-дайджест для письма."""
     market_items = [x for x in result["items"] if x["category"] == "market" and x["is_fresh"]][:7]
     comp_items = [x for x in result["items"] if x["category"] == "competitor" and x["is_fresh"]][:8]
 
     def card_html(it):
         badge = "Рынок" if it["category"] == "market" else "Конкурент"
-        color = "#0f4c81" if it["category"] == "market" else "#15803d"
+        color = "#6044C4" if it["category"] == "market" else "#FC6732"
         summary = f'<div style="font-size:13px;color:#333;margin:5px 0 9px;">{html.escape(it.get("summary", ""))}</div>' if it.get("summary") else ""
-        ai_mark = '<span style="display:inline-block;margin-left:6px;font-size:10px;font-weight:700;text-transform:uppercase;padding:2px 6px;background:#e0ecff;color:#0f4c81;">AI</span>' if it.get("ai_written") else ""
+        ai_mark = '<span style="display:inline-block;margin-left:6px;font-size:10px;font-weight:700;text-transform:uppercase;padding:2px 6px;background:#7C9AFC;color:#17162b;">AI</span>' if it.get("ai_written") else ""
         return f"""
-        <div style="background:#fff;border:1px solid #d9d4c9;padding:14px 16px;margin-bottom:10px;">
-          <h3 style="margin:0 0 6px;font-size:15px;line-height:1.38;font-weight:700;">
-            <a href="{html.escape(it['link'])}" style="color:#141414;text-decoration:none;">{html.escape(it['title'])}</a>
+        <div style="background:#fff;border:1px solid #dde3f5;border-left:3px solid #7C9AFC;padding:14px 16px;margin-bottom:10px;">
+          <h3 style="margin:0 0 6px;font-size:15px;line-height:1.4;font-weight:700;">
+            <a href="{html.escape(it['link'])}" style="color:#17162b;text-decoration:none;">{html.escape(it['title'])}</a>
           </h3>
           {summary}
-          <div style="font-size:11px;color:#5f6368;display:flex;gap:7px;flex-wrap:wrap;">
+          <div style="font-size:11px;color:#63677e;display:flex;gap:7px;flex-wrap:wrap;">
             <span style="display:inline-block;padding:1px 7px;font-size:10px;font-weight:700;text-transform:uppercase;color:#fff;background:{color};">{badge}</span>
             <span>{html.escape(it['source'])}</span>
             <span>{html.escape(it['published_human'])}</span>
@@ -490,8 +539,8 @@ def build_email_html(result, digest, top_competitors):
             continue
         top_rows += f"""
         <tr>
-          <td style="padding:7px 0;border-bottom:1px solid #efebe2;font-size:13px;">{html.escape(c['name'])}</td>
-          <td style="padding:7px 0;border-bottom:1px solid #efebe2;font-size:13px;text-align:right;">{rev:,.0f} млн ₽</td>
+          <td style="padding:7px 0;border-bottom:1px solid #eef1fa;font-size:13px;">{html.escape(c['name'])}</td>
+          <td style="padding:7px 0;border-bottom:1px solid #eef1fa;font-size:13px;text-align:right;">{rev:,.0f} млн ₽</td>
         </tr>
         """
 
@@ -503,49 +552,49 @@ def build_email_html(result, digest, top_competitors):
     comp_summary = html.escape(digest.get("competitor_summary", ""))
 
     ai_stamp = (
-        f'<span style="display:inline-block;margin-left:8px;font-size:10px;font-weight:700;text-transform:uppercase;padding:2px 7px;background:#e0ecff;color:#0f4c81;">AI · {html.escape(digest.get("model", "groq"))}</span>'
+        f'<span style="display:inline-block;margin-left:8px;font-size:10px;font-weight:700;text-transform:uppercase;padding:2px 7px;background:#6044C4;color:#ffffff;">AI · {html.escape(digest.get("model", "groq"))}</span>'
         if digest.get("ai_generated")
-        else '<span style="display:inline-block;margin-left:8px;font-size:10px;font-weight:700;text-transform:uppercase;padding:2px 7px;background:#fef3c7;color:#92400e;">без AI</span>'
+        else '<span style="display:inline-block;margin-left:8px;font-size:10px;font-weight:700;text-transform:uppercase;padding:2px 7px;background:#7C9AFC;color:#17162b;">без AI</span>'
     )
 
     return f"""<!DOCTYPE html>
 <html lang="ru">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#f7f5f0;font-family:Arial,Helvetica,sans-serif;color:#141414;">
+<body style="margin:0;padding:0;background:#f4f6fb;font-family:'Wix Madefor Display',Arial,Helvetica,sans-serif;color:#17162b;">
 <div style="max-width:680px;margin:0 auto;padding:20px 16px;">
-  <div style="text-align:center;border-bottom:3px double #141414;padding-bottom:10px;margin-bottom:16px;">
-    <div style="font-size:26px;font-weight:800;letter-spacing:-0.5px;">PE PACKAGING <span style="color:#b91c1c;">DIGEST</span></div>
-    <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#5f6368;margin-top:4px;">Мониторинг рынка гибкой упаковки и конкурентов</div>
-    <div style="font-size:11px;color:#5f6368;margin-top:6px;">Выпуск: {html.escape(result['period_from'])} — {html.escape(result['period_to'])}</div>
+  <div style="text-align:center;border-bottom:3px double #6044C4;padding-bottom:10px;margin-bottom:16px;">
+    <div style="font-size:26px;font-weight:800;letter-spacing:-0.5px;color:#6044C4;">PE PACKAGING <span style="color:#FC6732;">DIGEST</span></div>
+    <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#63677e;margin-top:4px;">Мониторинг рынка гибкой упаковки и конкурентов</div>
+    <div style="font-size:11px;color:#63677e;margin-top:6px;">Выпуск: {html.escape(result['period_from'])} — {html.escape(result['period_to'])}</div>
   </div>
 
-  <div style="background:#fff;border-left:5px solid #b91c1c;border-top:1px solid #d9d4c9;border-right:1px solid #d9d4c9;border-bottom:1px solid #d9d4c9;padding:18px 20px;margin-bottom:18px;">
-    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:#b91c1c;margin-bottom:6px;">Главное за неделю {ai_stamp}</div>
-    <p style="margin:0;font-size:20px;font-weight:700;line-height:1.35;font-family:Georgia,serif;">{lead}</p>
+  <div style="background:linear-gradient(90deg,rgba(124,154,252,0.16),#ffffff 65%);border-left:6px solid #FC6732;border-top:1px solid #dde3f5;border-right:1px solid #dde3f5;border-bottom:1px solid #dde3f5;padding:18px 20px;margin-bottom:18px;">
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:#FC6732;margin-bottom:6px;">Главное за неделю {ai_stamp}</div>
+    <p style="margin:0;font-size:20px;font-weight:700;line-height:1.38;">{lead}</p>
   </div>
 
-  <div style="background:#fff;border:1px solid #d9d4c9;padding:16px 18px;margin-bottom:16px;">
-    <div style="font-size:18px;font-weight:800;margin:0 0 8px;padding-bottom:5px;border-bottom:1px solid #141414;font-family:Georgia,serif;">Рынок и технологии</div>
+  <div style="background:#fff;border:1px solid #dde3f5;border-left:4px solid #6044C4;padding:16px 18px;margin-bottom:16px;">
+    <div style="font-size:18px;font-weight:800;margin:0 0 8px;padding-bottom:5px;border-bottom:2px solid #7C9AFC;color:#6044C4;">Рынок и технологии</div>
     <p style="font-size:14px;margin:0 0 8px;">{market_summary}</p>
     <ul style="margin:0;padding-left:18px;font-size:13px;">{market_bullets}</ul>
   </div>
   {market_cards}
 
-  <div style="background:#fff;border:1px solid #d9d4c9;padding:16px 18px;margin-bottom:16px;">
-    <div style="font-size:18px;font-weight:800;margin:0 0 8px;padding-bottom:5px;border-bottom:1px solid #141414;font-family:Georgia,serif;">Конкуренты</div>
+  <div style="background:#fff;border:1px solid #dde3f5;border-left:4px solid #6044C4;padding:16px 18px;margin-bottom:16px;">
+    <div style="font-size:18px;font-weight:800;margin:0 0 8px;padding-bottom:5px;border-bottom:2px solid #7C9AFC;color:#6044C4;">Конкуренты</div>
     <p style="font-size:14px;margin:0 0 8px;">{comp_summary}</p>
     <ul style="margin:0;padding-left:18px;font-size:13px;">{comp_bullets}</ul>
   </div>
   {comp_cards}
 
-  <div style="background:#fff;border:1px solid #d9d4c9;padding:16px 18px;margin-bottom:16px;">
-    <div style="font-size:16px;font-weight:800;margin:0 0 8px;padding-bottom:5px;border-bottom:1px solid #141414;font-family:Georgia,serif;">ТОП-5 по выручке</div>
+  <div style="background:#fff;border:1px solid #dde3f5;padding:16px 18px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:800;margin:0 0 8px;padding-bottom:5px;border-bottom:2px solid #7C9AFC;color:#6044C4;">ТОП-5 по выручке</div>
     <table style="width:100%;border-collapse:collapse;">{top_rows}</table>
   </div>
 
-  <div style="text-align:center;font-size:11px;color:#5f6368;margin-top:20px;">
+  <div style="text-align:center;font-size:11px;color:#63677e;margin-top:20px;">
     Сформировано автоматически · {html.escape(result['updated_human'])}<br>
-    <a href="https://vbulk-svg.github.io/flex-news/" style="color:#0f4c81;">Открыть полный дашборд</a>
+    <a href="https://vbulk-svg.github.io/flex-news/" style="color:#6044C4;">Открыть полный дашборд</a>
   </div>
 </div>
 </body>
@@ -619,6 +668,9 @@ def main():
     all_items = dedupe(all_items)
     all_items = enrich_leads(all_items)
 
+    # Архив новостей по конкурентам — ровно 30 дней
+    archive_items = update_competitor_archive(all_items)
+
     fresh = [x for x in all_items if x["is_fresh"]]
     fresh_market = [x for x in fresh if x["category"] == "market"][:16]
     fresh_comp = [x for x in fresh if x["category"] == "competitor"][:16]
@@ -690,6 +742,7 @@ def main():
         "period_from": week_ago.strftime("%d.%m.%Y"),
         "period_to": now.strftime("%d.%m.%Y"),
         "total": len(all_items), "fresh_total": len(fresh),
+        "archive_total": len(archive_items),
         "stats": {
             "market_fresh": len([x for x in fresh if x["category"] == "market"]),
             "competitor_fresh": len([x for x in fresh if x["category"] == "competitor"]),
@@ -703,12 +756,11 @@ def main():
     with open("news.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
 
-    # Отправка письма
     subject = f"PE Packaging Digest · {result['period_from']} — {result['period_to']}"
     html_body = build_email_html(result, digest_block, ranked)
     send_email(subject, html_body)
 
-    print(f"Готово. Всего: {len(all_items)}, свежих: {len(fresh)}, AI: {digest_block['ai_generated']}")
+    print(f"Готово. Всего: {len(all_items)}, свежих: {len(fresh)}, архив: {len(archive_items)}, AI: {digest_block['ai_generated']}")
 
 
 if __name__ == "__main__":
