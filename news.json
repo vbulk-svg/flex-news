@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-15T08:37:29.818134+00:00",
-  "updated_human": "15.12.2026 08:37 UTC",
+  "updated_at": "2026-12-15T08:48:46.686874+00:00",
+  "updated_human": "15.12.2026 08:48 UTC",
   "period_from": "08.12.2026",
   "period_to": "15.12.2026",
-  "total": 18,
-  "fresh_total": 11,
+  "total": 19,
+  "fresh_total": 12,
   "stats": {
-    "market_fresh": 11,
+    "market_fresh": 12,
     "competitor_fresh": 0,
     "companies_with_news": 0
   },
@@ -16,8 +16,8 @@
       "В Туркестанской области открыли завод пластиковой упаковки - Check-point.kz (Отраслевые СМИ, 14.12.2026)",
       "Мешки для Казахстана на $40 млн: что надо знать о рынке упаковки (Отраслевые СМИ, 14.12.2026)",
       "Российские ученые предложили новый способ переработки пластиковой упаковки (Отраслевые СМИ, 14.12.2026)",
-      "В Туркестане открыли завод по производству пластиковой упаковки - Check-point.kz (Отраслевые СМИ, 11.12.2026)",
-      "В Туркестане ввели производство пластиковой упаковки — Тазабек CA (Отраслевые СМИ, 11.12.2026)"
+      "гибкая полимерная упаковка (Unipack.ru, 13.12.2026)",
+      "В Туркестане открыли завод по производству пластиковой упаковки - Check-point.kz (Отраслевые СМИ, 11.12.2026)"
     ],
     "ai_generated": false,
     "model": ""
@@ -66,6 +66,21 @@
       "company": "",
       "holding": "",
       "query": "переработка полиэтилена упаковка",
+      "ai_written": false
+    },
+    {
+      "title": "гибкая полимерная упаковка",
+      "summary": "",
+      "link": "https://lh3.googleusercontent.com/-DR60l-K8vnyi99NZovm9HlXyZwQ85GMDxiwJWzoasZYCUrPuUM_P_4Rb7ei03j-0nRs0c4F=w16",
+      "source": "Unipack.ru",
+      "published": "2026-12-13T09:19:21+00:00",
+      "published_human": "13.12.2026",
+      "is_fresh": true,
+      "category": "market",
+      "theme": "Сырьё и материалы",
+      "company": "",
+      "holding": "",
+      "query": "site:unipack.ru гибкая упаковка OR пленка OR полиэтилен",
       "ai_written": false
     },
     {
@@ -129,11 +144,11 @@
       "ai_written": false
     },
     {
-      "title": "В Туркестане развивается производство отечественной упаковки",
+      "title": "В ТУРКЕСТАНЕ РАЗВИВАЕТСЯ ПРОИЗВОДСТВО ОТЕЧЕСТВЕННОЙ УПАКОВКИ",
       "summary": "",
       "link": "https://lh3.googleusercontent.com/-DR60l-K8vnyi99NZovm9HlXyZwQ85GMDxiwJWzoasZYCUrPuUM_P_4Rb7ei03j-0nRs0c4F=w16",
       "source": "Отраслевые СМИ",
-      "published": "2026-12-11T06:19:08+00:00",
+      "published": "2026-12-11T05:57:16+00:00",
       "published_human": "11.12.2026",
       "is_fresh": true,
       "category": "market",
