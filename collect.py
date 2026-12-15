@@ -161,20 +161,41 @@ def google_news_url(query: str) -> str:
 
 
 def resolve_url(url: str) -> str:
-    if not url or "news.google.com/rss/articles" not in url:
+    """Пытается извлечь прямой URL из редиректа Google News."""
+    if not url or "news.google.com" not in url:
         return url
     try:
-        r = requests.get(url, headers=HEADERS, timeout=7, allow_redirects=True)
+        # Прямой запрос с редиректами
+        r = requests.get(url, headers=HEADERS, timeout=10, allow_redirects=True)
         if "news.google.com" not in r.url:
             return r.url
-        m = re.search(r'data-n-au="([^"]+)"', r.text)
-        if m:
-            return html.unescape(m.group(1))
-        m = re.search(r'https?://(?!news\.google\.com)[^"\'<>\\]+', r.text)
+
+        # Если редирект не сработал, парсим HTML
+        soup = BeautifulSoup(r.text, "html.parser")
+
+        # Вариант 1: data-n-au
+        el = soup.find(attrs={"data-n-au": True})
+        if el:
+            return el["data-n-au"]
+
+        # Вариант 2: ссылка внутри тега article или c-wiz
+        for a in soup.find_all("a", href=True):
+            href = a["href"]
+            if href.startswith("http") and "google.com" not in href:
+                return href
+
+        # Вариант 3: мета-тег og:url
+        meta = soup.find("meta", attrs={"property": "og:url"})
+        if meta and meta.get("content"):
+            return meta["content"]
+
+        # Вариант 4: регулярка по тексту
+        m = re.search(r'https?://(?!news\.google\.com)[^"\'<>\\\s]+', r.text)
         if m:
             return html.unescape(m.group(0))
-    except Exception:
-        pass
+
+    except Exception as e:
+        print(f"[!] Ошибка resolve_url: {e}")
     return url
 
 
@@ -280,11 +301,12 @@ def fetch_feed(url, source_label, category, query="", company_name=None, holding
             if age_days > MAX_AGE_DAYS:
                 continue
 
+            raw_link = entry.get("link", "")
             items.append(
                 {
                     "title": title,
                     "summary": summary,
-                    "link": entry.get("link", ""),
+                    "link": raw_link,
                     "source": source_label,
                     "published": dt.isoformat(),
                     "published_human": dt.strftime("%d.%m.%Y"),
@@ -320,13 +342,15 @@ def dedupe(items):
 def enrich_leads(items):
     fetched = 0
     for it in items:
+        # Сначала чиним ссылку
+        if "news.google.com" in it["link"]:
+            it["link"] = resolve_url(it["link"])
+
         if it.get("summary"):
             continue
         if fetched >= MAX_PAGE_FETCH:
             break
-        url = resolve_url(it["link"])
-        it["link"] = url
-        lead = fetch_page_lead(url, it["title"])
+        lead = fetch_page_lead(it["link"], it["title"])
         if lead:
             it["summary"] = lead
         fetched += 1
@@ -354,44 +378,63 @@ def clean_json_response(content: str):
 
 
 def build_prompt(items):
-    payload_items = []
-    for i, it in enumerate(items[:LLM_MAX_ITEMS]):
-        payload_items.append(
+    market_items = [it for it in items if it["category"] == "market"]
+    comp_items = [it for it in items if it["category"] == "competitor"]
+
+    payload = {
+        "market": [
             {
                 "id": i,
                 "title": it["title"],
                 "lead": it.get("summary", ""),
                 "source": it["source"],
                 "date": it["published_human"],
-                "category": "рынок" if it["category"] == "market" else "конкурент",
+                "theme": it.get("theme", ""),
+            }
+            for i, it in enumerate(market_items[:15])
+        ],
+        "competitors": [
+            {
+                "id": i,
+                "title": it["title"],
+                "lead": it.get("summary", ""),
+                "source": it["source"],
+                "date": it["published_human"],
                 "company": it.get("company", ""),
                 "holding": it.get("holding", ""),
             }
-        )
-    return f"""Ты редактор отраслевого дайджеста по рынку многослойной гибкой упаковки из полиэтилена (PE) в России.
-На входе — список новостей за период (заголовок, возможный лид, источник, дата, категория, компания).
-Сформируй на русском языке строго JSON без Markdown:
+            for i, it in enumerate(comp_items[:15])
+        ],
+    }
+
+    return f"""Ты главный редактор делового журнала об упаковке. Сформируй структурированный дайджест на русском языке строго в формате JSON.
+
+На входе два блока новостей: рынок (market) и конкуренты (competitors).
+Верни JSON следующей структуры:
 {{
-  "executive_summary": "Связный текст дайджеста на 4-6 предложений: что главное произошло на рынке PE-упаковки и у конкурентов за неделю.",
-  "bullets": ["3-5 коротких тезисов по главным событиям"],
-  "items": [{{"id": 0, "summary": "2-3 предложения: что произошло, факты, значение для рынка или конкурентов"}}]
+  "market_summary": "Связный обзор рынка на 3-5 предложений. Только суть, факты, тренды. Без воды.",
+  "competitor_summary": "Связный обзор активности конкурентов на 3-5 предложений. Кто что сделал, кто как растет.",
+  "market_bullets": ["3-4 тезиса по рынку"],
+  "competitor_bullets": ["3-4 тезиса по конкурентам"],
+  "items": [{{"id": 0, "summary": "1-2 предложения: суть новости без повторения заголовка"}}]
 }}
+
 Правила:
 - НЕ придумывай цифры, даты, названия и факты, которых нет в заголовке или лиде.
 - Если данных мало — напиши 1-2 аккуратных предложения на основе заголовка, без домыслов.
 - НЕ дублируй заголовок дословно. Переформулируй суть.
-- Пиши деловым, ясным языком, без воды.
-- В items верни summary для каждого переданного id.
+- Пиши деловым, ясным языком.
+- В items верни summary для каждого переданного id (и для market, и для competitors).
 
 Новости:
-{json.dumps(payload_items, ensure_ascii=False)}
+{json.dumps(payload, ensure_ascii=False)}
 """
 
 
 def call_groq(prompt: str):
     api_key = (os.getenv("GROQ_API_KEY") or "").strip()
     if not api_key:
-        print("[i] GROQ_API_KEY не задан — AI-дайджест недоступен")
+        print("[i] GROQ_API_KEY не задан")
         return None, None
 
     url = "https://api.groq.com/openai/v1/chat/completions"
@@ -410,7 +453,7 @@ def call_groq(prompt: str):
                 "messages": [
                     {
                         "role": "system",
-                        "content": "Ты аккуратный отраслевой редактор. Отвечай только валидным JSON.",
+                        "content": "Ты главный редактор делового журнала. Отвечай только валидным JSON.",
                     },
                     {"role": "user", "content": prompt},
                 ],
@@ -435,39 +478,17 @@ def call_groq(prompt: str):
 
 
 def local_fallback_digest(items):
-    themes = {}
-    for it in items:
-        t = it.get("theme") or "Общие новости"
-        themes[t] = themes.get(t, 0) + 1
+    market = [x for x in items if x["category"] == "market"][:3]
+    comp = [x for x in items if x["category"] == "competitor"][:3]
 
-    top_themes = sorted(themes.items(), key=lambda x: x[1], reverse=True)[:3]
-    theme_str = ", ".join(f"{k.lower()} ({v})" for k, v in top_themes) if top_themes else "отраслевые события"
-
-    leads = []
-    for it in items:
-        if it.get("summary") and not is_same_as_title(it["summary"], it["title"]):
-            leads.append(it["summary"])
-        if len(leads) >= 4:
-            break
-
-    summary_parts = [
-        f"За отчетный период собрано {len(items)} публикаций по рынку гибкой PE-упаковки и конкурентам.",
-        f"Основные темы: {theme_str}.",
-    ]
-    if leads:
-        summary_parts.append("Ключевые сообщения: " + " ".join(leads[:2]))
-
-    bullets = []
-    for it in items[:5]:
-        if it.get("summary") and not is_same_as_title(it["summary"], it["title"]):
-            short = it["summary"][:160].rsplit(" ", 1)[0] + "…"
-            bullets.append(f"{it['title']} — {short}")
-        else:
-            bullets.append(f"{it['title']} ({it['source']}, {it['published_human']})")
+    market_text = " ".join(x["title"] for x in market) if market else "Новостей по рынку нет."
+    comp_text = " ".join(x["title"] for x in comp) if comp else "Новостей по конкурентам нет."
 
     return {
-        "executive_summary": " ".join(summary_parts),
-        "bullets": bullets,
+        "market_summary": market_text,
+        "competitor_summary": comp_text,
+        "market_bullets": [x["title"] for x in market],
+        "competitor_bullets": [x["title"] for x in comp],
         "ai_generated": False,
         "model": "local-fallback",
     }
@@ -535,8 +556,10 @@ def main():
                     it["ai_written"] = True
 
         digest_block = {
-            "executive_summary": str(llm_data.get("executive_summary", "")).strip(),
-            "bullets": [str(b).strip() for b in llm_data.get("bullets", []) if str(b).strip()],
+            "market_summary": str(llm_data.get("market_summary", "")).strip(),
+            "competitor_summary": str(llm_data.get("competitor_summary", "")).strip(),
+            "market_bullets": [str(b).strip() for b in llm_data.get("market_bullets", []) if str(b).strip()],
+            "competitor_bullets": [str(b).strip() for b in llm_data.get("competitor_bullets", []) if str(b).strip()],
             "ai_generated": True,
             "model": used_source or "",
         }
@@ -545,24 +568,24 @@ def main():
 
     ranked = []
     for c in flat:
-        rev = c.get("revenue_2024")
+        rev = c.get("revenue_2025")
         if rev is not None:
-            prev = c.get("revenue_2023")
-            growth = round((rev - prev) / prev * 100, 1) if prev else None
+            prev = c.get("revenue_2024")
+            growth = round((rev - prev) / prev * 100, 1) if prev and prev != 0 else None
             ranked.append(
                 {
                     "name": c["name"],
                     "holding": c["_holding"],
                     "inn": c.get("inn", ""),
-                    "revenue_2024": rev,
-                    "revenue_2023": prev,
+                    "revenue_2025": rev,
+                    "revenue_2024": prev,
                     "growth_pct": growth,
-                    "profit_2024": c.get("profit_2024"),
+                    "profit_2025": c.get("profit_2025"),
                     "okved": c.get("okved", ""),
                     "site": c.get("site", ""),
                 }
             )
-    ranked.sort(key=lambda x: x["revenue_2024"], reverse=True)
+    ranked.sort(key=lambda x: x["revenue_2025"], reverse=True)
 
     now = datetime.now(timezone.utc)
     week_ago = now - timedelta(days=FRESH_DAYS)
