@@ -15,7 +15,7 @@ MAX_AGE_DAYS = 30
 FRESH_DAYS = 7
 REQUEST_DELAY = 0.7
 MAX_ITEMS_PER_FEED = 25
-MAX_PAGE_FETCH = 35
+MAX_PAGE_FETCH = 40
 LLM_MAX_ITEMS = 25
 
 HEADERS = {
@@ -25,7 +25,6 @@ HEADERS = {
     )
 }
 
-# Надёжные запросы через Google News RSS (по конкретным сайтам и ключевым словам)
 INDUSTRY_SOURCES = [
     ("Packaging Strategies", "site:packagingstrategies.com flexible packaging"),
     ("Packaging Digest", "site:packagingdigest.com flexible packaging"),
@@ -51,7 +50,6 @@ INDUSTRY_KEYWORDS = [
     "barrier film packaging recycling",
 ]
 
-# Жёсткие правила для названий, которые совпадают с обычными словами
 GENERIC_COMPANY_RULES = {
     "Мир упаковки": {
         "require": r'(?i)(ООО\s*[«"]?Мир упаковки|mirupak\.ru|ИНН\s*2538079234|Мир упаковки[^.]{0,50}(компания|производств|завод|выручк|директор|фабрика))',
@@ -109,45 +107,13 @@ NOISE_RE = re.compile(
 )
 
 THEME_RULES = [
-    (
-        "Сырьё и материалы",
-        re.compile(
-            r"(полиэтилен|сырь|гранул|смол|BOPP|CPP|LDPE|HDPE|PE\b|полимер|компаунд|цен[аы] на|маржинальн)",
-            re.I,
-        ),
-    ),
-    (
-        "Экология и регулирование",
-        re.compile(
-            r"(рециклинг|переработк|эколог|запрет|регулир|РЭО|утилизац|сбор|пошлин|сертификац|стандарт|ISO|EPR|recycl|sustainab|regulation)",
-            re.I,
-        ),
-    ),
-    (
-        "Технологии и оборудование",
-        re.compile(
-            r"(экструз|ламинац|печат|флексограф|машин|лини[яи]|оборудован|технолог|завод|производств|модерниз|запуск)",
-            re.I,
-        ),
-    ),
-    (
-        "Рынок и финансы",
-        re.compile(
-            r"(выручк|прибыл|инвест|сделк|покупк|продаж|акци[яи]|кредит|банк|экспорт|импорт|рынок|дол[яи]|рост|снижен)",
-            re.I,
-        ),
-    ),
+    ("Сырьё и материалы", re.compile(r"(полиэтилен|сырь|гранул|смол|BOPP|CPP|LDPE|HDPE|PE\b|полимер|компаунд|цен[аы] на|маржинальн)", re.I)),
+    ("Экология и регулирование", re.compile(r"(рециклинг|переработк|эколог|запрет|регулир|РЭО|утилизац|сбор|пошлин|сертификац|стандарт|ISO|EPR|recycl|sustainab|regulation)", re.I)),
+    ("Технологии и оборудование", re.compile(r"(экструз|ламинац|печат|флексограф|машин|лини[яи]|оборудован|технолог|завод|производств|модерниз|запуск)", re.I)),
+    ("Рынок и финансы", re.compile(r"(выручк|прибыл|инвест|сделк|покупк|продаж|акци[яи]|кредит|банк|экспорт|импорт|рынок|дол[яи]|рост|снижен)", re.I)),
 ]
 
 TITLE_SUFFIX_RE = re.compile(r"\s+[-–—]\s+[^-–—]{2,40}$")
-
-DEFAULT_LLM_URL = "https://openrouter.ai/api/v1/chat/completions"
-DEFAULT_MODELS = [
-    "deepseek/deepseek-chat-v3-0324:free",
-    "meta-llama/llama-3.3-70b-instruct:free",
-    "google/gemma-3-27b-it:free",
-    "qwen/qwen-2.5-72b-instruct:free",
-]
 
 
 def clean_text(s: str) -> str:
@@ -174,7 +140,14 @@ def is_same_as_title(text: str, title: str) -> bool:
     nt, tt = norm_text(text), norm_text(title)
     if not nt or not tt:
         return True
-    return nt == tt or nt in tt or tt in nt
+    if nt == tt or nt in tt or tt in nt:
+        return True
+    # если совпадает больше 80% слов
+    tw = set(tt.split())
+    nw = set(nt.split())
+    if tw and nw and len(tw & nw) / len(tw) >= 0.8:
+        return True
+    return False
 
 
 def classify_theme(text: str) -> str:
@@ -223,9 +196,9 @@ def fetch_page_lead(url: str, title: str) -> str:
             tag = soup.find("meta", attrs={key: val})
             if tag and tag.get("content"):
                 candidates.append(tag["content"])
-        for p in soup.find_all("p")[:8]:
+        for p in soup.find_all("p")[:10]:
             txt = clean_text(p.get_text(" "))
-            if len(txt) >= 60:
+            if len(txt) >= 55:
                 candidates.append(txt)
         for c in candidates:
             c = clean_text(c)
@@ -252,7 +225,7 @@ def extract_summary(entry, title: str) -> str:
         s = re.sub(re.escape(title), "", s, flags=re.I).strip(" -–—|:")
     s = re.sub(r"https?://\S+", "", s).strip()
     s = re.sub(r"^(Источник|Source)\s*[:\-]?\s*", "", s, flags=re.I).strip()
-    if len(s) < 45 or is_same_as_title(s, title):
+    if len(s) < 40 or is_same_as_title(s, title):
         return ""
     return s[:320].rsplit(" ", 1)[0] + ("…" if len(s) > 320 else "")
 
@@ -381,22 +354,7 @@ def clean_json_response(content: str):
             return None
 
 
-def call_llm_digest(items):
-    api_key = (os.getenv("LLM_API_KEY") or "").strip()
-    if not api_key:
-        print("[i] LLM_API_KEY не задан — дайджест будет собран без AI")
-        return None, None
-
-    api_url = (os.getenv("LLM_API_URL") or DEFAULT_LLM_URL).strip()
-    env_model = (os.getenv("LLM_MODEL") or "").strip()
-
-    models_to_try = []
-    if env_model:
-        models_to_try.append(env_model)
-    for m in DEFAULT_MODELS:
-        if m not in models_to_try:
-            models_to_try.append(m)
-
+def build_prompt(items):
     payload_items = []
     for i, it in enumerate(items[:LLM_MAX_ITEMS]):
         payload_items.append(
@@ -411,9 +369,8 @@ def call_llm_digest(items):
                 "holding": it.get("holding", ""),
             }
         )
-
-    prompt = f"""Ты редактор отраслевого дайджеста по рынку многослойной гибкой упаковки из полиэтилена (PE) в России.
-На входе — список новостей за последний период (заголовок, возможный лид, источник, дата, категория, компания).
+    return f"""Ты редактор отраслевого дайджеста по рынку многослойной гибкой упаковки из полиэтилена (PE) в России.
+На входе — список новостей за период (заголовок, возможный лид, источник, дата, категория, компания).
 Сформируй на русском языке строго JSON без Markdown:
 {{
   "executive_summary": "Связный текст дайджеста на 4-6 предложений: что главное произошло на рынке PE-упаковки и у конкурентов за неделю.",
@@ -423,25 +380,28 @@ def call_llm_digest(items):
 Правила:
 - НЕ придумывай цифры, даты, названия и факты, которых нет в заголовке или лиде.
 - Если данных мало — напиши 1-2 аккуратных предложения на основе заголовка, без домыслов.
-- Пиши деловым, ясным языком, без воды и без повторения заголовка слово в слово.
+- НЕ дублируй заголовок дословно. Переформулируй суть.
+- Пиши деловым, ясным языком, без воды.
 - В items верни summary для каждого переданного id.
 
 Новости:
 {json.dumps(payload_items, ensure_ascii=False)}
 """
 
-    for model in models_to_try:
-        try:
-            print(f"[i] Запрос к LLM: {model}")
-            r = requests.post(
-                api_url,
-                headers={
-                    "Authorization": f"Bearer {api_key}",
-                    "Content-Type": "application/json",
-                    "HTTP-Referer": "https://github.com",
-                    "X-Title": "Flex Packaging Digest",
-                },
-                json={
+
+def call_github_models(prompt: str):
+    """Бесплатный встроенный GitHub Models через GITHUB_TOKEN."""
+    token = (os.getenv("GITHUB_TOKEN") or "").strip()
+    if not token:
+        return None, None
+
+    url = "https://models.github.ai/inference/chat/completions"
+    models = ["openai/gpt-4o-mini", "gpt-4o-mini", "openai/gpt-4o"]
+
+    for model in models:
+        for use_json_mode in (True, False):
+            try:
+                payload = {
                     "model": model,
                     "messages": [
                         {
@@ -451,23 +411,127 @@ def call_llm_digest(items):
                         {"role": "user", "content": prompt},
                     ],
                     "temperature": 0.2,
-                },
-                timeout=60,
-            )
-            if r.status_code != 200:
-                print(f"[!] LLM {model} HTTP {r.status_code}: {r.text[:250]}")
-                continue
-            body = r.json()
-            content = body["choices"][0]["message"]["content"]
-            parsed = clean_json_response(content)
-            if parsed and isinstance(parsed.get("items"), list):
-                print(f"[+] LLM ответил через модель: {model}")
-                return parsed, model
-            print(f"[!] LLM {model} вернула невалидный JSON")
-        except Exception as e:
-            print(f"[!] Ошибка LLM {model}: {e}")
+                }
+                if use_json_mode:
+                    payload["response_format"] = {"type": "json_object"}
+
+                print(f"[i] GitHub Models: {model} (json_mode={use_json_mode})")
+                r = requests.post(
+                    url,
+                    headers={
+                        "Authorization": f"Bearer {token}",
+                        "Content-Type": "application/json",
+                        "Accept": "application/vnd.github+json",
+                    },
+                    json=payload,
+                    timeout=60,
+                )
+                if r.status_code != 200:
+                    print(f"[!] GitHub Models {model} HTTP {r.status_code}: {r.text[:200]}")
+                    continue
+                content = r.json()["choices"][0]["message"]["content"]
+                parsed = clean_json_response(content)
+                if parsed and isinstance(parsed.get("items"), list):
+                    print(f"[+] GitHub Models ответил успешно: {model}")
+                    return parsed, f"github:{model}"
+            except Exception as e:
+                print(f"[!] Ошибка GitHub Models {model}: {e}")
 
     return None, None
+
+
+def call_openrouter(prompt: str):
+    """Запасной вариант, если пользователь сам добавит рабочий ключ OpenRouter."""
+    api_key = (os.getenv("LLM_API_KEY") or "").strip()
+    if not api_key:
+        return None, None
+    api_url = (os.getenv("LLM_API_URL") or "https://openrouter.ai/api/v1/chat/completions").strip()
+    model = (os.getenv("LLM_MODEL") or "openrouter/free").strip()
+
+    try:
+        print(f"[i] OpenRouter fallback: {model}")
+        r = requests.post(
+            api_url,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+                "HTTP-Referer": "https://github.com",
+                "X-Title": "Flex Packaging Digest",
+            },
+            json={
+                "model": model,
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": "Ты аккуратный отраслевой редактор. Отвечай только валидным JSON.",
+                    },
+                    {"role": "user", "content": prompt},
+                ],
+                "temperature": 0.2,
+            },
+            timeout=60,
+        )
+        if r.status_code != 200:
+            print(f"[!] OpenRouter {model} HTTP {r.status_code}: {r.text[:200]}")
+            return None, None
+        content = r.json()["choices"][0]["message"]["content"]
+        parsed = clean_json_response(content)
+        if parsed and isinstance(parsed.get("items"), list):
+            return parsed, f"openrouter:{model}"
+    except Exception as e:
+        print(f"[!] Ошибка OpenRouter: {e}")
+    return None, None
+
+
+def call_llm_digest(items):
+    prompt = build_prompt(items)
+    parsed, source = call_github_models(prompt)
+    if parsed:
+        return parsed, source
+    parsed, source = call_openrouter(prompt)
+    if parsed:
+        return parsed, source
+    return None, None
+
+
+def local_fallback_digest(items):
+    """Собирает осмысленный текст без AI, если все API недоступны."""
+    themes = {}
+    for it in items:
+        t = it.get("theme") or "Общие новости"
+        themes[t] = themes.get(t, 0) + 1
+
+    top_themes = sorted(themes.items(), key=lambda x: x[1], reverse=True)[:3]
+    theme_str = ", ".join(f"{k.lower()} ({v})" for k, v in top_themes) if top_themes else "отраслевые события"
+
+    leads = []
+    for it in items:
+        if it.get("summary") and not is_same_as_title(it["summary"], it["title"]):
+            leads.append(it["summary"])
+        if len(leads) >= 4:
+            break
+
+    summary_parts = [
+        f"За отчетный период собрано {len(items)} публикаций по рынку гибкой PE-упаковки и конкурентам.",
+        f"Основные темы: {theme_str}.",
+    ]
+    if leads:
+        summary_parts.append("Ключевые сообщения: " + " ".join(leads[:2]))
+
+    bullets = []
+    for it in items[:5]:
+        if it.get("summary") and not is_same_as_title(it["summary"], it["title"]):
+            short = it["summary"][:160].rsplit(" ", 1)[0] + "…"
+            bullets.append(f"{it['title']} — {short}")
+        else:
+            bullets.append(f"{it['title']} ({it['source']}, {it['published_human']})")
+
+    return {
+        "executive_summary": " ".join(summary_parts),
+        "bullets": bullets,
+        "ai_generated": False,
+        "model": "local-fallback",
+    }
 
 
 def main():
@@ -515,7 +579,7 @@ def main():
     fresh = [x for x in all_items if x["is_fresh"]]
     digest_source = fresh[:LLM_MAX_ITEMS] if fresh else all_items[:LLM_MAX_ITEMS]
 
-    llm_data, used_model = call_llm_digest(digest_source)
+    llm_data, used_source = call_llm_digest(digest_source)
 
     if llm_data:
         summary_map = {}
@@ -525,34 +589,19 @@ def main():
 
         for i, it in enumerate(digest_source):
             if i in summary_map:
-                it["summary"] = summary_map[i]
-                it["ai_written"] = True
+                s = summary_map[i]
+                if not is_same_as_title(s, it["title"]):
+                    it["summary"] = s
+                    it["ai_written"] = True
 
         digest_block = {
             "executive_summary": str(llm_data.get("executive_summary", "")).strip(),
             "bullets": [str(b).strip() for b in llm_data.get("bullets", []) if str(b).strip()],
             "ai_generated": True,
-            "model": used_model or "",
+            "model": used_source or "",
         }
     else:
-        leads = [x["summary"] for x in digest_source if x.get("summary")][:5]
-        if leads:
-            summary_text = " ".join(leads)
-        else:
-            summary_text = (
-                "Свежих новостей с полными описаниями за период не найдено. "
-                "Проверьте настройки LLM_API_KEY и доступность бесплатной модели в OpenRouter."
-            )
-        bullets = [
-            f"{x['title']} ({x['source']}, {x['published_human']})"
-            for x in digest_source[:5]
-        ]
-        digest_block = {
-            "executive_summary": summary_text,
-            "bullets": bullets,
-            "ai_generated": False,
-            "model": "",
-        }
+        digest_block = local_fallback_digest(digest_source)
 
     ranked = []
     for c in flat:
