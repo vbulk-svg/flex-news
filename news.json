@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-15T08:56:51.487102+00:00",
-  "updated_human": "15.12.2026 08:56 UTC",
+  "updated_at": "2026-12-15T09:03:10.649224+00:00",
+  "updated_human": "15.12.2026 09:03 UTC",
   "period_from": "08.12.2026",
   "period_to": "15.12.2026",
-  "total": 18,
-  "fresh_total": 11,
+  "total": 16,
+  "fresh_total": 10,
   "stats": {
-    "market_fresh": 11,
+    "market_fresh": 10,
     "competitor_fresh": 0,
     "companies_with_news": 0
   },
   "digest": {
-    "executive_summary": "В Туркестанской области открыли завод пластиковой упаковки Check-point.kz В Туркестанской области открыли завод пластиковой упаковки В Туркестане открыли завод по производству пластиковой упаковки Check-point.kz В Туркестане открыли завод по производству пластиковой упаковки If a network you use, including VPN networks, seems to be sending automated traffic to Google Search, you might get the message “Our systems have detected unusual traffic from your computer",
+    "executive_summary": "В Туркестанской области открыли завод пластиковой упаковки Check-point.kz В Туркестанской области открыли завод пластиковой упаковки В Туркестане открыли завод по производству пластиковой упаковки Check-point.kz В Туркестане открыли завод по производству пластиковой упаковки",
     "bullets": [
       "В Туркестанской области открыли завод пластиковой упаковки - Check-point.kz (Отраслевые СМИ, 14.12.2026)",
       "Мешки для Казахстана на $40 млн: что надо знать о рынке упаковки (Отраслевые СМИ, 14.12.2026)",
-      "Российские ученые предложили новый способ переработки пластиковой упаковки (Отраслевые СМИ, 14.12.2026)",
       "В Туркестане открыли завод по производству пластиковой упаковки - Check-point.kz (Отраслевые СМИ, 11.12.2026)",
-      "В Туркестане ввели производство пластиковой упаковки — Тазабек CA (Отраслевые СМИ, 11.12.2026)"
+      "В Туркестане ввели производство пластиковой упаковки — Тазабек CA (Отраслевые СМИ, 11.12.2026)",
+      "Российские ученые нашли способ перерабатывать пластиковые бутылки для повторного производства новой тары (Отраслевые СМИ, 11.12.2026)"
     ],
     "ai_generated": false,
     "model": ""
@@ -51,21 +51,6 @@
       "company": "",
       "holding": "",
       "query": "производство пластиковой упаковки",
-      "ai_written": false
-    },
-    {
-      "title": "Российские ученые предложили новый способ переработки пластиковой упаковки",
-      "summary": "",
-      "link": "https://lh3.googleusercontent.com/-DR60l-K8vnyi99NZovm9HlXyZwQ85GMDxiwJWzoasZYCUrPuUM_P_4Rb7ei03j-0nRs0c4F=w16",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-14T02:07:03+00:00",
-      "published_human": "14.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Экология и регулирование",
-      "company": "",
-      "holding": "",
-      "query": "переработка полиэтилена упаковка",
       "ai_written": false
     },
     {
@@ -115,8 +100,8 @@
     },
     {
       "title": "В Туркестане запустили завод по выпуску пищевой упаковки",
-      "summary": "If a network you use, including VPN networks, seems to be sending automated traffic to Google Search, you might get the message “Our systems have detected unusual traffic from your computer",
-      "link": "https://support.google.com/websearch/answer/86640",
+      "summary": "",
+      "link": "https://lh3.googleusercontent.com/-DR60l-K8vnyi99NZovm9HlXyZwQ85GMDxiwJWzoasZYCUrPuUM_P_4Rb7ei03j-0nRs0c4F=w16",
       "source": "Отраслевые СМИ",
       "published": "2026-12-11T07:36:00+00:00",
       "published_human": "11.12.2026",
@@ -261,21 +246,6 @@
       "company": "",
       "holding": "",
       "query": "полиэтиленовая пленка производство",
-      "ai_written": false
-    },
-    {
-      "title": "Пицца с ручкой и лоток под запайку: какие форматы задают тон в упаковке для HoReCa",
-      "summary": "",
-      "link": "https://lh3.googleusercontent.com/-DR60l-K8vnyi99NZovm9HlXyZwQ85GMDxiwJWzoasZYCUrPuUM_P_4Rb7ei03j-0nRs0c4F=w16",
-      "source": "RosUpack",
-      "published": "2026-11-16T08:00:00+00:00",
-      "published_human": "16.11.2026",
-      "is_fresh": false,
-      "category": "market",
-      "theme": "Общие новости отрасли",
-      "company": "",
-      "holding": "",
-      "query": "site:rosupack.com упаковка",
       "ai_written": false
     },
     {
