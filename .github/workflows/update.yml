@@ -11,7 +11,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -27,8 +27,8 @@ jobs:
       - name: Collect news
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          LLM_API_URL: ${{ vars.LLM_API_URL }}
-          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_API_URL: ${{ vars.LLM_API_URL || 'https://openrouter.ai/api/v1/chat/completions' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'deepseek/deepseek-chat-v3-0324:free' }}
         run: python collect.py
 
       - name: Commit and push
