@@ -7,15 +7,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f7f5f0;
+    --bg: #f4f6fb;
     --paper: #ffffff;
-    --ink: #141414;
-    --muted: #5f6368;
-    --rule: #d9d4c9;
-    --accent: #b91c1c;
-    --blue: #0f4c81;
-    --green: #15803d;
-    --amber: #a16207;
+    --ink: #17162b;
+    --muted: #63677e;
+    --rule: #dde3f5;
+
+    /* Новая палитра */
+    --c1: #FC6732; /* коралловый акцент */
+    --c2: #6044C4; /* глубокий фиолетовый */
+    --c3: #7C9AFC; /* нежно-голубой/перивинкл */
+
+    --blue: var(--c2);
+    --green: #FC6732;
+    --accent: var(--c1);
+    --amber: #7C9AFC;
   }
   * { box-sizing: border-box; }
   body {
@@ -27,7 +33,7 @@
   }
   header {
     background: var(--paper);
-    border-bottom: 3px double var(--ink);
+    border-bottom: 3px double var(--c2);
     padding: 20px 28px 14px;
   }
   .masthead {
@@ -45,8 +51,9 @@
     font-weight: 800;
     letter-spacing: -0.5px;
     line-height: 1.05;
+    color: var(--c2);
   }
-  .brand span { color: var(--accent); }
+  .brand span { color: var(--c1); }
   .tagline {
     font-size: 11px;
     text-transform: uppercase;
@@ -55,7 +62,20 @@
     margin-top: 4px;
   }
   .issue-meta { text-align: right; font-size: 12px; color: var(--muted); }
-  .issue-meta strong { color: var(--ink); }
+  .issue-meta strong { color: var(--c2); }
+  .print-btn {
+    margin-top: 6px;
+    padding: 5px 10px;
+    border: 1px solid var(--c2);
+    background: #fff;
+    color: var(--c2);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .print-btn:hover { background: var(--c2); color: #fff; }
 
   main { max-width: 1160px; margin: 0 auto; padding: 22px 28px 70px; }
 
@@ -68,14 +88,20 @@
   .kpi {
     background: var(--paper);
     border: 1px solid var(--rule);
+    border-top: 3px solid var(--c3);
     padding: 14px 16px;
     text-align: center;
   }
+  .kpi:nth-child(1) { border-top-color: var(--c1); }
+  .kpi:nth-child(2) { border-top-color: var(--c2); }
+  .kpi:nth-child(3) { border-top-color: var(--c1); }
+  .kpi:nth-child(4) { border-top-color: var(--c3); }
   .kpi .num {
     font-family: 'Playfair Display', serif;
     font-size: 30px;
     font-weight: 800;
     line-height: 1.1;
+    color: var(--c2);
   }
   .kpi .label {
     font-size: 10px;
@@ -88,7 +114,7 @@
   .tabs {
     display: flex;
     gap: 0;
-    border-bottom: 2px solid var(--ink);
+    border-bottom: 2px solid var(--c3);
     margin-bottom: 20px;
     flex-wrap: wrap;
   }
@@ -105,11 +131,12 @@
     border-bottom: 3px solid transparent;
     margin-bottom: -2px;
   }
-  .tab.active { color: var(--ink); border-bottom-color: var(--accent); }
+  .tab:hover { color: var(--c2); }
+  .tab.active { color: var(--c2); border-bottom-color: var(--c1); }
 
   .lead-box {
-    background: var(--paper);
-    border-left: 5px solid var(--accent);
+    background: linear-gradient(90deg, rgba(124,154,252,0.16), #ffffff 65%);
+    border-left: 6px solid var(--c1);
     border-top: 1px solid var(--rule);
     border-right: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
@@ -121,7 +148,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1.2px;
-    color: var(--accent);
+    color: var(--c1);
     margin-bottom: 6px;
   }
   .lead-text {
@@ -130,6 +157,7 @@
     font-weight: 600;
     line-height: 1.35;
     margin: 0;
+    color: var(--ink);
   }
   .ai-stamp {
     display: inline-block;
@@ -139,9 +167,13 @@
     font-weight: 700;
     text-transform: uppercase;
     padding: 2px 7px;
-    background: #e0ecff;
-    color: var(--blue);
+    background: var(--c2);
+    color: #fff;
     vertical-align: middle;
+  }
+  .ai-stamp.off {
+    background: var(--c3);
+    color: var(--ink);
   }
 
   .mag-grid {
@@ -158,7 +190,8 @@
     font-weight: 800;
     margin: 6px 0 12px;
     padding-bottom: 6px;
-    border-bottom: 1px solid var(--ink);
+    border-bottom: 2px solid var(--c3);
+    color: var(--c2);
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -174,20 +207,28 @@
   .summary-block {
     background: var(--paper);
     border: 1px solid var(--rule);
+    border-left: 4px solid var(--c2);
     padding: 16px 18px;
     margin-bottom: 16px;
   }
   .summary-text { font-size: 14.5px; margin: 0 0 10px; }
   .bullets { margin: 0; padding-left: 18px; font-size: 13.5px; }
   .bullets li { margin-bottom: 5px; }
+  .bullets li::marker { color: var(--c1); }
 
   .card {
     background: var(--paper);
     border: 1px solid var(--rule);
+    border-left: 3px solid transparent;
     padding: 14px 16px;
     margin-bottom: 10px;
+    transition: border-color .15s, box-shadow .15s;
   }
-  .card:hover { border-color: #b8b2a6; }
+  .card:hover {
+    border-color: var(--c3);
+    border-left-color: var(--c1);
+    box-shadow: 0 4px 14px rgba(96, 68, 196, 0.08);
+  }
   .card h3 {
     font-size: 15px;
     line-height: 1.38;
@@ -195,7 +236,7 @@
     font-weight: 700;
   }
   .card h3 a { color: var(--ink); text-decoration: none; }
-  .card h3 a:hover { color: var(--accent); text-decoration: underline; }
+  .card h3 a:hover { color: var(--c1); text-decoration: underline; }
   .card .summary { font-size: 13px; color: #333; margin: 5px 0 9px; }
   .meta {
     display: flex; gap: 7px; flex-wrap: wrap; align-items: center;
@@ -210,11 +251,11 @@
     letter-spacing: 0.4px;
     color: #fff;
   }
-  .pill.market { background: var(--blue); }
-  .pill.competitor { background: var(--green); }
-  .pill.theme { background: #6b7280; }
-  .pill.fresh { background: var(--amber); }
-  .pill.ai { background: #4f46e5; }
+  .pill.market { background: var(--c2); }
+  .pill.competitor { background: var(--c1); }
+  .pill.theme { background: #eef1fa; color: var(--c2); }
+  .pill.fresh { background: var(--c3); color: var(--ink); }
+  .pill.ai { background: var(--ink); color: var(--c3); }
 
   .holding-block {
     background: var(--paper);
@@ -228,15 +269,16 @@
     font-weight: 800;
     margin: 0 0 10px;
     padding-bottom: 5px;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: 1px solid var(--c3);
+    color: var(--c2);
   }
-  .company-row { padding: 9px 0; border-top: 1px solid #efebe2; }
+  .company-row { padding: 9px 0; border-top: 1px solid #eef1fa; }
   .company-row:first-of-type { border-top: none; }
   .company-head {
     display: flex; justify-content: space-between; gap: 8px;
     font-weight: 600; font-size: 14px;
   }
-  .company-fin { font-weight: 500; color: var(--muted); font-size: 12px; }
+  .company-fin { font-weight: 500; color: var(--c1); font-size: 12px; }
 
   table {
     width: 100%;
@@ -245,18 +287,18 @@
     border: 1px solid var(--rule);
     font-size: 13px;
   }
-  th, td { padding: 9px 10px; border-bottom: 1px solid #efebe2; text-align: left; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid #eef1fa; text-align: left; }
   th {
-    background: #f0ece3;
+    background: #eef1fa;
     font-size: 10.5px;
     text-transform: uppercase;
     letter-spacing: 0.6px;
-    color: var(--muted);
+    color: var(--c2);
     font-weight: 700;
   }
   .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .up { color: var(--green); font-weight: 700; }
-  .down { color: var(--accent); font-weight: 700; }
+  .up { color: #15803d; font-weight: 700; }
+  .down { color: var(--c1); font-weight: 700; }
   .empty { text-align: center; color: var(--muted); padding: 32px; font-style: italic; }
   .hidden { display: none; }
 
@@ -278,7 +320,7 @@
     </div>
     <div class="issue-meta">
       <div id="meta">Загрузка…</div>
-      <button onclick="window.print()" style="margin-top:6px; padding:5px 10px; border:1px solid #141414; background:#fff; font-size:11px; text-transform:uppercase; letter-spacing:0.5px; cursor:pointer;">Печать / PDF</button>
+      <button class="print-btn" onclick="window.print()">Печать / PDF</button>
     </div>
   </div>
 </header>
@@ -304,6 +346,11 @@ function esc(s) {
   return String(s || "").replace(/[&<>"']/g, c => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[c]));
+}
+
+function fmtNum(v) {
+  if (v === null || v === undefined || v === "" || isNaN(Number(v))) return "—";
+  return Number(v).toLocaleString("ru-RU");
 }
 
 function cardHtml(it) {
@@ -340,7 +387,7 @@ function leadHtml(d) {
   const dig = d.digest || {};
   const stamp = dig.ai_generated
     ? `<span class="ai-stamp">AI · ${esc(dig.model || "groq")}</span>`
-    : `<span class="ai-stamp" style="background:#fef3c7;color:#92400e;">без AI</span>`;
+    : `<span class="ai-stamp off">без AI</span>`;
   return `
     <div class="lead-box">
       <div class="lead-label">Главное за неделю ${stamp}</div>
@@ -371,7 +418,7 @@ function renderDigest(d) {
     <div class="company-row">
       <div class="company-head">
         <span>${esc(c.name)}</span>
-        <span class="company-fin">${Number(c.revenue_latest).toLocaleString("ru-RU")} млн ₽ (${c.revenue_year})</span>
+        <span class="company-fin">${fmtNum(c.revenue_latest)} млн ₽ (${esc(c.revenue_year || "—")})</span>
       </div>
     </div>`).join("");
 
@@ -448,17 +495,17 @@ function renderTable(d) {
   const trs = rows.map(c => {
     const g = c.growth_pct;
     const gClass = g == null ? "" : (g >= 0 ? "up" : "down");
-    const gText = g == null ? "—" : (g > 0 ? "+" : "") + g.toFixed(1) + "%";
+    const gText = g == null ? "—" : (g > 0 ? "+" : "") + Number(g).toFixed(1) + "%";
     return `
       <tr>
         <td>${esc(c.holding)}</td>
-        <td><strong>${esc(c.name)}</strong><br><small style="color:#5f6368">ИНН ${esc(c.inn)}</small></td>
-        <td class="num">${Number(c.revenue_latest).toLocaleString("ru-RU")}</td>
+        <td><strong>${esc(c.name)}</strong><br><small style="color:#63677e">ИНН ${esc(c.inn)}</small></td>
+        <td class="num">${fmtNum(c.revenue_latest)}</td>
         <td class="num">${esc(c.revenue_year || "—")}</td>
         <td class="num ${gClass}">${gText}</td>
-        <td class="num">${c.profit_latest != null ? Number(c.profit_latest).toLocaleString("ru-RU") : "—"}</td>
+        <td class="num">${fmtNum(c.profit_latest)}</td>
         <td>${esc(c.okved)}</td>
-        <td>${c.site ? `<a href="${esc(c.site)}" target="_blank" rel="noopener">сайт</a>` : "—"}</td>
+        <td>${c.site ? `<a href="${esc(c.site)}" target="_blank" rel="noopener" style="color:#6044C4;">сайт</a>` : "—"}</td>
       </tr>`;
   }).join("");
 
