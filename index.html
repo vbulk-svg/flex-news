@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мониторинг: гибкая упаковка PE</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --border: #e2e5ea;
+    --text: #1a1d23;
+    --muted: #6b7280;
+    --accent: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    position: sticky; top: 0; z-index: 10;
+  }
+  header h1 { margin: 0 0 6px; font-size: 20px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  main { max-width: 900px; margin: 0 auto; padding: 24px; }
+  .filters { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .search {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 15px; line-height: 1.4; }
+  .card h3 a { color: var(--text); text-decoration: none; }
+  .card h3 a:hover { color: var(--accent); }
+  .info {
+    display: flex; gap: 10px; align-items: center;
+    font-size: 12px; color: var(--muted); flex-wrap: wrap;
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    color: #fff;
+  }
+  .tag.market { background: #0ea5e9; }
+  .tag.competitor { background: #10b981; }
+  .empty { text-align: center; color: var(--muted); padding: 40px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Мониторинг: гибкая упаковка PE и конкуренты</h1>
+  <div class="meta" id="meta">Загрузка...</div>
+</header>
+<main>
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">Все</button>
+    <button class="filter-btn" data-filter="market">Рынок</button>
+    <button class="filter-btn" data-filter="competitor">Конкуренты</button>
+  </div>
+  <input class="search" type="search" placeholder="Поиск по заголовку..." id="search">
+  <div id="list"></div>
+</main>
+
+<script>
+let allItems = [];
+let currentFilter = "all";
+let currentQuery = "";
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function render() {
+  const list = document.getElementById("list");
+  const filtered = allItems.filter(it => {
+    if (currentFilter !== "all" && it.category !== currentFilter) return false;
+    if (currentQuery && !it.title.toLowerCase().includes(currentQuery.toLowerCase())) return false;
+    return true;
+  });
+
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty">Новостей нет</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(it => `
+    <div class="card">
+      <h3><a href="${it.link}" target="_blank" rel="noopener">${escapeHtml(it.title)}</a></h3>
+      <div class="info">
+        <span class="tag ${it.category}">${it.category === "market" ? "Рынок" : "Конкурент"}</span>
+        <span>${escapeHtml(it.source)}</span>
+        <span>${escapeHtml(it.published_human)}</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentFilter = btn.dataset.filter;
+    render();
+  });
+});
+
+document.getElementById("search").addEventListener("input", e => {
+  currentQuery = e.target.value;
+  render();
+});
+
+fetch("news.json")
+  .then(r => r.json())
+  .then(data => {
+    allItems = data.items || [];
+    document.getElementById("meta").textContent =
+      `Обновлено: ${data.updated_human || "—"} · Новостей: ${data.total ?? allItems.length}`;
+    render();
+  })
+  .catch(err => {
+    document.getElementById("meta").textContent = "Не удалось загрузить news.json";
+    document.getElementById("list").innerHTML =
+      `<div class="empty">Ошибка: ${err.message}</div>`;
+  });
+</script>
+</body>
+</html>
