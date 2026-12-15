@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Дайджест: гибкая упаковка PE и конкуренты</title>
+<title>Текстовый дайджест: гибкая упаковка PE и конкуренты</title>
 <style>
   :root {
     --bg: #f3f5f8;
@@ -22,7 +22,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.5;
+    line-height: 1.55;
   }
   header {
     background: var(--card);
@@ -40,7 +40,6 @@
   }
   h1 { margin: 0 0 6px; font-size: 22px; }
   .subtitle { color: var(--muted); font-size: 13px; }
-  .actions { display: flex; gap: 8px; }
   button {
     font: inherit;
     border: 1px solid var(--border);
@@ -49,12 +48,11 @@
     border-radius: 8px;
     cursor: pointer;
   }
-  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
   main { max-width: 1100px; margin: 0 auto; padding: 24px 28px 60px; }
 
   .kpis {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     gap: 12px;
     margin-bottom: 20px;
   }
@@ -77,6 +75,43 @@
     cursor: pointer;
   }
   .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .digest-hero {
+    background: #eef4ff;
+    border: 1px solid #c7d8fb;
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+  }
+  .digest-hero h2 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: #1e3a8a;
+  }
+  .digest-text {
+    font-size: 15px;
+    color: #1f2937;
+    white-space: pre-line;
+    margin-bottom: 12px;
+  }
+  .digest-bullets {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14px;
+    color: #1f2937;
+  }
+  .digest-bullets li { margin-bottom: 6px; }
+  .ai-mark {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1e40af;
+    vertical-align: middle;
+  }
+  .ai-mark.off { background: #fef3c7; color: #92400e; }
 
   .section-title {
     font-size: 16px;
@@ -104,7 +139,7 @@
   .card h3 { margin: 0 0 6px; font-size: 15px; line-height: 1.4; }
   .card h3 a { color: var(--text); text-decoration: none; }
   .card h3 a:hover { color: var(--accent); text-decoration: underline; }
-  .excerpt { font-size: 13px; color: #334155; margin: 6px 0 8px; }
+  .summary { font-size: 13.5px; color: #334155; margin: 6px 0 10px; }
   .meta {
     display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
     font-size: 12px; color: var(--muted);
@@ -162,15 +197,14 @@
   .num-cell { text-align: right; white-space: nowrap; }
   .up { color: #059669; }
   .down { color: #dc2626; }
-
   .empty { text-align: center; color: var(--muted); padding: 30px; }
   .hidden { display: none; }
 
   @media print {
-    header, .tabs, .actions, .kpis { display: none !important; }
+    header, .tabs { display: none !important; }
     body { background: #fff; }
     main { padding: 0; max-width: none; }
-    .card, .holding-block, .kpi { break-inside: avoid; border-color: #ccc; }
+    .card, .holding-block, .kpi, .digest-hero { break-inside: avoid; border-color: #ccc; }
     .tab-panel { display: block !important; }
   }
 </style>
@@ -179,12 +213,10 @@
 <header>
   <div class="header-row">
     <div>
-      <h1>Недельный дайджест: гибкая упаковка PE и конкуренты</h1>
+      <h1>Текстовый дайджест: гибкая упаковка PE и конкуренты</h1>
       <div class="subtitle" id="meta">Загрузка…</div>
     </div>
-    <div class="actions">
-      <button onclick="window.print()">Печать / PDF</button>
-    </div>
+    <div><button onclick="window.print()">Печать / PDF</button></div>
   </div>
 </header>
 
@@ -219,11 +251,11 @@ function cardHtml(it) {
     : '<span class="badge competitor">Конкурент</span>';
   const fresh = it.is_fresh ? '<span class="badge fresh">за 7 дней</span>' : '';
   const theme = it.theme ? `<span class="badge theme">${esc(it.theme)}</span>` : '';
-  const excerpt = it.excerpt ? `<div class="excerpt">${esc(it.excerpt)}</div>` : '';
+  const summary = it.summary ? `<div class="summary">${esc(it.summary)}</div>` : '';
   return `
     <div class="card">
       <h3><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a></h3>
-      ${excerpt}
+      ${summary}
       <div class="meta">
         ${badge} ${theme} ${fresh}
         <span>${esc(it.source)}</span>
@@ -242,10 +274,26 @@ function renderKpis(d) {
   `;
 }
 
+function digestHeroHtml(d) {
+  const dig = d.digest || {};
+  const mark = dig.ai_generated
+    ? '<span class="ai-mark">AI-редактура</span>'
+    : '<span class="ai-mark off">без AI — добавьте LLM_API_KEY</span>';
+  const bullets = (dig.bullets || []).length
+    ? `<ul class="digest-bullets">${dig.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`
+    : "";
+  return `
+    <div class="digest-hero">
+      <h2>Главное за неделю ${mark}</h2>
+      <div class="digest-text">${esc(dig.executive_summary || "Нет текста дайджеста")}</div>
+      ${bullets}
+    </div>`;
+}
+
 function renderDigest(d) {
-  const items = (d.items || []).filter(x => x.is_fresh);
-  const market = items.filter(x => x.category === "market").slice(0, 8);
-  const comp = items.filter(x => x.category === "competitor").slice(0, 10);
+  const fresh = (d.items || []).filter(x => x.is_fresh);
+  const market = fresh.filter(x => x.category === "market").slice(0, 8);
+  const comp = fresh.filter(x => x.category === "competitor").slice(0, 10);
 
   const topComp = (d.top_competitors || []).slice(0, 5).map(c => `
     <div class="company-item">
@@ -256,15 +304,16 @@ function renderDigest(d) {
     </div>`).join("");
 
   document.getElementById("tab-digest").innerHTML = `
+    ${digestHeroHtml(d)}
     <div class="digest-grid">
       <div>
-        <div class="section-title">Главное по рынку гибкой упаковки PE</div>
-        ${market.length ? market.map(cardHtml).join("") : '<div class="empty">За последние 7 дней новостей по рынку не найдено</div>'}
+        <div class="section-title">Рынок гибкой упаковки PE</div>
+        ${market.length ? market.map(cardHtml).join("") : '<div class="empty">За 7 дней новостей по рынку не найдено</div>'}
       </div>
       <div>
-        <div class="section-title">Активность конкурентов за неделю</div>
-        ${comp.length ? comp.map(cardHtml).join("") : '<div class="empty">За последние 7 дней упоминаний конкурентов не найдено</div>'}
-        <div class="section-title">ТОП-5 конкурентов по выручке 2024</div>
+        <div class="section-title">Конкуренты за неделю</div>
+        ${comp.length ? comp.map(cardHtml).join("") : '<div class="empty">За 7 дней упоминаний конкурентов не найдено</div>'}
+        <div class="section-title">ТОП-5 по выручке 2024</div>
         <div class="holding-block">${topComp}</div>
       </div>
     </div>
@@ -276,18 +325,17 @@ function renderMarket(d) {
   const fresh = items.filter(x => x.is_fresh);
   const old = items.filter(x => !x.is_fresh);
 
+  let html = digestHeroHtml(d);
   const byTheme = {};
   for (const it of fresh) {
     const t = it.theme || "Общие новости отрасли";
     (byTheme[t] = byTheme[t] || []).push(it);
   }
-
-  let html = "";
   for (const [theme, list] of Object.entries(byTheme)) {
     html += `<div class="section-title">${esc(theme)} (${list.length})</div>` + list.map(cardHtml).join("");
   }
   if (!fresh.length) {
-    html += `<div class="empty">Свежих новостей за 7 дней нет. Показаны за 30 дней ниже.</div>`;
+    html += `<div class="empty">Свежих новостей за 7 дней нет. Ниже — за 30 дней.</div>`;
   }
   if (old.length) {
     html += `<div class="section-title">Архив за 30 дней (${old.length})</div>` + old.slice(0, 30).map(cardHtml).join("");
@@ -362,22 +410,12 @@ function renderTable(d) {
   `;
 }
 
-function renderAll() {
-  const d = DATA;
-  renderKpis(d);
-  renderDigest(d);
-  renderMarket(d);
-  renderCompetitors(d);
-  renderTable(d);
-}
-
 document.querySelectorAll(".tab").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
-    const target = btn.dataset.tab;
     document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
-    document.getElementById("tab-" + target).classList.remove("hidden");
+    document.getElementById("tab-" + btn.dataset.tab).classList.remove("hidden");
   });
 });
 
@@ -385,11 +423,13 @@ fetch("news.json")
   .then(r => r.json())
   .then(data => {
     DATA = data;
-    const from = data.period_from || "";
-    const to = data.period_to || "";
     document.getElementById("meta").textContent =
-      `Период: ${from} — ${to} · Обновлено: ${data.updated_human || "—"}`;
-    renderAll();
+      `Период: ${data.period_from || ""} — ${data.period_to || ""} · Обновлено: ${data.updated_human || "—"}`;
+    renderKpis(data);
+    renderDigest(data);
+    renderMarket(data);
+    renderCompetitors(data);
+    renderTable(data);
   })
   .catch(err => {
     document.getElementById("meta").textContent = "Ошибка загрузки news.json";
