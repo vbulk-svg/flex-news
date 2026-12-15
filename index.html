@@ -3,126 +3,172 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Текстовый дайджест: гибкая упаковка PE и конкуренты</title>
+<title>Дайджест: гибкая упаковка PE</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f3f5f8;
+    --bg: #faf8f5;
     --card: #ffffff;
-    --border: #e1e5ec;
-    --text: #17202a;
-    --muted: #64748b;
-    --accent: #1d4ed8;
-    --market: #0284c7;
-    --comp: #059669;
-    --warn: #d97706;
+    --border: #e8e4de;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #c8102e;
+    --market: #1a5c8a;
+    --comp: #1a7a4a;
+    --warn: #b8860b;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Inter', -apple-system, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.55;
+    line-height: 1.6;
   }
   header {
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
-    padding: 20px 28px;
+    background: #fff;
+    border-bottom: 3px solid var(--text);
+    padding: 24px 32px;
   }
   .header-row {
-    max-width: 1100px;
+    max-width: 1140px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: flex-end;
     gap: 16px;
     flex-wrap: wrap;
   }
-  h1 { margin: 0 0 6px; font-size: 22px; }
-  .subtitle { color: var(--muted); font-size: 13px; }
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 36px;
+    font-weight: 900;
+    margin: 0 0 6px;
+    letter-spacing: -0.5px;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
   button {
     font: inherit;
     border: 1px solid var(--border);
     background: #fff;
-    padding: 8px 14px;
-    border-radius: 8px;
+    padding: 8px 16px;
+    border-radius: 4px;
     cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
   }
-  main { max-width: 1100px; margin: 0 auto; padding: 24px 28px 60px; }
+  button:hover { background: var(--text); color: #fff; }
+  main { max-width: 1140px; margin: 0 auto; padding: 28px 32px 80px; }
 
   .kpis {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 12px;
-    margin-bottom: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
   }
   .kpi {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
+    border-radius: 8px;
+    padding: 18px 20px;
+    text-align: center;
   }
-  .kpi .num { font-size: 26px; font-weight: 700; }
-  .kpi .label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .kpi .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .kpi .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
 
-  .tabs { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
-  .tab {
-    border: 1px solid var(--border);
-    background: var(--card);
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 13px;
-    cursor: pointer;
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0;
   }
-  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .tab {
+    border: none;
+    background: transparent;
+    padding: 10px 18px;
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+  }
+  .tab.active {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+  }
+  .tab:hover { color: var(--text); background: transparent; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 32px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--text);
+  }
 
   .digest-hero {
-    background: #eef4ff;
-    border: 1px solid #c7d8fb;
-    border-radius: 14px;
-    padding: 20px 22px;
-    margin-bottom: 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
   }
   .digest-hero h2 {
-    margin: 0 0 10px;
-    font-size: 18px;
-    color: #1e3a8a;
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin: 0 0 12px;
   }
   .digest-text {
-    font-size: 15px;
-    color: #1f2937;
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 16px;
     white-space: pre-line;
-    margin-bottom: 12px;
   }
   .digest-bullets {
     margin: 0;
     padding-left: 20px;
     font-size: 14px;
-    color: #1f2937;
   }
   .digest-bullets li { margin-bottom: 6px; }
   .ai-mark {
     display: inline-block;
     margin-left: 8px;
-    font-size: 11px;
+    font-size: 10px;
     padding: 2px 8px;
-    border-radius: 999px;
-    background: #dbeafe;
-    color: #1e40af;
+    border-radius: 99px;
+    background: #e8f0fe;
+    color: #1a5c8a;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
     vertical-align: middle;
   }
   .ai-mark.off { background: #fef3c7; color: #92400e; }
 
-  .section-title {
-    font-size: 16px;
-    margin: 24px 0 10px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--border);
-  }
   .digest-grid {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 20px;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
     align-items: start;
   }
   @media (max-width: 850px) {
@@ -132,50 +178,60 @@
   .card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
-    margin-bottom: 10px;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    transition: box-shadow 0.15s;
   }
-  .card h3 { margin: 0 0 6px; font-size: 15px; line-height: 1.4; }
+  .card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+  .card h3 {
+    font-size: 15px;
+    line-height: 1.4;
+    margin: 0 0 6px;
+  }
   .card h3 a { color: var(--text); text-decoration: none; }
   .card h3 a:hover { color: var(--accent); text-decoration: underline; }
-  .summary { font-size: 13.5px; color: #334155; margin: 6px 0 10px; }
+  .summary {
+    font-size: 13.5px;
+    color: #444;
+    margin: 6px 0 10px;
+  }
   .meta {
     display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
-    font-size: 12px; color: var(--muted);
+    font-size: 11px; color: var(--muted);
   }
   .badge {
     display: inline-block;
     padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 11px;
+    border-radius: 99px;
+    font-size: 10px;
     font-weight: 600;
     color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
   }
   .badge.market { background: var(--market); }
   .badge.competitor { background: var(--comp); }
-  .badge.theme { background: #64748b; }
+  .badge.theme { background: #888; }
   .badge.fresh { background: var(--warn); }
-  .badge.ai { background: #4f46e5; }
+  .badge.ai { background: #6d28d9; }
 
   .holding-block {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
-    margin-bottom: 14px;
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
   }
   .holding-title {
-    font-size: 15px;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
     font-weight: 700;
-    margin: 0 0 10px;
-    display: flex;
-    justify-content: space-between;
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
   }
-  .company-item {
-    border-top: 1px solid #eef2f6;
-    padding: 10px 0;
-  }
+  .company-item { padding: 10px 0; border-top: 1px solid #f0ede8; }
   .company-item:first-of-type { border-top: none; }
   .company-head {
     display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
@@ -188,21 +244,28 @@
     border-collapse: collapse;
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 8px;
     overflow: hidden;
     font-size: 13px;
   }
-  th, td { padding: 9px 10px; border-bottom: 1px solid #eef2f6; text-align: left; }
-  th { background: #f8fafc; font-size: 12px; color: var(--muted); }
+  th, td { padding: 10px 12px; border-bottom: 1px solid #f0ede8; text-align: left; }
+  th {
+    background: #f5f2ed;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
   tr:last-child td { border-bottom: none; }
-  .num-cell { text-align: right; white-space: nowrap; }
-  .up { color: #059669; }
-  .down { color: #dc2626; }
-  .empty { text-align: center; color: var(--muted); padding: 30px; }
+  .num-cell { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .up { color: #1a7a4a; font-weight: 600; }
+  .down { color: #c8102e; font-weight: 600; }
+  .empty { text-align: center; color: var(--muted); padding: 40px; font-style: italic; }
   .hidden { display: none; }
 
   @media print {
-    header, .tabs { display: none !important; }
+    header, .tabs, .kpis { display: none !important; }
     body { background: #fff; }
     main { padding: 0; max-width: none; }
     .card, .holding-block, .kpi, .digest-hero { break-inside: avoid; border-color: #ccc; }
@@ -214,7 +277,7 @@
 <header>
   <div class="header-row">
     <div>
-      <h1>Текстовый дайджест: гибкая упаковка PE и конкуренты</h1>
+      <h1>Гибкая упаковка PE</h1>
       <div class="subtitle" id="meta">Загрузка…</div>
     </div>
     <div><button onclick="window.print()">Печать / PDF</button></div>
@@ -225,10 +288,10 @@
   <div class="kpis" id="kpis"></div>
 
   <div class="tabs">
-    <button class="tab active" data-tab="digest">Дайджест недели</button>
-    <button class="tab" data-tab="market">Рынок и технологии</button>
+    <button class="tab active" data-tab="digest">Дайджест</button>
+    <button class="tab" data-tab="market">Рынок</button>
     <button class="tab" data-tab="competitors">Конкуренты</button>
-    <button class="tab" data-tab="table">База конкурентов</button>
+    <button class="tab" data-tab="table">Финансы 2025</button>
   </div>
 
   <div id="tab-digest" class="tab-panel"></div>
@@ -250,9 +313,9 @@ function cardHtml(it) {
   const badge = it.category === "market"
     ? '<span class="badge market">Рынок</span>'
     : '<span class="badge competitor">Конкурент</span>';
-  const fresh = it.is_fresh ? '<span class="badge fresh">за 7 дней</span>' : '';
+  const fresh = it.is_fresh ? '<span class="badge fresh">7 дней</span>' : '';
   const theme = it.theme ? `<span class="badge theme">${esc(it.theme)}</span>` : '';
-  const ai = it.ai_written ? '<span class="badge ai">AI-пересказ</span>' : '';
+  const ai = it.ai_written ? '<span class="badge ai">AI</span>' : '';
   const summary = it.summary ? `<div class="summary">${esc(it.summary)}</div>` : '';
   return `
     <div class="card">
@@ -269,26 +332,35 @@ function cardHtml(it) {
 function renderKpis(d) {
   const s = d.stats || {};
   document.getElementById("kpis").innerHTML = `
-    <div class="kpi"><div class="num">${d.fresh_total ?? 0}</div><div class="label">Новостей за 7 дней</div></div>
-    <div class="kpi"><div class="num">${s.market_fresh ?? 0}</div><div class="label">Рынок и технологии</div></div>
-    <div class="kpi"><div class="num">${s.competitor_fresh ?? 0}</div><div class="label">Упоминания конкурентов</div></div>
-    <div class="kpi"><div class="num">${s.companies_with_news ?? 0}</div><div class="label">Компаний в новостях</div></div>
+    <div class="kpi"><div class="num">${d.fresh_total ?? 0}</div><div class="label">Новостей за неделю</div></div>
+    <div class="kpi"><div class="num">${s.market_fresh ?? 0}</div><div class="label">Рынок</div></div>
+    <div class="kpi"><div class="num">${s.competitor_fresh ?? 0}</div><div class="label">Конкуренты</div></div>
+    <div class="kpi"><div class="num">${s.companies_with_news ?? 0}</div><div class="label">Компаний</div></div>
   `;
 }
 
 function digestHeroHtml(d) {
   const dig = d.digest || {};
   const mark = dig.ai_generated
-    ? `<span class="ai-mark">AI-редактура${dig.model ? ": " + esc(dig.model) : ""}</span>`
-    : '<span class="ai-mark off">без AI — проверьте LLM_API_KEY</span>';
-  const bullets = (dig.bullets || []).length
-    ? `<ul class="digest-bullets">${dig.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`
+    ? `<span class="ai-mark">AI${dig.model ? " · " + esc(dig.model) : ""}</span>`
+    : '<span class="ai-mark off">без AI</span>';
+
+  const marketBullets = (dig.market_bullets || []).length
+    ? `<ul class="digest-bullets">${dig.market_bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`
     : "";
+  const compBullets = (dig.competitor_bullets || []).length
+    ? `<ul class="digest-bullets">${dig.competitor_bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`
+    : "";
+
   return `
     <div class="digest-hero">
-      <h2>Главное за неделю ${mark}</h2>
-      <div class="digest-text">${esc(dig.executive_summary || "Нет текста дайджеста")}</div>
-      ${bullets}
+      <h2>Обзор недели ${mark}</h2>
+      <div class="digest-text">${esc(dig.market_summary || "")}</div>
+      ${marketBullets}
+      <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
+        <div class="digest-text">${esc(dig.competitor_summary || "")}</div>
+        ${compBullets}
+      </div>
     </div>`;
 }
 
@@ -300,8 +372,8 @@ function renderDigest(d) {
   const topComp = (d.top_competitors || []).slice(0, 5).map(c => `
     <div class="company-item">
       <div class="company-head">
-        <span>${esc(c.name)} <small style="color:#64748b">(${esc(c.holding)})</small></span>
-        <span class="company-fin">${c.revenue_2024.toLocaleString("ru-RU")} млн ₽</span>
+        <span>${esc(c.name)} <small style="color:#6b6b6b">(${esc(c.holding)})</small></span>
+        <span class="company-fin">${c.revenue_2025.toLocaleString("ru-RU")} млн ₽</span>
       </div>
     </div>`).join("");
 
@@ -309,13 +381,13 @@ function renderDigest(d) {
     ${digestHeroHtml(d)}
     <div class="digest-grid">
       <div>
-        <div class="section-title">Рынок гибкой упаковки PE</div>
+        <div class="section-title">Рынок</div>
         ${market.length ? market.map(cardHtml).join("") : '<div class="empty">За 7 дней новостей по рынку не найдено</div>'}
       </div>
       <div>
-        <div class="section-title">Конкуренты за неделю</div>
+        <div class="section-title">Конкуренты</div>
         ${comp.length ? comp.map(cardHtml).join("") : '<div class="empty">За 7 дней упоминаний конкурентов не найдено</div>'}
-        <div class="section-title">ТОП-5 по выручке 2024</div>
+        <div class="section-title">ТОП-5 по выручке 2025</div>
         <div class="holding-block">${topComp}</div>
       </div>
     </div>
@@ -330,18 +402,14 @@ function renderMarket(d) {
   let html = digestHeroHtml(d);
   const byTheme = {};
   for (const it of fresh) {
-    const t = it.theme || "Общие новости отрасли";
+    const t = it.theme || "Общие новости";
     (byTheme[t] = byTheme[t] || []).push(it);
   }
   for (const [theme, list] of Object.entries(byTheme)) {
     html += `<div class="section-title">${esc(theme)} (${list.length})</div>` + list.map(cardHtml).join("");
   }
-  if (!fresh.length) {
-    html += `<div class="empty">Свежих новостей за 7 дней нет. Ниже — за 30 дней.</div>`;
-  }
-  if (old.length) {
-    html += `<div class="section-title">Архив за 30 дней (${old.length})</div>` + old.slice(0, 30).map(cardHtml).join("");
-  }
+  if (!fresh.length) html += `<div class="empty">Свежих новостей за 7 дней нет. Ниже — за 30 дней.</div>`;
+  if (old.length) html += `<div class="section-title">Архив за 30 дней</div>` + old.slice(0, 30).map(cardHtml).join("");
   document.getElementById("tab-market").innerHTML = html;
 }
 
@@ -364,7 +432,7 @@ function renderCompetitors(d) {
 
   let html = "";
   for (const [holding, comps] of Object.entries(grouped)) {
-    html += `<div class="holding-block"><div class="holding-title"><span>${esc(holding)}</span></div>`;
+    html += `<div class="holding-block"><div class="holding-title">${esc(holding)}</div>`;
     for (const [company, list] of Object.entries(comps)) {
       html += `<div class="company-item"><div class="company-head"><span>${esc(company)}</span><span class="company-fin">${list.length} публ.</span></div>`;
       html += list.slice(0, 5).map(cardHtml).join("");
@@ -380,29 +448,29 @@ function renderTable(d) {
   const trs = rows.map(c => {
     const g = c.growth_pct;
     const gClass = g == null ? "" : (g >= 0 ? "up" : "down");
-    const gText = g == null ? "—" : (g > 0 ? "+" : "") + g + "%";
+    const gText = g == null ? "—" : (g > 0 ? "+" : "") + g.toFixed(1) + "%";
     return `
       <tr>
         <td>${esc(c.holding)}</td>
-        <td><strong>${esc(c.name)}</strong><br><small style="color:#64748b">ИНН ${esc(c.inn)}</small></td>
-        <td class="num-cell">${c.revenue_2024.toLocaleString("ru-RU")}</td>
+        <td><strong>${esc(c.name)}</strong><br><small style="color:#6b6b6b">ИНН ${esc(c.inn)}</small></td>
+        <td class="num-cell">${c.revenue_2025.toLocaleString("ru-RU")}</td>
         <td class="num-cell ${gClass}">${gText}</td>
-        <td class="num-cell">${c.profit_2024 != null ? c.profit_2024.toLocaleString("ru-RU") : "—"}</td>
+        <td class="num-cell">${c.profit_2025 != null ? c.profit_2025.toLocaleString("ru-RU") : "—"}</td>
         <td>${esc(c.okved)}</td>
         <td>${c.site ? `<a href="${esc(c.site)}" target="_blank" rel="noopener">сайт</a>` : "—"}</td>
       </tr>`;
   }).join("");
 
   document.getElementById("tab-table").innerHTML = `
-    <div class="section-title">Конкуренты от 1 млрд ₽ (данные 2024 г., млн ₽)</div>
+    <div class="section-title">Финансовые показатели 2025 (млн ₽)</div>
     <table>
       <thead>
         <tr>
           <th>Холдинг</th>
           <th>Компания</th>
-          <th class="num-cell">Выручка 2024</th>
-          <th class="num-cell">Динамика к 2023</th>
-          <th class="num-cell">Прибыль 2024</th>
+          <th class="num-cell">Выручка 2025</th>
+          <th class="num-cell">Динамика</th>
+          <th class="num-cell">Прибыль 2025</th>
           <th>ОКВЭД</th>
           <th>Сайт</th>
         </tr>
