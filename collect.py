@@ -142,7 +142,6 @@ def is_same_as_title(text: str, title: str) -> bool:
         return True
     if nt == tt or nt in tt or tt in nt:
         return True
-    # если совпадает больше 80% слов
     tw = set(tt.split())
     nw = set(nt.split())
     if tw and nw and len(tw & nw) / len(tw) >= 0.8:
@@ -389,74 +388,22 @@ def build_prompt(items):
 """
 
 
-def call_github_models(prompt: str):
-    """Бесплатный встроенный GitHub Models через GITHUB_TOKEN."""
-    token = (os.getenv("GITHUB_TOKEN") or "").strip()
-    if not token:
-        return None, None
-
-    url = "https://models.github.ai/inference/chat/completions"
-    models = ["openai/gpt-4o-mini", "gpt-4o-mini", "openai/gpt-4o"]
-
-    for model in models:
-        for use_json_mode in (True, False):
-            try:
-                payload = {
-                    "model": model,
-                    "messages": [
-                        {
-                            "role": "system",
-                            "content": "Ты аккуратный отраслевой редактор. Отвечай только валидным JSON.",
-                        },
-                        {"role": "user", "content": prompt},
-                    ],
-                    "temperature": 0.2,
-                }
-                if use_json_mode:
-                    payload["response_format"] = {"type": "json_object"}
-
-                print(f"[i] GitHub Models: {model} (json_mode={use_json_mode})")
-                r = requests.post(
-                    url,
-                    headers={
-                        "Authorization": f"Bearer {token}",
-                        "Content-Type": "application/json",
-                        "Accept": "application/vnd.github+json",
-                    },
-                    json=payload,
-                    timeout=60,
-                )
-                if r.status_code != 200:
-                    print(f"[!] GitHub Models {model} HTTP {r.status_code}: {r.text[:200]}")
-                    continue
-                content = r.json()["choices"][0]["message"]["content"]
-                parsed = clean_json_response(content)
-                if parsed and isinstance(parsed.get("items"), list):
-                    print(f"[+] GitHub Models ответил успешно: {model}")
-                    return parsed, f"github:{model}"
-            except Exception as e:
-                print(f"[!] Ошибка GitHub Models {model}: {e}")
-
-    return None, None
-
-
-def call_openrouter(prompt: str):
-    """Запасной вариант, если пользователь сам добавит рабочий ключ OpenRouter."""
-    api_key = (os.getenv("LLM_API_KEY") or "").strip()
+def call_groq(prompt: str):
+    api_key = (os.getenv("GROQ_API_KEY") or "").strip()
     if not api_key:
+        print("[i] GROQ_API_KEY не задан — AI-дайджест недоступен")
         return None, None
-    api_url = (os.getenv("LLM_API_URL") or "https://openrouter.ai/api/v1/chat/completions").strip()
-    model = (os.getenv("LLM_MODEL") or "openrouter/free").strip()
+
+    url = "https://api.groq.com/openai/v1/chat/completions"
+    model = "openai/gpt-oss-120b"
 
     try:
-        print(f"[i] OpenRouter fallback: {model}")
+        print(f"[i] Запрос к Groq: {model}")
         r = requests.post(
-            api_url,
+            url,
             headers={
                 "Authorization": f"Bearer {api_key}",
                 "Content-Type": "application/json",
-                "HTTP-Referer": "https://github.com",
-                "X-Title": "Flex Packaging Digest",
             },
             json={
                 "model": model,
@@ -468,34 +415,26 @@ def call_openrouter(prompt: str):
                     {"role": "user", "content": prompt},
                 ],
                 "temperature": 0.2,
+                "response_format": {"type": "json_object"},
             },
             timeout=60,
         )
-        if r.status_code != 200:
-            print(f"[!] OpenRouter {model} HTTP {r.status_code}: {r.text[:200]}")
-            return None, None
-        content = r.json()["choices"][0]["message"]["content"]
-        parsed = clean_json_response(content)
-        if parsed and isinstance(parsed.get("items"), list):
-            return parsed, f"openrouter:{model}"
+        if r.status_code == 200:
+            content = r.json()["choices"][0]["message"]["content"]
+            parsed = clean_json_response(content)
+            if parsed and isinstance(parsed.get("items"), list):
+                print(f"[+] Groq ответил успешно: {model}")
+                return parsed, f"groq:{model}"
+            else:
+                print("[!] Groq вернул невалидный JSON")
+        else:
+            print(f"[!] Groq HTTP {r.status_code}: {r.text[:200]}")
     except Exception as e:
-        print(f"[!] Ошибка OpenRouter: {e}")
-    return None, None
-
-
-def call_llm_digest(items):
-    prompt = build_prompt(items)
-    parsed, source = call_github_models(prompt)
-    if parsed:
-        return parsed, source
-    parsed, source = call_openrouter(prompt)
-    if parsed:
-        return parsed, source
+        print(f"[!] Ошибка Groq: {e}")
     return None, None
 
 
 def local_fallback_digest(items):
-    """Собирает осмысленный текст без AI, если все API недоступны."""
     themes = {}
     for it in items:
         t = it.get("theme") or "Общие новости"
@@ -579,7 +518,8 @@ def main():
     fresh = [x for x in all_items if x["is_fresh"]]
     digest_source = fresh[:LLM_MAX_ITEMS] if fresh else all_items[:LLM_MAX_ITEMS]
 
-    llm_data, used_source = call_llm_digest(digest_source)
+    prompt = build_prompt(digest_source)
+    llm_data, used_source = call_groq(prompt)
 
     if llm_data:
         summary_map = {}
