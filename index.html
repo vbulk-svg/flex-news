@@ -3,35 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Дайджест: гибкая упаковка PE</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>PE Packaging Digest — Мониторинг рынка и конкурентов</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #faf8f5;
-    --card: #ffffff;
-    --border: #e8e4de;
-    --text: #1a1a1a;
-    --muted: #6b6b6b;
-    --accent: #c8102e;
-    --market: #1a5c8a;
-    --comp: #1a7a4a;
-    --warn: #b8860b;
+    --bg: #f7f5f0;
+    --paper: #ffffff;
+    --ink: #141414;
+    --muted: #5f6368;
+    --rule: #d9d4c9;
+    --accent: #b91c1c;
+    --blue: #0f4c81;
+    --green: #15803d;
+    --amber: #a16207;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: 'Inter', -apple-system, sans-serif;
     background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif;
+    line-height: 1.55;
   }
   header {
-    background: #fff;
-    border-bottom: 3px solid var(--text);
-    padding: 24px 32px;
+    background: var(--paper);
+    border-bottom: 3px double var(--ink);
+    padding: 20px 28px 14px;
   }
-  .header-row {
-    max-width: 1140px;
+  .masthead {
+    max-width: 1160px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
@@ -39,248 +39,247 @@
     gap: 16px;
     flex-wrap: wrap;
   }
-  h1 {
+  .brand {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 36px;
-    font-weight: 900;
-    margin: 0 0 6px;
+    font-size: 34px;
+    font-weight: 800;
     letter-spacing: -0.5px;
+    line-height: 1.05;
   }
-  .subtitle {
-    font-size: 13px;
-    color: var(--muted);
+  .brand span { color: var(--accent); }
+  .tagline {
+    font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-top: 4px;
   }
-  button {
-    font: inherit;
-    border: 1px solid var(--border);
-    background: #fff;
-    padding: 8px 16px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 500;
-  }
-  button:hover { background: var(--text); color: #fff; }
-  main { max-width: 1140px; margin: 0 auto; padding: 28px 32px 80px; }
+  .issue-meta { text-align: right; font-size: 12px; color: var(--muted); }
+  .issue-meta strong { color: var(--ink); }
+
+  main { max-width: 1160px; margin: 0 auto; padding: 22px 28px 70px; }
 
   .kpis {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 16px;
-    margin-bottom: 28px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
   }
   .kpi {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 18px 20px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 14px 16px;
     text-align: center;
   }
   .kpi .num {
     font-family: 'Playfair Display', serif;
-    font-size: 32px;
-    font-weight: 700;
+    font-size: 30px;
+    font-weight: 800;
     line-height: 1.1;
   }
   .kpi .label {
-    font-size: 11px;
+    font-size: 10px;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
     color: var(--muted);
-    margin-top: 4px;
+    margin-top: 3px;
   }
 
   .tabs {
     display: flex;
-    gap: 4px;
-    margin-bottom: 24px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 0;
+    gap: 0;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 20px;
+    flex-wrap: wrap;
   }
   .tab {
     border: none;
     background: transparent;
-    padding: 10px 18px;
-    border-radius: 0;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    color: var(--muted);
-    border-bottom: 3px solid transparent;
-    margin-bottom: -1px;
-  }
-  .tab.active {
-    color: var(--text);
-    border-bottom-color: var(--accent);
-  }
-  .tab:hover { color: var(--text); background: transparent; }
-
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    font-weight: 700;
-    margin: 32px 0 14px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid var(--text);
-  }
-
-  .digest-hero {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 28px 32px;
-    margin-bottom: 28px;
-  }
-  .digest-hero h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 24px;
-    margin: 0 0 12px;
-  }
-  .digest-text {
-    font-size: 16px;
-    color: #333;
-    margin-bottom: 16px;
-    white-space: pre-line;
-  }
-  .digest-bullets {
-    margin: 0;
-    padding-left: 20px;
-    font-size: 14px;
-  }
-  .digest-bullets li { margin-bottom: 6px; }
-  .ai-mark {
-    display: inline-block;
-    margin-left: 8px;
-    font-size: 10px;
-    padding: 2px 8px;
-    border-radius: 99px;
-    background: #e8f0fe;
-    color: #1a5c8a;
+    padding: 9px 16px;
+    font-size: 13px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+  }
+  .tab.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+  .lead-box {
+    background: var(--paper);
+    border-left: 5px solid var(--accent);
+    border-top: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 20px 24px;
+    margin-bottom: 22px;
+  }
+  .lead-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .lead-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 0;
+  }
+  .ai-stamp {
+    display: inline-block;
+    margin-left: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    background: #e0ecff;
+    color: var(--blue);
     vertical-align: middle;
   }
-  .ai-mark.off { background: #fef3c7; color: #92400e; }
 
-  .digest-grid {
+  .mag-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.15fr 1fr;
     gap: 24px;
     align-items: start;
   }
-  @media (max-width: 850px) {
-    .digest-grid { grid-template-columns: 1fr; }
+  @media (max-width: 860px) { .mag-grid { grid-template-columns: 1fr; } }
+
+  .section-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 6px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
   }
+  .section-head small {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .summary-block {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .summary-text { font-size: 14.5px; margin: 0 0 10px; }
+  .bullets { margin: 0; padding-left: 18px; font-size: 13.5px; }
+  .bullets li { margin-bottom: 5px; }
 
   .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 16px 20px;
-    margin-bottom: 12px;
-    transition: box-shadow 0.15s;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 14px 16px;
+    margin-bottom: 10px;
   }
-  .card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+  .card:hover { border-color: #b8b2a6; }
   .card h3 {
     font-size: 15px;
-    line-height: 1.4;
+    line-height: 1.38;
     margin: 0 0 6px;
+    font-weight: 700;
   }
-  .card h3 a { color: var(--text); text-decoration: none; }
+  .card h3 a { color: var(--ink); text-decoration: none; }
   .card h3 a:hover { color: var(--accent); text-decoration: underline; }
-  .summary {
-    font-size: 13.5px;
-    color: #444;
-    margin: 6px 0 10px;
-  }
+  .card .summary { font-size: 13px; color: #333; margin: 5px 0 9px; }
   .meta {
-    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    display: flex; gap: 7px; flex-wrap: wrap; align-items: center;
     font-size: 11px; color: var(--muted);
   }
-  .badge {
+  .pill {
     display: inline-block;
-    padding: 2px 8px;
-    border-radius: 99px;
+    padding: 1px 7px;
     font-size: 10px;
-    font-weight: 600;
-    color: #fff;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.4px;
+    color: #fff;
   }
-  .badge.market { background: var(--market); }
-  .badge.competitor { background: var(--comp); }
-  .badge.theme { background: #888; }
-  .badge.fresh { background: var(--warn); }
-  .badge.ai { background: #6d28d9; }
+  .pill.market { background: var(--blue); }
+  .pill.competitor { background: var(--green); }
+  .pill.theme { background: #6b7280; }
+  .pill.fresh { background: var(--amber); }
+  .pill.ai { background: #4f46e5; }
 
   .holding-block {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 18px 22px;
-    margin-bottom: 18px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 16px 18px;
+    margin-bottom: 14px;
   }
   .holding-title {
     font-family: 'Playfair Display', serif;
-    font-size: 18px;
-    font-weight: 700;
-    margin: 0 0 12px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--border);
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--rule);
   }
-  .company-item { padding: 10px 0; border-top: 1px solid #f0ede8; }
-  .company-item:first-of-type { border-top: none; }
+  .company-row { padding: 9px 0; border-top: 1px solid #efebe2; }
+  .company-row:first-of-type { border-top: none; }
   .company-head {
-    display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    display: flex; justify-content: space-between; gap: 8px;
     font-weight: 600; font-size: 14px;
   }
-  .company-fin { font-weight: 400; color: var(--muted); font-size: 12px; }
+  .company-fin { font-weight: 500; color: var(--muted); font-size: 12px; }
 
   table {
     width: 100%;
     border-collapse: collapse;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
+    background: var(--paper);
+    border: 1px solid var(--rule);
     font-size: 13px;
   }
-  th, td { padding: 10px 12px; border-bottom: 1px solid #f0ede8; text-align: left; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid #efebe2; text-align: left; }
   th {
-    background: #f5f2ed;
-    font-size: 11px;
+    background: #f0ece3;
+    font-size: 10.5px;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.6px;
     color: var(--muted);
-    font-weight: 600;
+    font-weight: 700;
   }
-  tr:last-child td { border-bottom: none; }
-  .num-cell { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .up { color: #1a7a4a; font-weight: 600; }
-  .down { color: #c8102e; font-weight: 600; }
-  .empty { text-align: center; color: var(--muted); padding: 40px; font-style: italic; }
+  .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .up { color: var(--green); font-weight: 700; }
+  .down { color: var(--accent); font-weight: 700; }
+  .empty { text-align: center; color: var(--muted); padding: 32px; font-style: italic; }
   .hidden { display: none; }
 
   @media print {
     header, .tabs, .kpis { display: none !important; }
     body { background: #fff; }
     main { padding: 0; max-width: none; }
-    .card, .holding-block, .kpi, .digest-hero { break-inside: avoid; border-color: #ccc; }
+    .card, .holding-block, .summary-block, .lead-box { break-inside: avoid; }
     .tab-panel { display: block !important; }
   }
 </style>
 </head>
 <body>
 <header>
-  <div class="header-row">
+  <div class="masthead">
     <div>
-      <h1>Гибкая упаковка PE</h1>
-      <div class="subtitle" id="meta">Загрузка…</div>
+      <div class="brand">PE PACKAGING <span>DIGEST</span></div>
+      <div class="tagline">Мониторинг рынка гибкой упаковки и конкурентов</div>
     </div>
-    <div><button onclick="window.print()">Печать / PDF</button></div>
+    <div class="issue-meta">
+      <div id="meta">Загрузка…</div>
+      <button onclick="window.print()" style="margin-top:6px; padding:5px 10px; border:1px solid #141414; background:#fff; font-size:11px; text-transform:uppercase; letter-spacing:0.5px; cursor:pointer;">Печать / PDF</button>
+    </div>
   </div>
 </header>
 
@@ -291,7 +290,7 @@
     <button class="tab active" data-tab="digest">Дайджест</button>
     <button class="tab" data-tab="market">Рынок</button>
     <button class="tab" data-tab="competitors">Конкуренты</button>
-    <button class="tab" data-tab="table">Финансы 2025</button>
+    <button class="tab" data-tab="table">Финансы</button>
   </div>
 
   <div id="tab-digest" class="tab-panel"></div>
@@ -301,8 +300,6 @@
 </main>
 
 <script>
-let DATA = null;
-
 function esc(s) {
   return String(s || "").replace(/[&<>"']/g, c => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -311,14 +308,14 @@ function esc(s) {
 
 function cardHtml(it) {
   const badge = it.category === "market"
-    ? '<span class="badge market">Рынок</span>'
-    : '<span class="badge competitor">Конкурент</span>';
-  const fresh = it.is_fresh ? '<span class="badge fresh">7 дней</span>' : '';
-  const theme = it.theme ? `<span class="badge theme">${esc(it.theme)}</span>` : '';
-  const ai = it.ai_written ? '<span class="badge ai">AI</span>' : '';
+    ? '<span class="pill market">Рынок</span>'
+    : '<span class="pill competitor">Конкурент</span>';
+  const fresh = it.is_fresh ? '<span class="pill fresh">7 дней</span>' : '';
+  const theme = it.theme ? `<span class="pill theme">${esc(it.theme)}</span>` : '';
+  const ai = it.ai_written ? '<span class="pill ai">AI</span>' : '';
   const summary = it.summary ? `<div class="summary">${esc(it.summary)}</div>` : '';
   return `
-    <div class="card">
+    <article class="card">
       <h3><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a></h3>
       ${summary}
       <div class="meta">
@@ -326,7 +323,7 @@ function cardHtml(it) {
         <span>${esc(it.source)}</span>
         <span>${esc(it.published_human)}</span>
       </div>
-    </div>`;
+    </article>`;
 }
 
 function renderKpis(d) {
@@ -335,60 +332,61 @@ function renderKpis(d) {
     <div class="kpi"><div class="num">${d.fresh_total ?? 0}</div><div class="label">Новостей за неделю</div></div>
     <div class="kpi"><div class="num">${s.market_fresh ?? 0}</div><div class="label">Рынок</div></div>
     <div class="kpi"><div class="num">${s.competitor_fresh ?? 0}</div><div class="label">Конкуренты</div></div>
-    <div class="kpi"><div class="num">${s.companies_with_news ?? 0}</div><div class="label">Компаний</div></div>
+    <div class="kpi"><div class="num">${s.companies_with_news ?? 0}</div><div class="label">Компаний в новостях</div></div>
   `;
 }
 
-function digestHeroHtml(d) {
+function leadHtml(d) {
   const dig = d.digest || {};
-  const mark = dig.ai_generated
-    ? `<span class="ai-mark">AI${dig.model ? " · " + esc(dig.model) : ""}</span>`
-    : '<span class="ai-mark off">без AI</span>';
-
-  const marketBullets = (dig.market_bullets || []).length
-    ? `<ul class="digest-bullets">${dig.market_bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`
-    : "";
-  const compBullets = (dig.competitor_bullets || []).length
-    ? `<ul class="digest-bullets">${dig.competitor_bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`
-    : "";
-
+  const stamp = dig.ai_generated
+    ? `<span class="ai-stamp">AI · ${esc(dig.model || "groq")}</span>`
+    : `<span class="ai-stamp" style="background:#fef3c7;color:#92400e;">без AI</span>`;
   return `
-    <div class="digest-hero">
-      <h2>Обзор недели ${mark}</h2>
-      <div class="digest-text">${esc(dig.market_summary || "")}</div>
-      ${marketBullets}
-      <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
-        <div class="digest-text">${esc(dig.competitor_summary || "")}</div>
-        ${compBullets}
-      </div>
+    <div class="lead-box">
+      <div class="lead-label">Главное за неделю ${stamp}</div>
+      <p class="lead-text">${esc(dig.lead || "Сводка формируется…")}</p>
+    </div>
+  `;
+}
+
+function summaryBlock(title, text, bullets) {
+  const list = (bullets || []).length
+    ? `<ul class="bullets">${bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`
+    : "";
+  return `
+    <div class="summary-block">
+      <div class="section-head">${esc(title)}</div>
+      <p class="summary-text">${esc(text || "Нет данных")}</p>
+      ${list}
     </div>`;
 }
 
 function renderDigest(d) {
   const fresh = (d.items || []).filter(x => x.is_fresh);
-  const market = fresh.filter(x => x.category === "market").slice(0, 8);
-  const comp = fresh.filter(x => x.category === "competitor").slice(0, 10);
+  const market = fresh.filter(x => x.category === "market").slice(0, 7);
+  const comp = fresh.filter(x => x.category === "competitor").slice(0, 8);
+  const dig = d.digest || {};
 
-  const topComp = (d.top_competitors || []).slice(0, 5).map(c => `
-    <div class="company-item">
+  const top = (d.top_competitors || []).slice(0, 5).map(c => `
+    <div class="company-row">
       <div class="company-head">
-        <span>${esc(c.name)} <small style="color:#6b6b6b">(${esc(c.holding)})</small></span>
-        <span class="company-fin">${c.revenue_2025.toLocaleString("ru-RU")} млн ₽</span>
+        <span>${esc(c.name)}</span>
+        <span class="company-fin">${Number(c.revenue_latest).toLocaleString("ru-RU")} млн ₽ (${c.revenue_year})</span>
       </div>
     </div>`).join("");
 
   document.getElementById("tab-digest").innerHTML = `
-    ${digestHeroHtml(d)}
-    <div class="digest-grid">
+    ${leadHtml(d)}
+    <div class="mag-grid">
       <div>
-        <div class="section-title">Рынок</div>
-        ${market.length ? market.map(cardHtml).join("") : '<div class="empty">За 7 дней новостей по рынку не найдено</div>'}
+        ${summaryBlock("Рынок и технологии", dig.market_summary, dig.market_bullets)}
+        ${market.length ? market.map(cardHtml).join("") : '<div class="empty">Новостей по рынку нет</div>'}
       </div>
       <div>
-        <div class="section-title">Конкуренты</div>
-        ${comp.length ? comp.map(cardHtml).join("") : '<div class="empty">За 7 дней упоминаний конкурентов не найдено</div>'}
-        <div class="section-title">ТОП-5 по выручке 2025</div>
-        <div class="holding-block">${topComp}</div>
+        ${summaryBlock("Конкуренты", dig.competitor_summary, dig.competitor_bullets)}
+        ${comp.length ? comp.map(cardHtml).join("") : '<div class="empty">Новостей по конкурентам нет</div>'}
+        <div class="section-head">ТОП-5 по выручке <small>млн ₽</small></div>
+        <div class="holding-block">${top}</div>
       </div>
     </div>
   `;
@@ -398,24 +396,32 @@ function renderMarket(d) {
   const items = (d.items || []).filter(x => x.category === "market");
   const fresh = items.filter(x => x.is_fresh);
   const old = items.filter(x => !x.is_fresh);
+  const dig = d.digest || {};
 
-  let html = digestHeroHtml(d);
+  let html = summaryBlock("Обзор рынка", dig.market_summary, dig.market_bullets);
+
   const byTheme = {};
   for (const it of fresh) {
     const t = it.theme || "Общие новости";
     (byTheme[t] = byTheme[t] || []).push(it);
   }
   for (const [theme, list] of Object.entries(byTheme)) {
-    html += `<div class="section-title">${esc(theme)} (${list.length})</div>` + list.map(cardHtml).join("");
+    html += `<div class="section-head">${esc(theme)} <small>${list.length}</small></div>`;
+    html += list.map(cardHtml).join("");
   }
-  if (!fresh.length) html += `<div class="empty">Свежих новостей за 7 дней нет. Ниже — за 30 дней.</div>`;
-  if (old.length) html += `<div class="section-title">Архив за 30 дней</div>` + old.slice(0, 30).map(cardHtml).join("");
+  if (old.length) {
+    html += `<div class="section-head">Архив за 30 дней <small>${old.length}</small></div>`;
+    html += old.slice(0, 25).map(cardHtml).join("");
+  }
   document.getElementById("tab-market").innerHTML = html;
 }
 
 function renderCompetitors(d) {
   const items = (d.items || []).filter(x => x.category === "competitor");
   const fresh = items.filter(x => x.is_fresh);
+  const dig = d.digest || {};
+  let html = summaryBlock("Обзор активности конкурентов", dig.competitor_summary, dig.competitor_bullets);
+
   const grouped = {};
   for (const it of (fresh.length ? fresh : items)) {
     const h = it.holding || "Другие";
@@ -425,17 +431,11 @@ function renderCompetitors(d) {
     grouped[h][c].push(it);
   }
 
-  if (!Object.keys(grouped).length) {
-    document.getElementById("tab-competitors").innerHTML = '<div class="empty">Новостей по конкурентам не найдено</div>';
-    return;
-  }
-
-  let html = "";
   for (const [holding, comps] of Object.entries(grouped)) {
     html += `<div class="holding-block"><div class="holding-title">${esc(holding)}</div>`;
     for (const [company, list] of Object.entries(comps)) {
-      html += `<div class="company-item"><div class="company-head"><span>${esc(company)}</span><span class="company-fin">${list.length} публ.</span></div>`;
-      html += list.slice(0, 5).map(cardHtml).join("");
+      html += `<div class="company-row"><div class="company-head"><span>${esc(company)}</span><span class="company-fin">${list.length} публ.</span></div>`;
+      html += list.slice(0, 4).map(cardHtml).join("");
       html += `</div>`;
     }
     html += `</div>`;
@@ -452,25 +452,27 @@ function renderTable(d) {
     return `
       <tr>
         <td>${esc(c.holding)}</td>
-        <td><strong>${esc(c.name)}</strong><br><small style="color:#6b6b6b">ИНН ${esc(c.inn)}</small></td>
-        <td class="num-cell">${c.revenue_2025.toLocaleString("ru-RU")}</td>
-        <td class="num-cell ${gClass}">${gText}</td>
-        <td class="num-cell">${c.profit_2025 != null ? c.profit_2025.toLocaleString("ru-RU") : "—"}</td>
+        <td><strong>${esc(c.name)}</strong><br><small style="color:#5f6368">ИНН ${esc(c.inn)}</small></td>
+        <td class="num">${Number(c.revenue_latest).toLocaleString("ru-RU")}</td>
+        <td class="num">${esc(c.revenue_year || "—")}</td>
+        <td class="num ${gClass}">${gText}</td>
+        <td class="num">${c.profit_latest != null ? Number(c.profit_latest).toLocaleString("ru-RU") : "—"}</td>
         <td>${esc(c.okved)}</td>
         <td>${c.site ? `<a href="${esc(c.site)}" target="_blank" rel="noopener">сайт</a>` : "—"}</td>
       </tr>`;
   }).join("");
 
   document.getElementById("tab-table").innerHTML = `
-    <div class="section-title">Финансовые показатели 2025 (млн ₽)</div>
+    <div class="section-head">Финансовые показатели конкурентов <small>млн ₽ · автообновление</small></div>
     <table>
       <thead>
         <tr>
           <th>Холдинг</th>
           <th>Компания</th>
-          <th class="num-cell">Выручка 2025</th>
-          <th class="num-cell">Динамика</th>
-          <th class="num-cell">Прибыль 2025</th>
+          <th class="num">Выручка</th>
+          <th class="num">Год</th>
+          <th class="num">Динамика</th>
+          <th class="num">Прибыль</th>
           <th>ОКВЭД</th>
           <th>Сайт</th>
         </tr>
@@ -492,9 +494,8 @@ document.querySelectorAll(".tab").forEach(btn => {
 fetch("news.json")
   .then(r => r.json())
   .then(data => {
-    DATA = data;
-    document.getElementById("meta").textContent =
-      `Период: ${data.period_from || ""} — ${data.period_to || ""} · Обновлено: ${data.updated_human || "—"}`;
+    document.getElementById("meta").innerHTML =
+      `Выпуск: <strong>${esc(data.period_from || "")} — ${esc(data.period_to || "")}</strong><br>Обновлено: ${esc(data.updated_human || "—")}`;
     renderKpis(data);
     renderDigest(data);
     renderMarket(data);
