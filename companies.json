@@ -3,73 +3,73 @@
     {
       "holding": "Данафлекс",
       "companies": [
-        {"name": "ЗАО Данафлекс", "inn": "1622003425", "revenue_2024": null, "revenue_2021": 4683.3, "profit_2021": 562.7, "okved": "22.22", "site": "http://www.danaflex.info/", "query": "Данафлекс упаковка"},
-        {"name": "Данафлекс-нано", "inn": "1655177480", "revenue_2024": null, "revenue_2021": 14513.6, "profit_2021": 419.8, "okved": "22.22", "site": "", "query": "Данафлекс-нано"},
-        {"name": "Данафлекс-Алабуга", "inn": "1646042960", "revenue_2024": null, "revenue_2021": 6749.3, "profit_2021": 375.7, "okved": "22.22", "site": "", "query": "Данафлекс Алабуга"},
-        {"name": "Конфлекс", "inn": "7806109091", "revenue_2024": 4982.0, "revenue_2023": 4557.1, "profit_2024": 365.93, "profit_2023": 210.5, "okved": "18.12", "site": "http://www.conflex.ru/", "query": "Конфлекс упаковка"},
-        {"name": "Планета-Центр", "inn": "5505029515", "revenue_2024": 6383.5, "revenue_2023": 5971.7, "profit_2024": 821.6, "profit_2023": 721.0, "okved": "22.22", "site": "http://bopp.mega-pak.ru/", "query": "Планета-Центр упаковка"},
-        {"name": "Новопласт ПОФ-ФЛЕКСО", "inn": "7801219326", "revenue_2024": 8039.0, "revenue_2023": 7973.2, "profit_2024": 576.7, "profit_2023": 818.8, "okved": "22.22", "site": "http://www.pof-flexo.spb.ru/", "query": "Новопласт ПОФ-ФЛЕКСО"},
-        {"name": "Лимпак", "inn": "3705010853", "revenue_2024": 1302.3, "revenue_2023": 709.2, "profit_2024": 92.0, "profit_2023": 72.7, "okved": "18.12", "site": "http://limpack.ru/", "query": "Лимпак упаковка"},
-        {"name": "НТЛ", "inn": "7804470190", "revenue_2024": 4040.7, "revenue_2023": 3371.9, "profit_2024": 298.6, "profit_2023": 251.4, "okved": "22.22", "site": "http://ntlpacking.ru/", "query": "НТЛ упаковка"},
-        {"name": "ЭДАС Пак", "inn": "7729329445", "revenue_2024": 6828.0, "revenue_2023": 5596.5, "profit_2024": 323.4, "profit_2023": 394.2, "okved": "18.12", "site": "https://edaspack.ru/contacts", "query": "ЭДАС Пак упаковка"},
-        {"name": "ДЗГУ", "inn": "5007043676", "revenue_2024": 2360.3, "revenue_2023": 2504.7, "profit_2024": 139.5, "profit_2023": 394.3, "okved": "22.22", "site": "https://dzgu.ru/", "query": "ДЗГУ упаковка"},
-        {"name": "Мир упаковки", "inn": "2538079234", "revenue_2024": 3128.9, "revenue_2023": 2739.5, "profit_2024": 7.4, "profit_2023": 75.1, "okved": "46.49", "site": "https://mirupak.ru/", "query": "Мир упаковки компания"},
-        {"name": "Артфлекс", "inn": "7801217576", "revenue_2024": 1978.7, "revenue_2023": 1870.8, "profit_2024": 12.34, "profit_2023": 42.9, "okved": "22.21", "site": "https://artflex.ru/", "query": "Артфлекс упаковка"},
-        {"name": "Десногорский полимер", "inn": "6724007259", "revenue_2024": 4274.6, "revenue_2023": 3870.3, "profit_2024": 56.4, "profit_2023": 116.4, "okved": "22.22", "site": "http://dppsm.ru", "query": "Десногорский полимер"},
-        {"name": "Орфей", "inn": "2636031417", "revenue_2024": 5230.7, "revenue_2023": 4687.8, "profit_2024": 491.2, "profit_2023": 711.0, "okved": "18.12", "site": "http://www.orfey.ru", "query": "Орфей упаковка полиграфия"},
-        {"name": "Ерматель", "inn": "5406052094", "revenue_2024": 3217.2, "revenue_2023": 2850.7, "profit_2024": 473.0, "profit_2023": 397.1, "okved": "18.12", "site": "http://ermatel.ru/", "query": "Ерматель упаковка"},
-        {"name": "Кубротопак", "inn": "2312108564", "revenue_2024": 1327.5, "revenue_2023": 1314.9, "profit_2024": 162.4, "profit_2023": 183.4, "okved": "22.21", "site": "http://www.kubrotopack.ru/", "query": "Кубротопак"},
-        {"name": "Белфлексопак", "inn": "7715146000", "revenue_2024": 1552.7, "revenue_2023": 1383.3, "profit_2024": 53.5, "profit_2023": 53.9, "okved": "46.49", "site": "https://belflexopack.ru/", "query": "Белфлексопак"},
-        {"name": "Пакетти", "inn": "7733115679", "revenue_2024": 5131.5, "revenue_2023": 4710.3, "profit_2024": 387.7, "profit_2023": 368.1, "okved": "22.21", "site": "https://www.paketti.ru", "query": "Пакетти упаковка"},
-        {"name": "НПК Технолог", "inn": "7811311761", "revenue_2024": 5110.0, "revenue_2023": 4075.0, "profit_2024": 427.8, "profit_2023": 279.6, "okved": "22.29.2", "site": "https://www.technologltd.ru/", "query": "НПК Технолог упаковка"},
-        {"name": "ДПО Пластик", "inn": "5249015251", "revenue_2024": 4630.5, "revenue_2023": 3561.2, "profit_2024": 51.1, "profit_2023": 48.5, "okved": "22.29", "site": "https://www.dplast.ru", "query": "ДПО Пластик упаковка"},
-        {"name": "Полипак", "inn": "5036155751", "revenue_2024": 1745.2, "revenue_2023": 1519.5, "profit_2024": 17.8, "profit_2023": 9.9, "okved": "22.22", "site": "https://poliupak.ru/", "query": "ООО Полипак упаковка"},
-        {"name": "Лидер-Пак", "inn": "7814247560", "revenue_2024": 1407.6, "revenue_2023": 1072.2, "profit_2024": 84.2, "profit_2023": 49.4, "okved": "46.90", "site": "https://liderpack.net/kontakti/", "query": "Лидер-Пак упаковка"},
-        {"name": "ФСК (Флексо-Сервис)", "inn": "7704822088", "revenue_2024": 998.6, "revenue_2023": 908.9, "profit_2024": 104.6, "profit_2023": 94.5, "okved": "32.9", "site": "https://www.flexo-service.ru/", "query": "ФСК Флексо-Сервис упаковка"},
-        {"name": "Аст-групп", "inn": "4632235822", "revenue_2024": 1426.3, "revenue_2023": 1052.8, "profit_2024": 101.2, "profit_2023": 65.8, "okved": "22.21", "site": "https://astgrupp.com/", "query": "Аст-групп упаковка"},
-        {"name": "Трансмаркет", "inn": "4630027182", "revenue_2024": 1714.4, "revenue_2023": 1377.6, "profit_2024": 17.7, "profit_2023": 5.9, "okved": "46.90", "site": "https://transmarket46.ru/", "query": "Трансмаркет упаковка"},
-        {"name": "Контрольный пакет", "inn": "273054051", "revenue_2024": 1350.9, "revenue_2023": 1315.4, "profit_2024": 6.5, "profit_2023": 4.6, "okved": "22.22", "site": "https://cpok.ru/contacts/", "query": "Контрольный пакет упаковка"},
-        {"name": "Хоупак", "inn": "3438000480", "revenue_2024": null, "revenue_2022": 2116.8, "profit_2022": 422.8, "okved": "18.12", "site": "https://houpack.ru/kontakty/", "query": "Хоупак упаковка"}
+        {"name": "ЗАО Данафлекс", "inn": "1622003425", "revenue_2025": null, "revenue_2024": null, "profit_2025": null, "okved": "22.22", "site": "http://www.danaflex.info/", "query": "Данафлекс упаковка"},
+        {"name": "Данафлекс-нано", "inn": "1655177480", "revenue_2025": null, "revenue_2024": null, "profit_2025": null, "okved": "22.22", "site": "", "query": "Данафлекс-нано"},
+        {"name": "Данафлекс-Алабуга", "inn": "1646042960", "revenue_2025": null, "revenue_2024": null, "profit_2025": null, "okved": "22.22", "site": "", "query": "Данафлекс Алабуга"},
+        {"name": "Конфлекс", "inn": "7806109091", "revenue_2025": 4979.5, "revenue_2024": 4982.0, "profit_2025": 300.2, "okved": "18.12", "site": "http://www.conflex.ru/", "query": "Конфлекс упаковка"},
+        {"name": "Планета-Центр", "inn": "5505029515", "revenue_2025": 6052.0, "revenue_2024": 6383.5, "profit_2025": 710.1, "okved": "22.22", "site": "http://bopp.mega-pak.ru/", "query": "Планета-Центр упаковка"},
+        {"name": "Новопласт ПОФ-ФЛЕКСО", "inn": "7801219326", "revenue_2025": 7636.7, "revenue_2024": 8039.0, "profit_2025": null, "okved": "22.22", "site": "http://www.pof-flexo.spb.ru/", "query": "Новопласт ПОФ-ФЛЕКСО"},
+        {"name": "Лимпак", "inn": "3705010853", "revenue_2025": null, "revenue_2024": 1302.3, "profit_2025": null, "okved": "18.12", "site": "http://limpack.ru/", "query": "Лимпак упаковка"},
+        {"name": "НТЛ", "inn": "7804470190", "revenue_2025": null, "revenue_2024": 4040.7, "profit_2025": null, "okved": "22.22", "site": "http://ntlpacking.ru/", "query": "НТЛ упаковка"},
+        {"name": "ЭДАС Пак", "inn": "7729329445", "revenue_2025": 5661.6, "revenue_2024": 6828.0, "profit_2025": 281.0, "okved": "18.12", "site": "https://edaspack.ru/contacts", "query": "ЭДАС Пак упаковка"},
+        {"name": "ДЗГУ", "inn": "5007043676", "revenue_2025": null, "revenue_2024": 2360.3, "profit_2025": null, "okved": "22.22", "site": "https://dzgu.ru/", "query": "ДЗГУ упаковка"},
+        {"name": "Мир упаковки", "inn": "2538079234", "revenue_2025": null, "revenue_2024": 3128.9, "profit_2025": null, "okved": "46.49", "site": "https://mirupak.ru/", "query": "Мир упаковки компания"},
+        {"name": "Артфлекс", "inn": "7801217576", "revenue_2025": null, "revenue_2024": 1978.7, "profit_2025": null, "okved": "22.21", "site": "https://artflex.ru/", "query": "Артфлекс упаковка"},
+        {"name": "Десногорский полимер", "inn": "6724007259", "revenue_2025": null, "revenue_2024": 4274.6, "profit_2025": null, "okved": "22.22", "site": "http://dppsm.ru", "query": "Десногорский полимер"},
+        {"name": "Орфей", "inn": "2636031417", "revenue_2025": null, "revenue_2024": 5230.7, "profit_2025": null, "okved": "18.12", "site": "http://www.orfey.ru", "query": "Орфей упаковка полиграфия"},
+        {"name": "Ерматель", "inn": "5406052094", "revenue_2025": null, "revenue_2024": 3217.2, "profit_2025": null, "okved": "18.12", "site": "http://ermatel.ru/", "query": "Ерматель упаковка"},
+        {"name": "Кубротопак", "inn": "2312108564", "revenue_2025": null, "revenue_2024": 1327.5, "profit_2025": null, "okved": "22.21", "site": "http://www.kubrotopack.ru/", "query": "Кубротопак"},
+        {"name": "Белфлексопак", "inn": "7715146000", "revenue_2025": null, "revenue_2024": 1552.7, "profit_2025": null, "okved": "46.49", "site": "https://belflexopack.ru/", "query": "Белфлексопак"},
+        {"name": "Пакетти", "inn": "7733115679", "revenue_2025": null, "revenue_2024": 5131.5, "profit_2025": null, "okved": "22.21", "site": "https://www.paketti.ru", "query": "Пакетти упаковка"},
+        {"name": "НПК Технолог", "inn": "7811311761", "revenue_2025": null, "revenue_2024": 5110.0, "profit_2025": null, "okved": "22.29.2", "site": "https://www.technologltd.ru/", "query": "НПК Технолог упаковка"},
+        {"name": "ДПО Пластик", "inn": "5249015251", "revenue_2025": null, "revenue_2024": 4630.5, "profit_2025": null, "okved": "22.29", "site": "https://www.dplast.ru", "query": "ДПО Пластик упаковка"},
+        {"name": "Полипак", "inn": "5036155751", "revenue_2025": null, "revenue_2024": 1745.2, "profit_2025": null, "okved": "22.22", "site": "https://poliupak.ru/", "query": "ООО Полипак упаковка"},
+        {"name": "Лидер-Пак", "inn": "7814247560", "revenue_2025": null, "revenue_2024": 1407.6, "profit_2025": null, "okved": "46.90", "site": "https://liderpack.net/kontakti/", "query": "Лидер-Пак упаковка"},
+        {"name": "ФСК (Флексо-Сервис)", "inn": "7704822088", "revenue_2025": null, "revenue_2024": 998.6, "profit_2025": null, "okved": "32.9", "site": "https://www.flexo-service.ru/", "query": "ФСК Флексо-Сервис упаковка"},
+        {"name": "Аст-групп", "inn": "4632235822", "revenue_2025": null, "revenue_2024": 1426.3, "profit_2025": null, "okved": "22.21", "site": "https://astgrupp.com/", "query": "Аст-групп упаковка"},
+        {"name": "Трансмаркет", "inn": "4630027182", "revenue_2025": null, "revenue_2024": 1714.4, "profit_2025": null, "okved": "46.90", "site": "https://transmarket46.ru/", "query": "Трансмаркет упаковка"},
+        {"name": "Контрольный пакет", "inn": "273054051", "revenue_2025": null, "revenue_2024": 1350.9, "profit_2025": null, "okved": "22.22", "site": "https://cpok.ru/contacts/", "query": "Контрольный пакет упаковка"},
+        {"name": "Хоупак", "inn": "3438000480", "revenue_2025": null, "revenue_2024": null, "profit_2025": null, "okved": "18.12", "site": "https://houpack.ru/kontakty/", "query": "Хоупак упаковка"}
       ]
     },
     {
       "holding": "Нова Ролл",
       "companies": [
-        {"name": "Нова Ролл Пак", "inn": "5038121998", "revenue_2024": 10340.2, "revenue_2023": 8854.6, "profit_2024": 279.2, "profit_2023": 123.2, "okved": "22.21", "site": "https://novaroll.ru/", "query": "Нова Ролл упаковка"},
-        {"name": "ТИКО", "inn": "5214007595", "revenue_2024": null, "revenue_2021": 3616.1, "profit_2021": 81.5, "okved": "22.22", "site": "https://www.tikoplastic.com/", "query": "ТИКО пластик упаковка"},
-        {"name": "Унифлекс", "inn": "9715228401", "revenue_2024": 3483.3, "revenue_2023": 3265.0, "profit_2024": 63.8, "profit_2023": 58.6, "okved": "46.19", "site": "https://www.uniflex.by/", "query": "Унифлекс упаковка"}
+        {"name": "Нова Ролл Пак", "inn": "5038121998", "revenue_2025": 8869.6, "revenue_2024": 10340.2, "profit_2025": 53.9, "okved": "22.21", "site": "https://novaroll.ru/", "query": "Нова Ролл упаковка"},
+        {"name": "ТИКО", "inn": "5214007595", "revenue_2025": 3500.0, "revenue_2024": null, "profit_2025": null, "okved": "22.22", "site": "https://www.tikoplastic.com/", "query": "ТИКО пластик упаковка"},
+        {"name": "Унифлекс", "inn": "9715228401", "revenue_2025": null, "revenue_2024": 3483.3, "profit_2025": null, "okved": "46.19", "site": "https://www.uniflex.by/", "query": "Унифлекс упаковка"}
       ]
     },
     {
       "holding": "ГК Готэк / Монди",
       "companies": [
-        {"name": "Переславль (Монди)", "inn": "7608021328", "revenue_2024": 5659.5, "revenue_2023": 5826.2, "profit_2024": 705.7, "profit_2023": 1004.6, "okved": "22.22", "site": "https://www.mondigroup.com/", "query": "Переславль Монди упаковка"},
-        {"name": "Арамиль (Монди)", "inn": "6685148334", "revenue_2024": 4900.4, "revenue_2023": 4226.9, "profit_2024": 693.1, "profit_2023": 382.3, "okved": "22.22", "site": "https://www.mondigroup.com/", "query": "Арамиль Монди упаковка"},
-        {"name": "Готэк Полипак", "inn": "4633000171", "revenue_2024": 3563.0, "revenue_2023": 3234.7, "profit_2024": 189.4, "profit_2023": 125.6, "okved": "18.1", "site": "", "query": "Готэк Полипак"}
+        {"name": "Переславль (Готэк-Полипак)", "inn": "7608021328", "revenue_2025": 5432.5, "revenue_2024": 5659.5, "profit_2025": 545.3, "okved": "22.22", "site": "https://www.mondigroup.com/", "query": "Переславль Монди упаковка"},
+        {"name": "Арамиль (Монди)", "inn": "6685148334", "revenue_2025": null, "revenue_2024": 4900.4, "profit_2025": null, "okved": "22.22", "site": "https://www.mondigroup.com/", "query": "Арамиль Монди упаковка"},
+        {"name": "Готэк Полипак", "inn": "4633000171", "revenue_2025": 3260.0, "revenue_2024": 3563.0, "profit_2025": 190.9, "okved": "18.1", "site": "", "query": "Готэк Полипак"}
       ]
     },
     {
       "holding": "СоюзПолимер",
       "companies": [
-        {"name": "СоюзПолимер", "inn": "7411016345", "revenue_2024": 7277.0, "revenue_2023": 4052.6, "profit_2024": 821.8, "profit_2023": 695.0, "okved": "22.22", "site": "https://ptk-sp.ru/", "query": "СоюзПолимер упаковка"},
-        {"name": "Неопак", "inn": "5404475633", "revenue_2024": 4719.4, "revenue_2023": 3588.8, "profit_2024": 39.4, "profit_2023": 121.2, "okved": "22.22", "site": "https://n-pak.ru/", "query": "Неопак упаковка"},
-        {"name": "Флексопринт", "inn": "7714156246", "revenue_2024": 4345.0, "revenue_2023": 4152.4, "profit_2024": 418.0, "profit_2023": 23.1, "okved": "18.12", "site": "https://www.flexoprint-msk.ru/", "query": "Флексопринт упаковка"},
-        {"name": "Бора", "inn": "4346055628", "revenue_2024": 2576.6, "revenue_2023": 2018.2, "profit_2024": 221.5, "profit_2023": 256.5, "okved": "18.12", "site": "https://bora-kirov.ru/", "query": "Бора Киров упаковка"}
+        {"name": "СоюзПолимер", "inn": "7411016345", "revenue_2025": 7116.3, "revenue_2024": 7277.0, "profit_2025": null, "okved": "22.22", "site": "https://ptk-sp.ru/", "query": "СоюзПолимер упаковка"},
+        {"name": "Неопак", "inn": "5404475633", "revenue_2025": 4700.0, "revenue_2024": 4719.4, "profit_2025": null, "okved": "22.22", "site": "https://n-pak.ru/", "query": "Неопак упаковка"},
+        {"name": "Флексопринт", "inn": "7714156246", "revenue_2025": 3310.0, "revenue_2024": 4345.0, "profit_2025": 51.5, "okved": "18.12", "site": "https://www.flexoprint-msk.ru/", "query": "Флексопринт упаковка"},
+        {"name": "Бора", "inn": "4346055628", "revenue_2025": 2708.8, "revenue_2024": 2576.6, "profit_2025": null, "okved": "18.12", "site": "https://bora-kirov.ru/", "query": "Бора Киров упаковка"}
       ]
     },
     {
       "holding": "Импресс",
       "companies": [
-        {"name": "ИМПРЕСС ФЛЕКСИБЛЗ", "inn": "5038127196", "revenue_2024": 1182.4, "revenue_2023": 1386.9, "profit_2024": 11.8, "profit_2023": 17.0, "okved": "22.22", "site": "https://im-press.ru/", "query": "Импресс Флексиблз"},
-        {"name": "ИМПРЕСС АРТ", "inn": "5038107834", "revenue_2024": 7502.8, "revenue_2023": 6273.3, "profit_2024": 470.0, "profit_2023": 753.5, "okved": "18.12", "site": "", "query": "Импресс Арт упаковка"}
+        {"name": "ИМПРЕСС ФЛЕКСИБЛЗ", "inn": "5038127196", "revenue_2025": null, "revenue_2024": 1182.4, "profit_2025": null, "okved": "22.22", "site": "https://im-press.ru/", "query": "Импресс Флексиблз"},
+        {"name": "ИМПРЕСС АРТ", "inn": "5038107834", "revenue_2025": 8005.3, "revenue_2024": 7502.8, "profit_2025": 341.3, "okved": "18.12", "site": "", "query": "Импресс Арт упаковка"}
       ]
     },
     {
       "holding": "Независимые игроки",
       "companies": [
-        {"name": "Гаммафлекс", "inn": "411114607", "revenue_2024": 2446.6, "revenue_2023": 1897.7, "profit_2024": 113.3, "profit_2023": 23.6, "okved": "22.22", "site": "http://www.gammaflex.ru/", "query": "Гаммафлекс упаковка"},
-        {"name": "Дельта пак", "inn": "3627015690", "revenue_2024": 3212.9, "revenue_2023": 2818.5, "profit_2024": 394.9, "profit_2023": 492.3, "okved": "22.29.2", "site": "http://www.dpack.ru/", "query": "Дельта Пак упаковка"},
-        {"name": "Таурас-пласт", "inn": "7814153055", "revenue_2024": 2044.2, "revenue_2023": 1656.7, "profit_2024": 25.0, "profit_2023": 12.9, "okved": "22.22", "site": "https://tauras-pack.ru/", "query": "Таурас-Пласт упаковка"}
+        {"name": "Гаммафлекс", "inn": "411114607", "revenue_2025": 3940.0, "revenue_2024": 2446.6, "profit_2025": null, "okved": "22.22", "site": "http://www.gammaflex.ru/", "query": "Гаммафлекс упаковка"},
+        {"name": "Дельта пак", "inn": "3627015690", "revenue_2025": 3271.0, "revenue_2024": 3212.9, "profit_2025": null, "okved": "22.29.2", "site": "http://www.dpack.ru/", "query": "Дельта Пак упаковка"},
+        {"name": "Таурас-пласт", "inn": "7814153055", "revenue_2025": 1780.0, "revenue_2024": 2044.2, "profit_2025": null, "okved": "22.22", "site": "https://tauras-pack.ru/", "query": "Таурас-Пласт упаковка"}
       ]
     }
   ]
