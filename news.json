@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-15T13:10:52.278332+00:00",
-  "updated_human": "15.12.2026 13:10 UTC",
+  "updated_at": "2026-12-15T13:35:20.668793+00:00",
+  "updated_human": "15.12.2026 13:35 UTC",
   "period_from": "08.12.2026",
   "period_to": "15.12.2026",
   "total": 18,
-  "fresh_total": 11,
+  "fresh_total": 9,
   "stats": {
-    "market_fresh": 11,
+    "market_fresh": 9,
     "competitor_fresh": 0,
     "companies_with_news": 0
   },
   "digest": {
-    "lead": "В этой неделе наблюдается активное расширение отечественного производства гибкой упаковки и появление новых технологий переработки, одновременно с падением мировых цен на полиэтилен.",
-    "market_summary": "Российские учёные представили новые методы переработки пластиковых бутылок и упаковки, что усиливает потенциал замкнутого цикла. В Туркестанской области открыто несколько заводов по производству пластиковой и пищевой упаковки, что повышает локальную ёмкость производства. На глобальном рынке цены на полиэтилен продолжают снижаться, создавая ценовое давление для отечественных производителей. Кроме того, обнаруженный фермент бактерии с мусорного полигона облегчает переработку полиэтилена, а компания Mars инициирует разработку бумажных альтернатив пластиковой упаковке.",
-    "competitor_summary": "В отчёте отсутствуют сведения о значимых действиях конкурентов на российском рынке гибкой упаковки.",
+    "lead": "Российские разработки в переработке пластика и открытие новых заводов в Туркестане усиливают локальное производство, тогда как мировые цены на полиэтилен продолжают снижаться.",
+    "market_summary": "В России объявлен прорыв в технологии переработки пластиковых бутылок в новую тару, что может снизить зависимость от импортного сырья. В Туркестанской области открыты несколько заводов по выпуску пластиковой и пищевой упаковки, расширяя отечественные мощности. На международных рынках цены на полиэтилен демонстрируют нисходящий тренд, создавая благоприятные условия для импорта сырья. Компания Mars объявила о сотрудничестве с мировыми производителями для создания бумажных альтернатив пластиковой упаковке, что отражает растущий интерес к экологичным решениям. В региональном контексте заключён контракт на поставку пакетов в Казахстан стоимостью $40 млн, указывающий на рост спроса в соседних странах.",
+    "competitor_summary": "Нет значимых новостей о конкурентах за рассматриваемый период.",
     "market_bullets": [
-      "Запущено несколько новых заводов по производству пластиковой и пищевой упаковки в Туркестане",
-      "Учёные разработали новые технологии переработки пластиковых бутылок и упаковки",
-      "Мировые цены на полиэтилен демонстрируют нисходящий тренд",
-      "Бактериальный фермент облегчает переработку полиэтилена"
+      "Разработан метод переработки PET‑бутылок в новую тару.",
+      "В Туркестане открыты несколько заводов пластиковой и пищевой упаковки, увеличивая локальное производство.",
+      "Мировые котировки полиэтилена в начале декабря находятся в нисходящем тренде.",
+      "Mars инициирует разработку бумажных альтернатив пластиковой упаковке."
     ],
     "competitor_bullets": [],
     "ai_generated": true,
@@ -27,7 +27,7 @@
   "items": [
     {
       "title": "Российские ученые нашли способ перерабатывать пластиковые бутылки для повторного производства новой тары",
-      "summary": "Российские исследователи объявили о процессе, позволяющем превращать использованные пластиковые бутылки в сырьё для новой тары, что укрепляет циркулярную экономику.",
+      "summary": "Российские учёные создали технологию, позволяющую перерабатывать пластиковые бутылки в новую тару, что может снизить объём отходов.",
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQYmU2RkJVdDc3b0VmVEc1aVRGa0p4SGd4NVF3SWZiZEhaMk55VzVjdUJfNERqbDVNelRZdEJUWC1zdzY3VEQwUjVLQXM2c0plQjRhcWRlT0RDbWhsMl9oeVdnQjF0aUtobGNKTFFNa1c3eDA2bzlZUGh3SXRQU1BDc2puNV9TUGJtcUx6NGZLT2Y?oc=5",
       "source": "Отраслевые СМИ",
       "published": "2026-12-15T11:19:29+00:00",
@@ -42,7 +42,7 @@
     },
     {
       "title": "В Туркестанской области открыли завод пластиковой упаковки - Check-point.kz",
-      "summary": "В Туркестанской области началась работа нового завода по производству пластиковой упаковки, расширяя местные производственные мощности.",
+      "summary": "В Туркестанской области запущен завод по производству пластиковой упаковки, расширяя отечественные производственные мощности.",
       "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8yMTdtcklyYmU0dE1NOFBSMk1WMXRwdWgzQXlOaW13SnBtSzBfZVRIVUk1R21pVjR3OTJFdlpPYUY3V1VwRUNRZEdwYjVBMGdERzVNbFlB?oc=5",
       "source": "Отраслевые СМИ",
       "published": "2026-12-14T16:43:54+00:00",
@@ -57,7 +57,7 @@
     },
     {
       "title": "Мешки для Казахстана на $40 млн: что надо знать о рынке упаковки",
-      "summary": "Отчёт описывает рынок поставок полиэтиленовых мешков в Казахстан объёмом около 40 млн долларов, подчёркивая растущий спрос.",
+      "summary": "Подписан контракт на поставку пакетов в Казахстан на сумму $40 млн, свидетельствующий о росте спроса в регионе.",
       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVGNrUU1PSnVZUVNmbDJ5ZHNBbmtYR01BLVp3YlM3U0NrbTdHYkVKZ2xrUTE2TWtlVWlqNXAwNVA4M0ZxWm82Nk80ekgxN0lGTUY1ZERNMUcwbzhSUFJjaWFULTQxRkU1NTNtalhST3ViSmViaDY3SDFHekZSUUVTV1ZFV0dvV0RtSlAxTkY4OVViZlREaVZJcU5haGY?oc=5",
       "source": "Отраслевые СМИ",
       "published": "2026-12-14T11:01:56+00:00",
@@ -71,23 +71,8 @@
       "ai_written": true
     },
     {
-      "title": "Российские ученые предложили новый способ переработки пластиковой упаковки",
-      "summary": "Учёные предложили альтернативный способ переработки пластиковой упаковки, направленный на повышение эффективности обработки отходов.",
-      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9rVlI4OXNkalRiQVNZUHdWTzM0OHkwMXhfNkY4dGFjb0p1bGdyVGY2QjU0OU1maVY3b2V0b1Q1WW9vdw?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-14T02:07:03+00:00",
-      "published_human": "14.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Экология и регулирование",
-      "company": "",
-      "holding": "",
-      "query": "переработка полиэтилена упаковка",
-      "ai_written": true
-    },
-    {
       "title": "В Туркестане открыли завод по производству пластиковой упаковки - Check-point.kz",
-      "summary": "В Туркестане открыт ещё один завод по выпуску пластиковой упаковки, усиливая региональное производство.",
+      "summary": "В Туркестане открыт завод пластиковой упаковки, усиливая локальное производство в отрасли.",
       "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9RcnJLMF9NVFdLX1h2WThpcllPWE16RTNRaG83cGRIWEREdUlKMUMxYVVPNHUtbjNnMnBMb3RTQXUyTWZyakJ6RVY3N0VTVWtXSm5pbHFn?oc=5",
       "source": "Отраслевые СМИ",
       "published": "2026-12-11T16:21:32+00:00",
@@ -102,7 +87,7 @@
     },
     {
       "title": "В Туркестане ввели производство пластиковой упаковки — Тазабек CA",
-      "summary": "Компания Tazabek CA сообщила о запуске производства пластиковой упаковки в Туркестане.",
+      "summary": "В Туркестане введено в эксплуатацию производство пластиковой упаковки, повышая национальную независимость от импорта.",
       "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBWT2RkRTVQUWhOQXI3d3hDWkh2ZWNZMEVlWTdGeUJpbUpzOUZMemoweXlPUWtCZmMyZVFyazUxNUlLQ2d0WnJIVWxpakI0Zw?oc=5",
       "source": "Отраслевые СМИ",
       "published": "2026-12-11T13:51:59+00:00",
@@ -117,7 +102,7 @@
     },
     {
       "title": "В Туркестане запустили завод по выпуску пищевой упаковки",
-      "summary": "В Туркестане стартовал новый производственный участок пищевой пластиковой упаковки, ориентированный на продовольственный сектор.",
+      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
       "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPd1BwYVNmYkI5WVAwVFRvalFtaFpWX2d3eUtURjBpSlo5cERKZHByblROdXU5X0hRUjFsc09RSldjQTJwYjBtTWszMW1zWS1IMWRLdXNVNEZjOVhPQUJHdnlKYi1DLVMzSmxxMUttaWdTb3VsYl93X0FVS1I1cWtnamRrU19sVmNDb3ZOTWFHQdIBlAFBVV95cUxQVVRDR0dUTG11SkhJZGVIMFFzVnIxdE5tM3h6NzBfdGV4TkFUMHA4S0ZUVlUzZXdwU002TEVXVmt3Zlc5OThRWjhZcUFLZHJNTXUwQUdNcU5Ma2laeUVnbzFybmZhOGhSVjc1bC01SklWMFZESUctczAxZU83OUFYX3JJU3NkclBQb1hsX3ZwR3Z2NkZ5?oc=5",
       "source": "Отраслевые СМИ",
       "published": "2026-12-11T07:36:00+00:00",
@@ -128,11 +113,11 @@
       "company": "",
       "holding": "",
       "query": "производство пластиковой упаковки",
-      "ai_written": true
+      "ai_written": false
     },
     {
       "title": "В Туркестане развивается производство отечественной упаковки",
-      "summary": "В регионе развивается отечественное производство гибкой упаковки, снижая зависимость от импорта.",
+      "summary": "В Туркестане продолжается развитие отечественного производства упаковки, укрепляя отраслевую инфраструктуру.",
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPYnBKUFdNU2E2eV93ZGtiYUN3dU14VHVMWmEwU2JMNzVNZ2NIUEJaQVJNcUVsSVZVNU5VOGZEbzRsbWZVZ2FPcHJtMzhlSThXd2hiT3ZFb2tYY2lIM2xrR1BEQjN4YVgxeHVoV0RDdE5RS0xxQnVzVFBPZmU2eWpYNmxEUXdLWXhacTJPeUpUWHo1Q01OTFE?oc=5",
       "source": "Отраслевые СМИ",
       "published": "2026-12-11T06:19:08+00:00",
@@ -147,7 +132,7 @@
     },
     {
       "title": "Mars объединяет усилия с мировыми производителями для разработки бумажных альтернатив пластиковой упаковке",
-      "summary": "Mars объявил о сотрудничестве с мировыми производителями для создания бумажных альтернатив пластиковой упаковке.",
+      "summary": "Mars совместно с мировыми производителями работает над созданием бумажных альтернатив пластиковой упаковке.",
       "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQYzM0b0thNDhCMUhnTU5GSDVkY1l2MG81UUR4MjBhMTdFYldQaXI4akZIWFM3aERQWm55YUZkTC1uWE1tS0hiT2ZKaXhUWnRuaGp3dzR0bDVmbEpVbWQ1MVcwcy1PdHhLZVJQdjNEYTZMY010WVZTc2FvR21vX1N1cEg1S0ZmNjVqMDlwMnAwaEZ0WHlSZHJNNHF3Rk1VMm1OYlNscnZMWG5tRlVJOWdmX25KbXRXeE0tSWR5Vnk1cm9GWW52dzZ5TGZFTEJEZndFNlE1bFl6c3BKc1BFUnR0Z2llNzTSAfABQVVfeXFMTVZXazZzQnRQVzBzNnRPWVVyUUl3c2d6TDE2TjFlckFIbExqcjBOd3g5OGp3MjVfajUzbFFtS1cyTXdyWTNtY3M4VkZ0VE9ucW5vZVVSOWN6aEltcnh4Mmt2VHVVY3FLOWhoUFlyXzc5OW9BcDVBc3RiYi1QeE1RTUthSXpxd0tpdUpnTEhMUVNjbWpRLXVfMVY4U3dGcS1jYmEzaUI2a01wWVN1d0YwdnR6b1pJMENpekdCYTJkdlp0V2FHZGJPSG85ajJ1N25EdnFLSmxjOTFzbUJXQy1Cb0tUdjlaWWk0Ni1Id3ZndDlv?oc=5",
       "source": "Отраслевые СМИ",
       "published": "2026-12-10T13:01:25+00:00",
@@ -177,18 +162,18 @@
     },
     {
       "title": "Фермент бактерии с мусорного полигона облегчил переработку полиэтилена",
-      "summary": "Учёные выявили фермент бактерии, найденный на мусорном полигоне, который упрощает процесс переработки полиэтилена.",
+      "summary": "",
       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQaEd4VGNWMEstSjhuWVJueE01MnJ3WVF1VWZUMHNUMXVNUEg0TTZLejNfTHo4cTlNdmpMRjZuYktvdnR5RUR6T21weVNjdkdJczJuNlFQZldtWkMzRi0xQVpoSmtfOFhGSGxyRWhUbFVmODludXZEd3lNbDEzYnVpYXFXWTh0N3N6cEJUOHMxR25pVnluMjNwTDVVamhUYWQ1M0RGVkNsc2otbllQ?oc=5",
       "source": "Отраслевые СМИ",
       "published": "2026-12-07T13:14:53+00:00",
       "published_human": "07.12.2026",
-      "is_fresh": true,
+      "is_fresh": false,
       "category": "market",
       "theme": "Сырьё и материалы",
       "company": "",
       "holding": "",
       "query": "переработка полиэтилена упаковка",
-      "ai_written": true
+      "ai_written": false
     },
     {
       "title": "В Беларуси обновлена программа разработки стандартов в области переработки упаковки",
@@ -248,6 +233,21 @@
       "company": "",
       "holding": "",
       "query": "site:rosupack.com упаковка OR пленка",
+      "ai_written": false
+    },
+    {
+      "title": "Как и из чего производят упаковку для товаров в Казахстане",
+      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPbEJSVFMzSlRkeVdHU2owZFgtLXBocnBfN3hMVzJJVWYtdHN4Nm1uWHBCcTktNHVwaTU4VXBZWGdHVDcta0g0SW9laXNJdXhsdGlIYllOMEJOTUpxTlpJOGFQX00xdlIycW05cGtHQzRxYmJCX2hGN2VQV0xCUVpuWjd6ZUcySWhpVDFValFVY2xQeWwwOHZXal9MeTU1aGxyRl9xYVRrVzQ4V2tfYVNXWGlyc3NnOTJDb2NYSdIBwgFBVV95cUxQVUJya1pNY1RtOWswa2gwaWVEQjJfZks4eGdid2IzVXRRSTJEQzlJTDR2NjBOUlpNMXdReHlab2JSNFN5OXljOEU1MkFWR1NjRFlRQVRlTmh2THJfZlFwbS1ERlUxQnhKV3RYbnBoV2NlNXpicEUwRkl2eWhRMnJYdl9SME9SdlR4czJWQmlyMElCY214N0JXaHdsT2VUWkRQV1pTanJPZFRjNWowY2pzWWpCbk1QOVUycl9VRmZ2enVlZw?oc=5",
+      "source": "Отраслевые СМИ",
+      "published": "2026-11-22T08:00:00+00:00",
+      "published_human": "22.11.2026",
+      "is_fresh": false,
+      "category": "market",
+      "theme": "Общие новости отрасли",
+      "company": "",
+      "holding": "",
+      "query": "многослойная пленка упаковка",
       "ai_written": false
     },
     {
