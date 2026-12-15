@@ -11,6 +11,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,9 +22,13 @@ jobs:
           python-version: '3.11'
 
       - name: Install deps
-        run: pip install feedparser
+        run: pip install feedparser requests beautifulsoup4
 
       - name: Collect news
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_API_URL: ${{ vars.LLM_API_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
         run: python collect.py
 
       - name: Commit and push
@@ -34,6 +39,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "Нет изменений"
           else
-            git commit -m "Update news $(date -u +%Y-%m-%d)"
+            git commit -m "Update digest $(date -u +%Y-%m-%d)"
             git push
           fi
