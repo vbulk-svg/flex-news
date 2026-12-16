@@ -2,8 +2,8 @@ name: Weekly news update
 
 on:
   schedule:
-    - cron: '0 5 * * 1'
-  workflow_dispatch:
+    - cron: '0 5 * * 1'   # строго раз в неделю — понедельник 08:00 МСК
+  workflow_dispatch:       # ручной запуск — НЕ ЖАТЬ без необходимости
 
 permissions:
   contents: write
@@ -30,7 +30,7 @@ jobs:
       - name: Install deps
         run: pip install feedparser requests beautifulsoup4
 
-      - name: Collect news & send email
+      - name: Collect news
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
@@ -49,18 +49,15 @@ jobs:
             echo "Нет изменений"
             exit 0
           fi
-          git commit -m "Update digest $(date -u +%Y-%m-%d)"
-
+          git commit -m "Weekly digest $(date -u +%Y-%m-%d)"
           for attempt in 1 2 3; do
             if git push origin main; then
               echo "Push выполнен с попытки $attempt"
               exit 0
             fi
             if [ "$attempt" = "3" ]; then
-              echo "::error::Push не удался после 3 попыток"
               exit 1
             fi
-            echo "Push отклонён, выполняю pull --rebase и повторяю ($attempt/3)..."
-            git pull --rebase origin main
+            git pull --rebase -X ours origin main
             sleep $((attempt * 2))
           done
