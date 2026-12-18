@@ -7,7 +7,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
-from urllib.parse import quote
+from urllib.parse import quote, urljoin
 
 import feedparser
 import requests
@@ -19,6 +19,7 @@ ARCHIVE_DAYS = 30
 REQUEST_DELAY = 0.5
 MAX_ITEMS_PER_FEED = 25
 MAX_PAGE_FETCH = 45
+MAX_DIRECT_PER_SOURCE = 12
 
 HEADERS = {
     "User-Agent": (
@@ -28,6 +29,7 @@ HEADERS = {
     "Accept-Language": "ru-RU,ru;q=0.9,en;q=0.8",
 }
 
+# Google News RSS по отрасли
 INDUSTRY_SOURCES = [
     ("Unipack.ru", "site:unipack.ru гибкая упаковка OR пленка OR полиэтилен"),
     ("Полимеры & Пак", "site:polymerbranch.com гибкая упаковка OR полиэтилен"),
@@ -36,6 +38,15 @@ INDUSTRY_SOURCES = [
     ("RosUpack", "site:rosupack.com упаковка OR пленка"),
     ("Коммерсантъ", "site:kommersant.ru гибкая упаковка OR полиэтилен OR упаковка"),
     ("РБК", "site:rbc.ru гибкая упаковка OR полиэтилен OR упаковка"),
+]
+
+# Прямые страницы новостей российских отраслевых источников (страховка, если Google News молчит)
+DIRECT_MARKET_SOURCES = [
+    ("Unipack.ru", "https://unipack.ru/news/"),
+    ("Полимеры & Пак", "https://polymerbranch.com/news/"),
+    ("Plastinfo", "https://plastinfo.ru/news/"),
+    ("Маркет Репорт", "https://www.mrc.ru/news/"),
+    ("RosUpack", "https://rosupack.com/ru/media/news/"),
 ]
 
 INDUSTRY_KEYWORDS = [
@@ -49,12 +60,35 @@ INDUSTRY_KEYWORDS = [
     "barrier film packaging recycling",
 ]
 
-# Клиенты: агро, ритейл, зообизнес — только то, что важно для рынка гибкой упаковки
+# Клиенты через Google News
 CLIENT_SOURCES = [
     ("СпецАгроРесурс", "site:specagro.ru упаковка OR пленка OR фасовка OR маркировка OR пакет OR мешок"),
     ("Агроинвестор", "site:agroinvestor.ru упаковка OR пленка OR фасовка OR маркировка OR пакет OR мешок"),
     ("Retail.ru", "site:retail.ru упаковка OR пленка OR фасовка OR маркировка OR пакет OR дой-пак OR pouch"),
     ("Zooinform", "site:zooinform.ru упаковка OR пленка OR фасовка OR маркировка OR пакет OR дой-пак OR pouch"),
+]
+
+# Прямые страницы клиентов
+DIRECT_CLIENT_SOURCES = [
+    ("СпецАгроРесурс", "https://specagro.ru/news"),
+    ("Агроинвестор", "https://www.agroinvestor.ru/news/"),
+    ("Retail.ru", "https://www.retail.ru/news/"),
+    ("Zooinform", "https://zooinform.ru/allnews/"),
+]
+
+# Прямые страницы новостей/блогов конкурентов
+DIRECT_COMPETITOR_SOURCES = [
+    ("НТЛ", "https://ntlpacking.ru/news/", "Данафлекс"),
+    ("Таурас-Пласт", "https://tauras-pack.ru/news/", "Независимые игроки"),
+    ("Нова Ролл", "https://novaroll.ru/news/", "Нова Ролл"),
+    ("ТИКО", "https://www.tikoplastic.com/news/", "Нова Ролл"),
+    ("Конфлекс", "https://conflex.ru/about/news/", "Данафлекс"),
+    ("Артфлекс", "https://artflex.ru/novosti-2/", "Данафлекс"),
+    ("Планета-Центр", "https://www.planetacentr.ru/news/", "Данафлекс"),
+    ("Импресс", "https://pouches.im-press.ru/news/", "Импресс"),
+    ("Neopolis", "https://neopolis.company/media-center", "Независимые игроки"),
+    ("Витон (tvoypaket)", "https://tvoypaket.ru/blog", "Независимые игроки"),
+    ("Паксофтпластик", "https://packsoftplastic.ru/category/blog/", "Независимые игроки"),
 ]
 
 GENERIC_COMPANY_RULES = {
@@ -93,32 +127,29 @@ GENERIC_COMPANY_RULES = {
 }
 
 INDUSTRY_RE = re.compile(
-    r"(упаков|плёнк|пленк|полимер|полиэтилен|флекс|ламинац|экструз|барьер|"
-    r"рециклинг|переработк|пластик|компаунд|BOPP|CPP|PE\b|LDPE|HDPE|"
+    r"(упаков[а-я]*|плёнк[а-я]*|пленк[а-я]*|полимер[а-я]*|полиэтилен[а-я]*|"
+    r"флекс[а-я]*|ламинац[а-я]*|экструз[а-я]*|барьер[а-я]*|рециклинг[а-я]*|"
+    r"переработк[а-я]*|пластик[а-я]*|компаунд[а-я]*|BOPP|CPP|PE\b|LDPE|HDPE|"
     r"flexible|polyethylene|film|laminate|barrier|recycl|packaging|poly)",
     re.IGNORECASE,
 )
 
-# Упаковочный контекст для новостей клиентов (только значимые упоминания)
+# Расширенный фильтр для клиентских новостей (все падежи)
 CLIENT_RE = re.compile(
-    r"(упаков(?:ка|ки|ок|очн|ыва|ован|ывают|ой)|"
-    r"плёнк|пленк|"
-    r"фасов(?:ка|ки|очн|ать|анн|кой)|"
-    r"дой[-\s]?пак|doypack|пауч|pouch|саше|стик[-\s]?пак|"
-    r"flow[-\s]?pack|флоупак|термоусад|вакуумн[а-я]*\s+упаков|"
-    r"полиэтилен|LDPE|HDPE|BOPP|CPP|мешк(?:и|ов|ах|ом)|"
-    r"ламинац|барьерн[а-я]*\s+упаков|гибк[а-я]*\s+упаков|"
-    r"маркировк[а-я]*\s+(?:упаков|товар|продукц)|честный знак|"
-    r"упаковочн[а-я]*\s+(?:лини|оборудован|материал)|"
-    r"фасовочн[а-я]*\s+(?:лини|оборудован)|"
-    r"пакет[а-я]*\s+(?:для|с|из|под)\s+"
-    r"(?:продукт|корм|молок|круп|сахар|мук|макарон|специ|удобрен|семен|"
-    r"ветеринар|мяс|птиц|рыб|сыр|творог|сметан|напит|сок|вод|кофе|чай|"
-    r"кондитер|хлеб|снек|чипс|заморозк|полуфабрикат))",
+    r"(упаков[а-я]*|плёнк[а-я]*|пленк[а-я]*|фасов[а-я]*|дой[-\s]?пак[а-я]*|doypack|"
+    r"пауч[а-я]*|pouch|саше|стик[-\s]?пак[а-я]*|flow[-\s]?pack|флоупак[а-я]*|"
+    r"термоусад[а-я]*|вакуумн[а-я]*\s+упаков[а-я]*|полиэтилен[а-я]*|"
+    r"LDPE|HDPE|BOPP|CPP|мешк[а-я]*|ламинац[а-я]*|барьерн[а-я]*\s+упаков[а-я]*|"
+    r"гибк[а-я]*\s+упаков[а-я]*|маркировк[а-я]*|честный знак|"
+    r"упаковочн[а-я]*|фасовочн[а-я]*|"
+    r"пакет[а-я]*\s+(?:для|с|из|под)\s+(?:продукт[а-я]*|корм[а-я]*|молок[а-я]*|"
+    r"круп[а-я]*|сахар[а-я]*|мук[а-я]*|макарон[а-я]*|специ[а-я]*|удобрен[а-я]*|"
+    r"семен[а-я]*|ветеринар[а-я]*|мяс[а-я]*|птиц[а-я]*|рыб[а-я]*|сыр[а-я]*|"
+    r"творог[а-я]*|сметан[а-я]*|напит[а-я]*|сок[а-я]*|вод[а-я]*|кофе|чай|"
+    r"кондитер[а-я]*|хлеб[а-я]*|снек[а-я]*|чипс[а-я]*|заморозк[а-я]*|полуфабрикат[а-я]*))",
     re.IGNORECASE,
 )
 
-# Стоп-фразы, чтобы «пакет акций» и прочее не попадали в клиентские новости
 CLIENT_NOISE_RE = re.compile(
     r"(пакет[а-я]*\s+(?:акци|мер|документ|предложен|помощ|санкц|закон|поправ|"
     r"антикриз|стимул|льгот|услуг|программ|инвест|социальн|транспортн|мобильн)|"
@@ -141,6 +172,12 @@ THEME_RULES = [
 ]
 
 TITLE_SUFFIX_RE = re.compile(r"\s+[-–—]\s+[^-–—]{2,45}$")
+NAV_WORDS_RE = re.compile(
+    r"^(подробнее|читать далее|все новости|назад|контакты|о компании|каталог|"
+    r"главная|новости|блог|медиа-центр|написать нам|перезвоните мне|"
+    r"политика конфиденциальности|©|все права защищены)",
+    re.IGNORECASE,
+)
 
 
 def clean_text(s: str) -> str:
@@ -280,7 +317,11 @@ def company_allowed(text: str, company: str, holding: str = "") -> bool:
 def fetch_feed(url, source_label, category, query="", company_name=None, holding=None):
     items = []
     try:
-        feed = feedparser.parse(url)
+        r = requests.get(url, headers=HEADERS, timeout=15)
+        if r.status_code != 200:
+            print(f"[!] HTTP {r.status_code} для {source_label}")
+            return items
+        feed = feedparser.parse(r.content)
         for entry in feed.entries[:MAX_ITEMS_PER_FEED]:
             title = clean_title(entry.get("title", ""))
             if not title:
@@ -334,6 +375,71 @@ def fetch_feed(url, source_label, category, query="", company_name=None, holding
             })
     except Exception as e:
         print(f"[!] Ошибка загрузки {url}: {e}")
+    return items
+
+
+def fetch_direct_page(url, source_label, category, company_name=None, holding=None):
+    items = []
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=15, allow_redirects=True)
+        if r.status_code != 200:
+            print(f"[!] Direct {source_label}: HTTP {r.status_code}")
+            return items
+        soup = BeautifulSoup(r.text, "html.parser")
+        seen_href = set()
+        seen_title = set()
+        count = 0
+        for a in soup.find_all("a", href=True):
+            href = a["href"].strip()
+            if not href or href.startswith(("#", "mailto:", "tel:", "javascript:")):
+                continue
+            full_url = urljoin(url, href)
+            if not full_url.startswith("http"):
+                continue
+            title = clean_text(a.get_text(" ")) or clean_text(a.get("title", ""))
+            if len(title) < 25 or len(title) > 180:
+                continue
+            if NAV_WORDS_RE.search(title):
+                continue
+
+            combined = title
+            if NOISE_RE.search(combined):
+                continue
+
+            if category == "client":
+                if CLIENT_NOISE_RE.search(combined) or not CLIENT_RE.search(combined):
+                    continue
+            elif category == "market":
+                if not INDUSTRY_RE.search(combined):
+                    continue
+
+            nt = norm_text(title)[:90]
+            if full_url in seen_href or nt in seen_title:
+                continue
+            seen_href.add(full_url)
+            seen_title.add(nt)
+
+            now = datetime.now(timezone.utc)
+            items.append({
+                "title": title,
+                "summary": "",
+                "link": full_url,
+                "source": source_label,
+                "published": now.isoformat(),
+                "published_human": now.strftime("%d.%m.%Y"),
+                "is_fresh": True,
+                "category": category,
+                "theme": classify_theme(combined),
+                "company": company_name or "",
+                "holding": holding or "",
+                "query": f"direct:{url}",
+                "ai_written": False,
+            })
+            count += 1
+            if count >= MAX_DIRECT_PER_SOURCE:
+                break
+    except Exception as e:
+        print(f"[!] Ошибка прямого парсинга {url}: {e}")
     return items
 
 
@@ -391,36 +497,15 @@ def clean_json_response(content: str):
 def build_prompt(market_items, comp_items, client_items):
     payload = {
         "market": [
-            {
-                "id": i,
-                "title": it["title"],
-                "lead": it.get("summary", ""),
-                "source": it["source"],
-                "date": it["published_human"],
-                "theme": it.get("theme", ""),
-            }
+            {"id": i, "title": it["title"], "lead": it.get("summary", ""), "source": it["source"], "date": it["published_human"], "theme": it.get("theme", "")}
             for i, it in enumerate(market_items[:16])
         ],
         "competitors": [
-            {
-                "id": 1000 + i,
-                "title": it["title"],
-                "lead": it.get("summary", ""),
-                "source": it["source"],
-                "date": it["published_human"],
-                "company": it.get("company", ""),
-                "holding": it.get("holding", ""),
-            }
+            {"id": 1000 + i, "title": it["title"], "lead": it.get("summary", ""), "source": it["source"], "date": it["published_human"], "company": it.get("company", ""), "holding": it.get("holding", "")}
             for i, it in enumerate(comp_items[:16])
         ],
         "clients": [
-            {
-                "id": 2000 + i,
-                "title": it["title"],
-                "lead": it.get("summary", ""),
-                "source": it["source"],
-                "date": it["published_human"],
-            }
+            {"id": 2000 + i, "title": it["title"], "lead": it.get("summary", ""), "source": it["source"], "date": it["published_human"]}
             for i, it in enumerate(client_items[:16])
         ],
     }
@@ -428,17 +513,12 @@ def build_prompt(market_items, comp_items, client_items):
     return f"""Ты главный редактор делового журнала о рынке гибкой упаковки из полиэтилена (PE) в России.
 Сформируй структурированный еженедельный дайджест на русском языке строго в формате JSON.
 
-На входе три блока новостей:
-- market — рынок и технологии;
-- competitors — конкуренты;
-- clients — клиенты и спрос (агро, ритейл, зообизнес): что меняется в их упаковке.
-
 Верни JSON строго такой структуры:
 {{
   "lead": "1-2 предложения — главный вывод недели.",
   "market_summary": "Связный обзор рынка на 3-5 предложений.",
   "competitor_summary": "Связный обзор активности конкурентов на 3-5 предложений.",
-  "client_summary": "Связный обзор спроса и требований клиентов на 2-4 предложения: новые продукты/упаковка/маркировка/фасовка.",
+  "client_summary": "Связный обзор спроса и требований клиентов на 2-4 предложения.",
   "market_bullets": ["3-4 коротких тезиса по рынку"],
   "competitor_bullets": ["3-4 коротких тезиса по конкурентам"],
   "client_bullets": ["2-4 коротких тезиса по клиентам и спросу"],
@@ -447,9 +527,8 @@ def build_prompt(market_items, comp_items, client_items):
 
 Правила:
 - НЕ придумывай цифры, даты, названия и факты, которых нет в заголовке или лиде.
-- В clients оставляй только то, что реально важно для гибкой упаковки: запуск продукта в новой упаковке, смена формата, маркировка, фасовка, тендеры, отказ от пластика/переход на рециклинг.
-- Пиши деловым, ясным языком, без воды.
-- В items верни summary для каждого переданного id (id у market начинаются с 0, у competitors — с 1000, у clients — с 2000).
+- В clients оставляй только то, что реально важно для гибкой упаковки.
+- В items верни summary для каждого переданного id (market с 0, competitors с 1000, clients с 2000).
 
 Новости:
 {json.dumps(payload, ensure_ascii=False)}
@@ -521,18 +600,6 @@ def build_email_html(result, digest, top_competitors):
     market_cards = "".join(card_html(it) for it in market_items)
     comp_cards = "".join(card_html(it) for it in comp_items)
     client_cards = "".join(card_html(it) for it in client_items)
-
-    top_rows = ""
-    for c in top_competitors[:5]:
-        rev = c.get("revenue_latest")
-        if rev is None:
-            continue
-        top_rows += f"""
-        <tr>
-          <td style="padding:7px 0;border-bottom:1px solid #eef1fa;font-size:13px;">{html.escape(c['name'])}</td>
-          <td style="padding:7px 0;border-bottom:1px solid #eef1fa;font-size:13px;text-align:right;">{rev:,.0f} млн ₽</td>
-        </tr>
-        """
 
     def bullets(key):
         return "".join(f"<li>{html.escape(b)}</li>" for b in digest.get(key, []))
@@ -626,20 +693,42 @@ def load_existing_archive():
 def main():
     all_items = []
 
+    print("--- Прямые отраслевые страницы ---")
+    for name, url in DIRECT_MARKET_SOURCES:
+        got = fetch_direct_page(url, name, "market")
+        print(f"  {name}: {len(got)}")
+        all_items += got
+
+    print("--- Google News отрасль ---")
     for name, query in INDUSTRY_SOURCES:
-        print(f"Отрасль: {name}")
-        all_items += fetch_feed(google_news_url(query), name, "market", query=query)
+        got = fetch_feed(google_news_url(query), name, "market", query=query)
+        print(f"  {name}: {len(got)}")
+        all_items += got
         time.sleep(REQUEST_DELAY)
 
     for kw in INDUSTRY_KEYWORDS:
-        print(f"Рынок: {kw}")
-        all_items += fetch_feed(google_news_url(kw), "Отраслевые СМИ", "market", query=kw)
+        got = fetch_feed(google_news_url(kw), "Отраслевые СМИ", "market", query=kw)
+        print(f"  {kw}: {len(got)}")
+        all_items += got
         time.sleep(REQUEST_DELAY)
 
+    print("--- Прямые страницы клиентов ---")
+    for name, url in DIRECT_CLIENT_SOURCES:
+        got = fetch_direct_page(url, name, "client")
+        print(f"  {name}: {len(got)}")
+        all_items += got
+
     for name, query in CLIENT_SOURCES:
-        print(f"Клиенты: {name}")
-        all_items += fetch_feed(google_news_url(query), name, "client", query=query)
+        got = fetch_feed(google_news_url(query), name, "client", query=query)
+        print(f"  Google клиенты {name}: {len(got)}")
+        all_items += got
         time.sleep(REQUEST_DELAY)
+
+    print("--- Прямые страницы конкурентов ---")
+    for name, url, holding in DIRECT_COMPETITOR_SOURCES:
+        got = fetch_direct_page(url, name, "competitor", company_name=name, holding=holding)
+        print(f"  {name}: {len(got)}")
+        all_items += got
 
     with open("companies.json", "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -650,26 +739,28 @@ def main():
             c["_holding"] = h["holding"]
             flat.append(c)
 
+    print("--- Google News конкуренты ---")
     for comp in flat:
         name = comp["name"]
-        query = f'"{name}"'
-        print(f"Конкурент: {name}")
-        all_items += fetch_feed(
+        query = f'{name} упаковка OR пленка'  # без кавычек, чтобы находило шире
+        got = fetch_feed(
             google_news_url(query), name, "competitor", query=query,
             company_name=name, holding=comp["_holding"],
         )
+        if got:
+            print(f"  {name}: {len(got)}")
+        all_items += got
         time.sleep(REQUEST_DELAY)
 
     all_items = dedupe(all_items)
     all_items = enrich_leads(all_items)
 
     now = datetime.now(timezone.utc)
-
     weekly_items = [x for x in all_items if x["is_fresh"]]
     print(f"[i] Собрано за 7 дней: {len(weekly_items)}")
 
     if len(weekly_items) == 0:
-        print("[!] За 7 дней ничего не собрано — оставляю прошлый news.json без изменений")
+        print("[!] Ничего не собрано — проверь доступность сайтов/Google News")
         return
 
     fresh_market = [x for x in weekly_items if x["category"] == "market"][:16]
@@ -729,7 +820,7 @@ def main():
             "model": "local-fallback",
         }
 
-    # Архив конкурентов за 30 дней (только competitor)
+    # Архив конкурентов за 30 дней
     old_archive = load_existing_archive()
     comp_all = [x for x in all_items if x["category"] == "competitor"] + old_archive
     comp_all = dedupe(comp_all)
