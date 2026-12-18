@@ -74,7 +74,7 @@
 
   .kpis {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 12px;
     margin-bottom: 22px;
   }
@@ -89,7 +89,8 @@
   .kpi:nth-child(2) { border-top-color: var(--c2); }
   .kpi:nth-child(3) { border-top-color: var(--c1); }
   .kpi:nth-child(4) { border-top-color: var(--c3); }
-  .kpi .num { font-size: 30px; font-weight: 800; color: var(--c2); }
+  .kpi:nth-child(5) { border-top-color: var(--c2); }
+  .kpi .num { font-size: 28px; font-weight: 800; color: var(--c2); }
   .kpi .label {
     font-size: 10px;
     text-transform: uppercase;
@@ -167,6 +168,7 @@
     padding: 16px 18px;
     margin-bottom: 16px;
   }
+  .summary-block.clients { border-left-color: var(--c3); }
   .summary-text { font-size: 14.5px; margin: 0 0 10px; }
   .bullets { margin: 0; padding-left: 18px; font-size: 13.5px; }
   .bullets li::marker { color: var(--c1); }
@@ -185,6 +187,7 @@
   .pill { padding: 1px 7px; font-size: 10px; font-weight: 700; text-transform: uppercase; color: #fff; }
   .pill.market { background: var(--c2); }
   .pill.competitor { background: var(--c1); }
+  .pill.client { background: var(--c3); color: var(--ink); }
   .pill.theme { background: #eef1fa; color: var(--c2); }
 
   .holding-block {
@@ -221,7 +224,7 @@
   <div class="masthead">
     <div>
       <div class="brand">PE PACKAGING <span>DIGEST</span></div>
-      <div class="tagline">Еженедельный мониторинг рынка и конкурентов</div>
+      <div class="tagline">Еженедельный мониторинг рынка, конкурентов и спроса</div>
     </div>
     <div class="issue-meta">
       <div id="meta">Загрузка…</div>
@@ -236,11 +239,13 @@
     <button class="tab active" data-tab="digest">Дайджест</button>
     <button class="tab" data-tab="market">Рынок</button>
     <button class="tab" data-tab="competitors">Конкуренты</button>
+    <button class="tab" data-tab="clients">Клиенты</button>
     <button class="tab" data-tab="table">Финансы</button>
   </div>
   <div id="tab-digest" class="tab-panel"></div>
   <div id="tab-market" class="tab-panel hidden"></div>
   <div id="tab-competitors" class="tab-panel hidden"></div>
+  <div id="tab-clients" class="tab-panel hidden"></div>
   <div id="tab-table" class="tab-panel hidden"></div>
 </main>
 
@@ -257,7 +262,8 @@ function fmtNum(v) {
   return Number(v).toLocaleString("ru-RU");
 }
 function cardHtml(it) {
-  const badge = it.category === "market" ? '<span class="pill market">Рынок</span>' : '<span class="pill competitor">Конкурент</span>';
+  const label = it.category === "market" ? "Рынок" : (it.category === "client" ? "Клиент" : "Конкурент");
+  const badge = `<span class="pill ${it.category}">${label}</span>`;
   const theme = it.theme ? `<span class="pill theme">${esc(it.theme)}</span>` : '';
   const summary = it.summary ? `<div class="summary">${esc(it.summary)}</div>` : '';
   return `
@@ -270,10 +276,11 @@ function cardHtml(it) {
 function renderKpis(d) {
   const s = d.stats || {};
   document.getElementById("kpis").innerHTML = `
-    <div class="kpi"><div class="num">${d.fresh_total ?? 0}</div><div class="label">Новостей за неделю</div></div>
+    <div class="kpi"><div class="num">${d.fresh_total ?? 0}</div><div class="label">Всего за неделю</div></div>
     <div class="kpi"><div class="num">${s.market_fresh ?? 0}</div><div class="label">Рынок</div></div>
     <div class="kpi"><div class="num">${s.competitor_fresh ?? 0}</div><div class="label">Конкуренты</div></div>
-    <div class="kpi"><div class="num">${d.archive_total ?? ARCHIVE.length}</div><div class="label">Архив конкурентов (30 дн.)</div></div>
+    <div class="kpi"><div class="num">${s.client_fresh ?? 0}</div><div class="label">Клиенты</div></div>
+    <div class="kpi"><div class="num">${d.archive_total ?? ARCHIVE.length}</div><div class="label">Архив конкурентов</div></div>
   `;
 }
 function leadHtml(d) {
@@ -284,14 +291,15 @@ function leadHtml(d) {
       <p class="lead-text">${esc(dig.lead || "Сводка формируется…")}</p>
     </div>`;
 }
-function summaryBlock(title, text, bullets) {
+function summaryBlock(title, text, bullets, extraClass) {
   const list = (bullets || []).length ? `<ul class="bullets">${bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : "";
-  return `<div class="summary-block"><div class="section-head">${esc(title)}</div><p class="summary-text">${esc(text || "Нет данных")}</p>${list}</div>`;
+  return `<div class="summary-block ${extraClass || ''}"><div class="section-head">${esc(title)}</div><p class="summary-text">${esc(text || "Нет данных")}</p>${list}</div>`;
 }
 function renderDigest(d) {
   const items = d.items || [];
   const market = items.filter(x => x.category === "market").slice(0, 7);
   const comp = items.filter(x => x.category === "competitor").slice(0, 8);
+  const client = items.filter(x => x.category === "client").slice(0, 5);
   const dig = d.digest || {};
   const top = (d.top_competitors || []).slice(0, 5).map(c => `
     <div class="company-row"><div class="company-head">
@@ -300,6 +308,8 @@ function renderDigest(d) {
     </div></div>`).join("");
   document.getElementById("tab-digest").innerHTML = `
     ${leadHtml(d)}
+    ${summaryBlock("Клиенты и спрос", dig.client_summary, dig.client_bullets, "clients")}
+    ${client.length ? client.map(cardHtml).join("") : ''}
     <div class="mag-grid">
       <div>
         ${summaryBlock("Рынок и технологии", dig.market_summary, dig.market_bullets)}
@@ -319,6 +329,14 @@ function renderMarket(d) {
   let html = summaryBlock("Обзор рынка", dig.market_summary, dig.market_bullets);
   html += items.length ? items.map(cardHtml).join("") : '<div class="empty">Нет новостей</div>';
   document.getElementById("tab-market").innerHTML = html;
+}
+function renderClients(d) {
+  const items = (d.items || []).filter(x => x.category === "client");
+  const dig = d.digest || {};
+  let html = summaryBlock("Клиенты и спрос", dig.client_summary, dig.client_bullets, "clients");
+  html += `<div class="section-head">Новости клиентов <small>${items.length}</small></div>`;
+  html += items.length ? items.map(cardHtml).join("") : '<div class="empty">Нет релевантных новостей клиентов за неделю</div>';
+  document.getElementById("tab-clients").innerHTML = html;
 }
 function renderCompetitors(d) {
   const fresh = (d.items || []).filter(x => x.category === "competitor");
@@ -384,6 +402,7 @@ Promise.all([
   renderKpis(data);
   renderDigest(data);
   renderMarket(data);
+  renderClients(data);
   renderCompetitors(data);
   renderTable(data);
 }).catch(err => {
