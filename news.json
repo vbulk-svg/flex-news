@@ -1,59 +1,464 @@
 {
-  "updated_at": "2026-12-18T09:44:37.888650+00:00",
-  "updated_human": "18.12.2026 09:44 UTC",
+  "updated_at": "2026-12-18T12:53:07.620649+00:00",
+  "updated_human": "18.12.2026 12:53 UTC",
   "period_from": "11.12.2026",
   "period_to": "18.12.2026",
-  "total": 25,
-  "fresh_total": 25,
-  "archive_total": 96,
+  "total": 15,
+  "fresh_total": 15,
+  "archive_total": 8,
   "stats": {
-    "market_fresh": 22,
+    "market_fresh": 12,
     "competitor_fresh": 0,
     "client_fresh": 3,
     "companies_with_news": 0
   },
   "digest": {
-    "lead": "Рынок инструктивной упаковки для детских игрушек в России демонстрирует устойчивый рост, одновременно усиливаются регуляторные требования к маркировке и экологичности упаковки.",
-    "market_summary": "В этой неделе опубликованы аналитические данные о рынке инструктивной упаковки для игрушек, а также о перспективах развития рынка полиэтилена, полученного из механического и химического рециклинга, с прогнозом до 2035 года. Новые правила упаковки в России предполагают увеличение расходов производителей, что стимулирует переход к более экономичным материалам, включая биополимерные пленки. В региональном масштабе наблюдается рост доли неперерабатываемой упаковки в Санкт‑Петербурге, а также открытие новых производственных мощностей, таких как завод полимерных труб в ХМАО и завод пластиковой упаковки в Туркестанской области. Технологические инновации, включая новые барьерные пленки и TPV‑компаунды, расширяют возможности применения гибкой упаковки в различных отраслях.",
-    "competitor_summary": "В текущем наборе новостей отсутствуют значимые сообщения о действиях конкурентов на рынке гибкой упаковки.",
-    "client_summary": "Самозанятые предприниматели сталкиваются с новыми требованиями к маркировке товаров, включая гибкую упаковку, согласно рекомендациям ЦРПТ. Тенденции шринкфляции, порционности и ESG усиливают спрос на более экономичные и экологически чистые упаковочные решения. Минпромторг рассматривает передачу ответственности за маркировку зарубежных заказов маркетплейсам, что может изменить подходы к упаковке при международных продажах.",
+    "lead": "На российском рынке гибкой упаковки наблюдается рост интереса к альтернативным материалам и ужесточение регулятивных требований, что усиливает давление на производителей PE‑упаковки.",
+    "market_summary": "В отрасли появляется новая бумажная упаковка Tetra Reva от Tetra Pak, ориентированная на йогурты и десерты, что свидетельствует о смещении части спроса от гибкой полимерной упаковки к более экологичным решениям. Одновременно в Санкт‑Петербурге резко возросла доля неперерабатываемой упаковки, указывая на рост проблем утилизации гибкой упаковки. Готовятся новые регулятивные нормы, согласно которым производителям гибкой упаковки придется платить больше, что повысит себестоимость продукции. Разработки новых материалов, такие как TPV‑компаунд с удлинением при разрыве до 600 % и биополимерные пленки, расширяют технические возможности гибкой упаковки. Технологические инициативы в области переработки, включая химическую переработку ПЭТ и масштабирование заводов по химической переработке пластика, могут изменить цепочки поставок вторичного сырья.",
+    "competitor_summary": "Подтверждённых публикаций конкурентов за период не найдено.",
+    "client_summary": "Ритейлеры сталкиваются с требованием маркировать товары, включая гибкую упаковку, что усиливает нагрузку на поставщиков. Тенденции shrinkflation, порционности и ESG заставляют бренды пересматривать объемы и материалы упаковки, стремясь к экономии и экологичности. Минпромторг рассматривает перенос ответственности за маркировку зарубежных заказов на маркетплейсы, что может изменить каналы взаимодействия с клиентами.",
     "market_bullets": [
-      "Рост доли переработанной ПЭ и прогноз до 2035 года",
-      "Новые регуляции повышают стоимость упаковки и стимулируют переход к биополимерам",
-      "Открытие новых производств полимерных труб и пластиковой упаковки в регионах",
-      "Увеличение доли неперерабатываемой упаковки в Санкт‑Петербурге"
+      "Появление бумажной упаковки Tetra Reva усиливает конкуренцию для гибкой PE‑упаковки.",
+      "Рост доли неперерабатываемой упаковки в СПб подчеркивает проблемы утилизации.",
+      "Новые регулятивные сборы увеличат себестоимость гибкой упаковки.",
+      "Разработки TPV‑компаунда и биополимерных пленок расширяют возможности материалов."
     ],
     "competitor_bullets": [],
     "client_bullets": [
-      "Самозанятые нуждаются в ясных инструкциях по маркировке гибкой упаковки",
-      "Шринкфляция и ESG требуют более экономичных и экологичных решений",
-      "Маркировка зарубежных заказов может перейти к маркетплейсам"
+      "Необходимо обеспечить маркировку гибкой упаковки в соответствии с требованиями ЦРПТ.",
+      "Shrinkflation и ESG требуют оптимизации объёма и выбора более экологичных материалов.",
+      "Маркировка зарубежных заказов может перейти к маркетплейсам, меняя цепочку поставок."
     ],
     "ai_generated": true,
     "model": "groq:openai/gpt-oss-120b"
   },
-  "items": [
+  "competitor_diagnostics": [
     {
-      "title": "Рынок инструктивной упаковки для игрушек для малышей в России: объём, тенденции и прогноз до 2035 года",
-      "summary": "Подготовлен аналитический обзор объёма и тенденций рынка инструктивной упаковки для детских игрушек в России с прогнозом до 2035 года.",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxORUNNVXhfdWs2ZVdWMXcyTEVoN1BGamsxYmxCYVNHdV9KbTQ5eWtIR1dKZ1dlWm9BVXNUbzFtMHFfazdyT1k5cndlTkpmSU9FS2h2VzJINjdXUVR6ZjBhMjdIRFZmbkFMY2hjOVlRVEZHYWtvTm1KUU9RVDB4ZGZSbTZMTC1CMHpyZVFwbUJCVERyYVVvTkMxd3ZGRVN6MzhublpwekRrZW5ZRVN0MnJsM2FRZTl3YjFGczRRQjY4VHVESTZNRkxJXy1sSQ?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-18T08:22:26+00:00",
-      "published_human": "18.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Рынок и финансы",
-      "company": "",
-      "holding": "",
-      "query": "производство пластиковой упаковки",
-      "ai_written": true
+      "source": "НТЛ",
+      "type": "official",
+      "url": "https://ntlpacking.ru/news/",
+      "status": "partial",
+      "native_errors": 1,
+      "candidates": 13,
+      "archive": 2,
+      "old": 10,
+      "article_errors": 1,
+      "junk": 1
     },
+    {
+      "source": "Таурас-Пласт",
+      "type": "official",
+      "url": "https://tauras-pack.ru/news/",
+      "status": "ok",
+      "candidates": 20,
+      "old": 20
+    },
+    {
+      "source": "Нова Ролл",
+      "type": "official",
+      "url": "https://novaroll.ru/news/",
+      "status": "ok",
+      "candidates": 40,
+      "archive": 1,
+      "old": 39
+    },
+    {
+      "source": "ТИКО",
+      "type": "official",
+      "url": "https://www.tikoplastic.com/news/",
+      "status": "ok",
+      "candidates": 121,
+      "old": 121
+    },
+    {
+      "source": "Конфлекс",
+      "type": "official",
+      "url": "https://conflex.ru/about/news/",
+      "status": "ok",
+      "candidates": 22,
+      "old": 22
+    },
+    {
+      "source": "Артфлекс",
+      "type": "official",
+      "url": "https://artflex.ru/novosti-2/",
+      "status": "ok",
+      "candidates": 2,
+      "undated": 1,
+      "junk": 1
+    },
+    {
+      "source": "Планета-Центр",
+      "type": "official",
+      "url": "https://www.planetacentr.ru/news/",
+      "status": "partial",
+      "candidates": 10,
+      "article_errors": 10,
+      "invalid_date": 10
+    },
+    {
+      "source": "Импресс",
+      "type": "official",
+      "url": "https://pouches.im-press.ru/news/",
+      "status": "ok",
+      "candidates": 78,
+      "old": 78
+    },
+    {
+      "source": "Neopolis",
+      "type": "official",
+      "url": "https://neopolis.company/media-center",
+      "status": "no_candidates"
+    },
+    {
+      "source": "Витон (tvoypaket)",
+      "type": "official",
+      "url": "https://tvoypaket.ru/blog",
+      "status": "ok",
+      "candidates": 10,
+      "archive": 1,
+      "old": 9
+    },
+    {
+      "source": "Паксофтпластик",
+      "type": "official",
+      "url": "https://packsoftplastic.ru/category/blog/",
+      "status": "ok",
+      "native_entries": 5,
+      "native_old": 5,
+      "candidates": 5,
+      "old": 5
+    },
+    {
+      "source": "ЗАО Данафлекс",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Данафлекс\" OR \"Danaflex\") when:30d",
+      "entries": 3,
+      "archive": 1,
+      "unmatched": 2
+    },
+    {
+      "source": "ЗАО Данафлекс",
+      "type": "site-rss",
+      "status": "ok",
+      "query": "site:danaflex-group.com when:30d"
+    },
+    {
+      "source": "Данафлекс-нано",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Данафлекс-нано\" OR \"Данафлекс Нано\" OR \"Danaflex Nano\") when:30d"
+    },
+    {
+      "source": "Данафлекс-Алабуга",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Данафлекс-Алабуга\" OR \"Данафлекс Алабуга\" OR \"Danaflex Alabuga\") when:30d"
+    },
+    {
+      "source": "Конфлекс",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Конфлекс\" OR \"Conflex\") when:30d",
+      "entries": 1,
+      "unmatched": 1
+    },
+    {
+      "source": "Планета-Центр",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Планета-Центр\" OR \"Планета Центр\" OR \"Planeta Centr\") when:30d"
+    },
+    {
+      "source": "Новопласт ПОФ-ФЛЕКСО",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Новопласт ПОФ-ФЛЕКСО\") when:30d"
+    },
+    {
+      "source": "Лимпак",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Лимпак\") when:30d"
+    },
+    {
+      "source": "НТЛ",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "((\"НТЛ\" OR \"НТЛ Упаковка\" OR \"NTL Packing\" OR \"NTL Packaging\") (упаковка OR плёнка OR полиграфия OR пластик OR packaging) OR (НТЛ упаковка)) when:30d"
+    },
+    {
+      "source": "ЭДАС Пак",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"ЭДАС Пак\") when:30d"
+    },
+    {
+      "source": "ДЗГУ",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "((\"ДЗГУ\") (упаковка OR плёнка OR полиграфия OR пластик OR packaging) OR (ДЗГУ упаковка)) when:30d"
+    },
+    {
+      "source": "Мир упаковки",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "((\"Мир упаковки\") (упаковка OR плёнка OR полиграфия OR пластик OR packaging) OR (Мир упаковки компания)) when:30d",
+      "entries": 1,
+      "archive": 1
+    },
+    {
+      "source": "Артфлекс",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Артфлекс\" OR \"Artflex\") when:30d"
+    },
+    {
+      "source": "Десногорский полимер",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Десногорский полимер\") when:30d"
+    },
+    {
+      "source": "Орфей",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "((\"Орфей\") (упаковка OR плёнка OR полиграфия OR пластик OR packaging) OR (Орфей упаковка полиграфия)) when:30d"
+    },
+    {
+      "source": "Ерматель",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Ерматель\") when:30d"
+    },
+    {
+      "source": "Кубротопак",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Кубротопак\") when:30d"
+    },
+    {
+      "source": "Белфлексопак",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Белфлексопак\") when:30d"
+    },
+    {
+      "source": "Пакетти",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Пакетти\") when:30d"
+    },
+    {
+      "source": "НПК Технолог",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "((\"НПК Технолог\") (упаковка OR плёнка OR полиграфия OR пластик OR packaging) OR (НПК Технолог упаковка)) when:30d"
+    },
+    {
+      "source": "ДПО Пластик",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"ДПО Пластик\") when:30d",
+      "entries": 1,
+      "unmatched": 1
+    },
+    {
+      "source": "Полипак",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "((\"Полипак\") (упаковка OR плёнка OR полиграфия OR пластик OR packaging) OR (ООО Полипак упаковка)) when:30d"
+    },
+    {
+      "source": "Лидер-Пак",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "((\"Лидер-Пак\") (упаковка OR плёнка OR полиграфия OR пластик OR packaging) OR (Лидер-Пак упаковка)) when:30d"
+    },
+    {
+      "source": "ФСК (Флексо-Сервис)",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"ФСК (Флексо-Сервис)\" OR \"Флексо-Сервис\" OR \"Flexo Service\") when:30d"
+    },
+    {
+      "source": "Аст-групп",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "((\"Аст-групп\") (упаковка OR плёнка OR полиграфия OR пластик OR packaging) OR (Аст-групп упаковка)) when:30d"
+    },
+    {
+      "source": "Трансмаркет",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "((\"Трансмаркет\") (упаковка OR плёнка OR полиграфия OR пластик OR packaging) OR (Трансмаркет упаковка)) when:30d"
+    },
+    {
+      "source": "Контрольный пакет",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "((\"Контрольный пакет\") (упаковка OR плёнка OR полиграфия OR пластик OR packaging) OR (Контрольный пакет упаковка)) when:30d"
+    },
+    {
+      "source": "Хоупак",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Хоупак\") when:30d"
+    },
+    {
+      "source": "Нова Ролл Пак",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Нова Ролл Пак\" OR \"Nova Roll Pack\") when:30d"
+    },
+    {
+      "source": "ТИКО",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "((\"ТИКО\" OR \"ТИКО-Пластик\" OR \"Tiko Plastic\" OR \"Tikoplastic\") (упаковка OR плёнка OR полиграфия OR пластик OR packaging) OR (ТИКО пластик упаковка)) when:30d"
+    },
+    {
+      "source": "Унифлекс",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "((\"Унифлекс\" OR \"Uniflex\") (упаковка OR плёнка OR полиграфия OR пластик OR packaging) OR (Унифлекс упаковка)) when:30d"
+    },
+    {
+      "source": "Переславль (Готэк-Полипак)",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Переславль (Готэк-Полипак)\" OR \"Готэк-Полипак\" OR \"Монди Переславль\") when:30d"
+    },
+    {
+      "source": "Арамиль (Монди)",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Арамиль (Монди)\" OR \"Монди Арамиль\") when:30d"
+    },
+    {
+      "source": "Готэк Полипак",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Готэк Полипак\" OR \"Готэк-Полипак\") when:30d"
+    },
+    {
+      "source": "СоюзПолимер",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"СоюзПолимер\" OR \"Союз Полимер\") when:30d"
+    },
+    {
+      "source": "Неопак",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "((\"Неопак\") (упаковка OR плёнка OR полиграфия OR пластик OR packaging) OR (Неопак упаковка)) when:30d"
+    },
+    {
+      "source": "Флексопринт",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Флексопринт\") when:30d"
+    },
+    {
+      "source": "Бора",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "((\"Бора\") (упаковка OR плёнка OR полиграфия OR пластик OR packaging) OR (Бора Киров упаковка)) when:30d"
+    },
+    {
+      "source": "ИМПРЕСС ФЛЕКСИБЛЗ",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"ИМПРЕСС ФЛЕКСИБЛЗ\" OR \"Impress Flexibles\") when:30d",
+      "entries": 1,
+      "unmatched": 1
+    },
+    {
+      "source": "ИМПРЕСС АРТ",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"ИМПРЕСС АРТ\" OR \"Impress Art\") when:30d"
+    },
+    {
+      "source": "Гаммафлекс",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Гаммафлекс\") when:30d"
+    },
+    {
+      "source": "Дельта пак",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "((\"Дельта пак\") (упаковка OR плёнка OR полиграфия OR пластик OR packaging) OR (Дельта Пак упаковка)) when:30d"
+    },
+    {
+      "source": "Таурас-пласт",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Таурас-пласт\" OR \"Таурас-Пласт\" OR \"Tauras Plast\" OR \"Tauras-Plast\") when:30d"
+    },
+    {
+      "source": "Нова Ролл",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Нова Ролл\" OR \"NOVAROLL\" OR \"Nova Roll\") when:30d",
+      "entries": 4,
+      "unmatched": 4
+    },
+    {
+      "source": "Нова Ролл",
+      "type": "site-rss",
+      "status": "ok",
+      "query": "site:novaroll.ru when:30d",
+      "entries": 1,
+      "archive": 1
+    },
+    {
+      "source": "Импресс",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Импресс\" OR \"Импресс Арт\" OR \"Impress Art\" OR \"IMPRESSGROUP\") (упаковка OR плёнка OR полиграфия OR пластик OR packaging) when:30d",
+      "entries": 2,
+      "unmatched": 2
+    },
+    {
+      "source": "Neopolis",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Neopolis\" OR \"NEOPOLIS\" OR \"Неополис\") when:30d",
+      "entries": 2,
+      "archive": 1,
+      "unmatched": 1
+    },
+    {
+      "source": "Neopolis",
+      "type": "site-rss",
+      "status": "ok",
+      "query": "site:neopolis.company when:30d",
+      "entries": 1,
+      "old": 1
+    },
+    {
+      "source": "Витон (tvoypaket)",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Витон (tvoypaket)\" OR \"Витон\" OR \"tvoypaket\") (упаковка OR плёнка OR полиграфия OR пластик OR packaging) when:30d"
+    },
+    {
+      "source": "Паксофтпластик",
+      "type": "google-rss",
+      "status": "ok",
+      "query": "(\"Паксофтпластик\" OR \"Packsoftplastic\") when:30d"
+    }
+  ],
+  "items": [
     {
       "title": "Tetra Pak представила бумажную упаковку Tetra Reva для йогуртов и десертов",
       "summary": "По заявлению компании, Tetra Reva — одна из важнейших упаковочных инноваций Tetra Pak за последние годы, которая позволяет выйти в новый сегмент рынка. Квадратная форма упаковки отличается от традиционных круглых стаканчиков и дает большую поверхность для элементов брендинга и информации о продукте. Технология наполнения позволяет производить как…",
       "link": "https://polymerbranch.com/2026/12/tetrapak-tetra-reva-packaging/",
       "source": "Полимеры & Пак",
-      "published": "2026-12-18T00:00:00+00:00",
+      "published": "2026-12-18T07:00:00+00:00",
       "published_human": "18.12.2026",
       "is_fresh": true,
       "category": "market",
@@ -80,8 +485,8 @@
     },
     {
       "title": "ЦРПТ: как самозанятым работать с товарами, подлежащими маркировке?",
-      "summary": "Обсуждены требования к самозанятым при работе с маркируемыми товарами, включая гибкую упаковку, согласно рекомендациям ЦРПТ.",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOb1N0UXRNbXlmWDNLajdtaE5TSUJiMnhObnJVcGhlNzVxTTFQeDJpa3BuWWdZWUEyY05BcC12SGQ0RjNDM1Nkbkl6YU9kc29TcXBzbGxIYkJUaGlkejY3WUZLbzNWX0xnWGpIbnhvUkZHdmxiZVA1NlZXOHQ3bjhJN1ZSaFVEczBlRS01RDhORjZDbFdTQ0Q4M1N6M3g5YUVHc3JBTmg5S3FzcXNaS0RXWkFWQmljN2NHMXFtSjdB?oc=5",
+      "summary": "",
+      "link": "https://www.retail.ru/news/tsrpt-kak-samozanyatym-rabotat-s-tovarami-podlezhashchimi-markirovke--17-dekabrya-2026-285775/",
       "source": "Retail.ru",
       "published": "2026-12-17T14:56:00+00:00",
       "published_human": "17.12.2026",
@@ -90,22 +495,37 @@
       "theme": "Общие новости отрасли",
       "company": "",
       "holding": "",
-      "query": "site:retail.ru упаковка OR пленка OR фасовка OR маркировка OR пакет OR дой-пак OR pouch",
-      "ai_written": true
+      "query": "direct:https://www.retail.ru/news/",
+      "ai_written": false
     },
     {
-      "title": "Рынок полиэтилена, полученного механическим и химическим рециклингом в России: объём, тенденции и прогноз до 2035 года",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
-      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNck5BZGp0dk02X0FaRl9EM1lkYVZ5aWEwbUVuRTRvai1POE44VWc3M0s1Unc4TnlSbnlfTnkxMVcxcXhQd2I4Y2xPakhod2FibVJOMXB0UzlFNTM5WFpULThfMVptY19fMmJZSThCMGw2Q3k1RjZDMmpFMy0yaEdrY1g0Y1lBVFRoZF9LcUlxSTNvMkg0aWJiUFo1aHNXWFl0Q3REMkFLeXpaN05ZajZlb0xjTGVtNXlqcUZOekRneV9hOUtxVTdrRE54X3NiQQ?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-17T11:53:19+00:00",
+      "title": "Завод по выпуску полимерных труб запущен в ХМАО",
+      "summary": "На территории индустриального парка в г. Когалыме 15 декабря 2026 г. состоялась торжественная церемония открытия Когалымского завода полимерных труб",
+      "link": "https://polymerbranch.com/2026/12/zavod-po-vypusku-polimernyh-trub-zapushhen-v-hmao/",
+      "source": "Полимеры & Пак",
+      "published": "2026-12-17T14:10:31+00:00",
       "published_human": "17.12.2026",
       "is_fresh": true,
       "category": "market",
       "theme": "Сырьё и материалы",
       "company": "",
       "holding": "",
-      "query": "гибкая упаковка полиэтилен",
+      "query": "direct:https://polymerbranch.com/news/",
+      "ai_written": false
+    },
+    {
+      "title": "Российские ученые предложили новый способ переработки пластиковой упаковки",
+      "summary": "Российские ученые разработали новый способ химической переработки ПЭТ-упаковки в ДГТУ совместно с коллегами из других",
+      "link": "https://polymerbranch.com/2026/12/pet-recycling-method/",
+      "source": "Полимеры & Пак",
+      "published": "2026-12-17T13:00:00+00:00",
+      "published_human": "17.12.2026",
+      "is_fresh": true,
+      "category": "market",
+      "theme": "Экология и регулирование",
+      "company": "",
+      "holding": "",
+      "query": "direct:https://polymerbranch.com/news/",
       "ai_written": false
     },
     {
@@ -124,6 +544,36 @@
       "ai_written": false
     },
     {
+      "title": "НПП «ПОЛИПЛАСТИК» выводит на рынок TPV-компаунд с удлинением при разрыве до 600%",
+      "summary": "Относительного удлинения при разрыве 600% удалось добиться на готовой продукции — уплотнительных кольцах. Такой запас деформации позволяет изделиям из",
+      "link": "https://polymerbranch.com/2026/12/poliplastik-tpv-compound/",
+      "source": "Полимеры & Пак",
+      "published": "2026-12-17T10:17:20+00:00",
+      "published_human": "17.12.2026",
+      "is_fresh": true,
+      "category": "market",
+      "theme": "Сырьё и материалы",
+      "company": "",
+      "holding": "",
+      "query": "direct:https://polymerbranch.com/news/",
+      "ai_written": false
+    },
+    {
+      "title": "Plastic Energy увеличит мощность завода химической переработки в Севилье до 10 тыс. тонн отходов в год",
+      "summary": "Заводы Plastic Energy в Севилье и Альмерии играют центральную роль в разработке и коммерциализации запатентованной технологии TAC. За более чем десять лет промышленной эксплуатации компания научилась стабильно перерабатывать тысячи тонн трудноперерабатываемых пластиковых отходов в TACOIL — вторичное сырье и циркуляционную альтернативу нафте, используемую…",
+      "link": "https://polymerbranch.com/2026/12/plastic-energy-seville-expansion/",
+      "source": "Полимеры & Пак",
+      "published": "2026-12-17T10:00:00+00:00",
+      "published_human": "17.12.2026",
+      "is_fresh": true,
+      "category": "market",
+      "theme": "Экология и регулирование",
+      "company": "",
+      "holding": "",
+      "query": "direct:https://polymerbranch.com/news/",
+      "ai_written": false
+    },
+    {
       "title": "Рынок биополимерных пленок в России: объём, тенденции и прогноз до 2035 года",
       "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOMDhxOU1TOTZfT0p2aDIzSWdFcHdMQnZ0WHBTNnBKRmItVmlWVXNQdWhJd1hvYXVLTXYxOUNSamRGUU5yZGtJaVpoZ19oSWwtV1I5OWhUVUhvb2JXS2NQX01SS0s1cjRlZVBYanEyWlZCaC1Ib1Mxb0Y4TVFLbHF5T3BsTHRMbWZjc0ctSk1vWHNndnp3YTJpNURaQldJZ2RWLWFHMEZwbmRiMWc?oc=5",
@@ -136,6 +586,21 @@
       "company": "",
       "holding": "",
       "query": "переработка полиэтилена упаковка",
+      "ai_written": false
+    },
+    {
+      "title": "Sihl выпустила новые барьерные пленки Pharma HMB для струйной печати на водной основе",
+      "summary": "Покрытие ZM1 — это матовое, высокоустойчивое покрытие, разработанное для струйной печати на водной основе. Оно успешно проходит испытания на адгезию (тест с клейкой лентой), а также демонстрирует стойкость к воздействию широкого спектра химических веществ. Благодаря этому материал подходит для использования не только в фармацевтической отрасли, но и в…",
+      "link": "https://polymerbranch.com/2026/12/sihl-pharma-hmb-barrier-films/",
+      "source": "Полимеры & Пак",
+      "published": "2026-12-17T07:00:00+00:00",
+      "published_human": "17.12.2026",
+      "is_fresh": true,
+      "category": "market",
+      "theme": "Технологии и оборудование",
+      "company": "",
+      "holding": "",
+      "query": "direct:https://polymerbranch.com/news/",
       "ai_written": false
     },
     {
@@ -169,83 +634,8 @@
       "ai_written": false
     },
     {
-      "title": "Завод по выпуску полимерных труб запущен в ХМАО",
-      "summary": "На территории индустриального парка в г. Когалыме 15 декабря 2026 г. состоялась торжественная церемония открытия Когалымского завода полимерных труб",
-      "link": "https://polymerbranch.com/2026/12/zavod-po-vypusku-polimernyh-trub-zapushhen-v-hmao/",
-      "source": "Полимеры & Пак",
-      "published": "2026-12-17T00:00:00+00:00",
-      "published_human": "17.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Сырьё и материалы",
-      "company": "",
-      "holding": "",
-      "query": "direct:https://polymerbranch.com/news/",
-      "ai_written": false
-    },
-    {
-      "title": "Российские ученые предложили новый способ переработки пластиковой упаковки",
-      "summary": "Российские ученые разработали новый способ химической переработки ПЭТ-упаковки в ДГТУ совместно с коллегами из других",
-      "link": "https://polymerbranch.com/2026/12/pet-recycling-method/",
-      "source": "Полимеры & Пак",
-      "published": "2026-12-17T00:00:00+00:00",
-      "published_human": "17.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Экология и регулирование",
-      "company": "",
-      "holding": "",
-      "query": "direct:https://polymerbranch.com/news/",
-      "ai_written": false
-    },
-    {
-      "title": "НПП «ПОЛИПЛАСТИК» выводит на рынок TPV-компаунд с удлинением при разрыве до 600%",
-      "summary": "Относительного удлинения при разрыве 600% удалось добиться на готовой продукции — уплотнительных кольцах. Такой запас деформации позволяет изделиям из",
-      "link": "https://polymerbranch.com/2026/12/poliplastik-tpv-compound/",
-      "source": "Полимеры & Пак",
-      "published": "2026-12-17T00:00:00+00:00",
-      "published_human": "17.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Сырьё и материалы",
-      "company": "",
-      "holding": "",
-      "query": "direct:https://polymerbranch.com/news/",
-      "ai_written": false
-    },
-    {
-      "title": "Plastic Energy увеличит мощность завода химической переработки в Севилье до 10 тыс. тонн отходов в год",
-      "summary": "Заводы Plastic Energy в Севилье и Альмерии играют центральную роль в разработке и коммерциализации запатентованной технологии TAC. За более чем десять лет промышленной эксплуатации компания научилась стабильно перерабатывать тысячи тонн трудноперерабатываемых пластиковых отходов в TACOIL — вторичное сырье и циркуляционную альтернативу нафте, используемую…",
-      "link": "https://polymerbranch.com/2026/12/plastic-energy-seville-expansion/",
-      "source": "Полимеры & Пак",
-      "published": "2026-12-17T00:00:00+00:00",
-      "published_human": "17.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Экология и регулирование",
-      "company": "",
-      "holding": "",
-      "query": "direct:https://polymerbranch.com/news/",
-      "ai_written": false
-    },
-    {
-      "title": "Sihl выпустила новые барьерные пленки Pharma HMB для струйной печати на водной основе",
-      "summary": "Покрытие ZM1 — это матовое, высокоустойчивое покрытие, разработанное для струйной печати на водной основе. Оно успешно проходит испытания на адгезию (тест с клейкой лентой), а также демонстрирует стойкость к воздействию широкого спектра химических веществ. Благодаря этому материал подходит для использования не только в фармацевтической отрасли, но и в…",
-      "link": "https://polymerbranch.com/2026/12/sihl-pharma-hmb-barrier-films/",
-      "source": "Полимеры & Пак",
-      "published": "2026-12-17T00:00:00+00:00",
-      "published_human": "17.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Технологии и оборудование",
-      "company": "",
-      "holding": "",
-      "query": "direct:https://polymerbranch.com/news/",
-      "ai_written": false
-    },
-    {
       "title": "Шринкфляция, порционность и ESG кардинально меняют упаковочные решения, считают в Infoline",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
+      "summary": "",
       "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQNjF3LUgtb1BHaWhNZmRVYlNxUm15a19VSzcxcDdVZ2wyR3NZa1pYQnpqSTc5aTZJTG8wY0o5WWE2Y2xkRmpteW8teFJFMTF4YVJhYlhkWWZLcG9BeGkxY21QLWdfaVZCYmZNdFpQVmF5SWhZc19XLUtyYnpqbGRnSTNuWWRLV2U5QTdGWjZZTEhkYktWVkdlRVZoMXYwWjdXdVFVNDJXVV9NTGs2YXpFOXRuU0pfZEdCVnVDSUpPYTRMTDVPa2xRTDJhLXptYUJ0MjNvbXlR?oc=5",
       "source": "Retail.ru",
       "published": "2026-12-16T08:22:55+00:00",
@@ -274,66 +664,6 @@
       "ai_written": false
     },
     {
-      "title": "Как технологии производства упаковки меняют привычные товары",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQMExCMEdrVk1vN091TlFOYjZ6RS05RlVkV0FzRzc1UmdZam5yLWV2NWJRSGZEU0EtYllhaU1wa3N0cHdITDZoOVZ3cnNBZkpMM1QzZU5kT1Bxa184RUw3ck5XNUc0NFUyVUpRb2pqT3NxSjY4cU5qTkRsS0VwNHZCU0RhY1hUc0VPLXMxcHIteVFWRThab3fSAZYBQVVfeXFMUDBMQjBHa1ZNbzdPdU5RTmI2ekUtOUZVZFdBc0c3NVJnWWpuci1ldjViUUhmRFNBLWJZYWlNcGtzdHB3SEw2aDlWd3JzQWZKTDNUM2VOZE9QcWtfOEVMN3JOVzVHNDRVMlVKUW9qak9zcUo2OHFOak5EbEtFcDR2QlNEYWNYVHNFTy1zMXByLXlRVkU4Wm93?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-15T08:00:49+00:00",
-      "published_human": "15.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Технологии и оборудование",
-      "company": "",
-      "holding": "",
-      "query": "производство пластиковой упаковки",
-      "ai_written": false
-    },
-    {
-      "title": "В Туркестанской области открыли завод пластиковой упаковки - Check-point.kz",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8yMTdtcklyYmU0dE1NOFBSMk1WMXRwdWgzQXlOaW13SnBtSzBfZVRIVUk1R21pVjR3OTJFdlpPYUY3V1VwRUNRZEdwYjVBMGdERzVNbFlB?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-14T16:43:54+00:00",
-      "published_human": "14.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Технологии и оборудование",
-      "company": "",
-      "holding": "",
-      "query": "производство пластиковой упаковки",
-      "ai_written": false
-    },
-    {
-      "title": "Мешки для Казахстана на $40 млн: что надо знать о рынке упаковки",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVGNrUU1PSnVZUVNmbDJ5ZHNBbmtYR01BLVp3YlM3U0NrbTdHYkVKZ2xrUTE2TWtlVWlqNXAwNVA4M0ZxWm82Nk80ekgxN0lGTUY1ZERNMUcwbzhSUFJjaWFULTQxRkU1NTNtalhST3ViSmViaDY3SDFHekZSUUVTV1ZFV0dvV0RtSlAxTkY4OVViZlREaVZJcU5haGY?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-14T11:01:56+00:00",
-      "published_human": "14.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Общие новости отрасли",
-      "company": "",
-      "holding": "",
-      "query": "производство пластиковой упаковки",
-      "ai_written": false
-    },
-    {
-      "title": "Портал Пластикс – индустрия переработки пластмасс и полимеров",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
-      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPVGhvR1g4NGFhbi1CSTlSVm81REowNTljdGhNWm8zWHE3dFptcVBIQ1BTbE9pSkM5eDNRY3hCd1NjMWRsYmdya1R6cjFpYnA3Sk9BbzdhcU5Qd29zTHI2TnVnUXdBc1hMeXNtb0NrcHhtVU00ZGxBckhaX1BweXBBVDJrTkFoaEZtcHZpQlIzX0JEcHpWSGk1LWNDcExSVm9fOFFqcU5uWjNDcFBCZmw2VXM2V094NGRTVlliQzhlOTRiM05HZG1aLWJ3M0szOVBUVWl0Tw?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-14T08:00:00+00:00",
-      "published_human": "14.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Сырьё и материалы",
-      "company": "",
-      "holding": "",
-      "query": "производство пластиковой упаковки",
-      "ai_written": false
-    },
-    {
       "title": "гибкая полимерная упаковка",
       "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPLVAzWkN0LWZWNUhHYWtfWDVmOTJ1MVRvT25LQjdvQW1TTExOWnZVVHN6aG9vUW5mZWZJbXVPWGRvaVBkUDZkaUJSdGJIZlZkMTNQbE5MZl9RSjlKSVdleTlURE40S2dnek9BcDd5dGppdWNENl9HQTFzZnBaWUM0MWo0TU53QVMyM0hEOWhDOTItRndxdnBoaEdHRkRHUkxRSzJuRm5CODVMdmRPcjBPTGJiVQ?oc=5",
@@ -346,66 +676,6 @@
       "company": "",
       "holding": "",
       "query": "site:unipack.ru гибкая упаковка OR пленка OR полиэтилен",
-      "ai_written": false
-    },
-    {
-      "title": "Прогноз рынка линий для производства поливной пленки до 2035 года: спрос на гибкую упаковку и автоматизация стимулируют рост",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcGlKWXFvSWwyaktyU29NRVdTR2p4R05sR1BFdmd1ZHptRU15MzRkNmpSNFF2d0lWQmQyZkZkTlVxcFM4SWFxemwzUXFBdmZVRS1aZS1peHBCbUUzdFlzSWZWTXo5QnAzeU9jdUNlTUNiZE43M0NoeTktTzNYYktEY0FsZDRjbXdQbTZ0U005aHpVTy1nMDFsU2dBN08zVDdkRmpDZTRrQS1LbXpuTUZQVFZJMEprS09xS2syMXFLdW42WEVy?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-12T05:16:27+00:00",
-      "published_human": "12.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Технологии и оборудование",
-      "company": "",
-      "holding": "",
-      "query": "гибкая упаковка полиэтилен",
-      "ai_written": false
-    },
-    {
-      "title": "В Туркестане открыли завод по производству пластиковой упаковки - Check-point.kz",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9RcnJLMF9NVFdLX1h2WThpcllPWE16RTNRaG83cGRIWEREdUlKMUMxYVVPNHUtbjNnMnBMb3RTQXUyTWZyakJ6RVY3N0VTVWtXSm5pbHFn?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-11T16:21:32+00:00",
-      "published_human": "11.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Технологии и оборудование",
-      "company": "",
-      "holding": "",
-      "query": "производство пластиковой упаковки",
-      "ai_written": false
-    },
-    {
-      "title": "В Туркестане ввели производство пластиковой упаковки — Тазабек CA",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBWT2RkRTVQUWhOQXI3d3hDWkh2ZWNZMEVlWTdGeUJpbUpzOUZMemoweXlPUWtCZmMyZVFyazUxNUlLQ2d0WnJIVWxpakI0Zw?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-11T13:51:59+00:00",
-      "published_human": "11.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Технологии и оборудование",
-      "company": "",
-      "holding": "",
-      "query": "производство пластиковой упаковки",
-      "ai_written": false
-    },
-    {
-      "title": "Mars объединяет усилия с мировыми производителями для разработки бумажных альтернатив пластиковой упаковке",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
-      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQYzM0b0thNDhCMUhnTU5GSDVkY1l2MG81UUR4MjBhMTdFYldQaXI4akZIWFM3aERQWm55YUZkTC1uWE1tS0hiT2ZKaXhUWnRuaGp3dzR0bDVmbEpVbWQ1MVcwcy1PdHhLZVJQdjNEYTZMY010WVZTc2FvR21vX1N1cEg1S0ZmNjVqMDlwMnAwaEZ0WHlSZHJNNHF3Rk1VMm1OYlNscnZMWG5tRlVJOWdmX25KbXRXeE0tSWR5Vnk1cm9GWW52dzZ5TGZFTEJEZndFNlE1bFl6c3BKc1BFUnR0Z2llNzTSAfABQVVfeXFMTVZXazZzQnRQVzBzNnRPWVVyUUl3c2d6TDE2TjFlckFIbExqcjBOd3g5OGp3MjVfajUzbFFtS1cyTXdyWTNtY3M4VkZ0VE9ucW5vZVVSOWN6aEltcnh4Mmt2VHVVY3FLOWhoUFlyXzc5OW9BcDVBc3RiYi1QeE1RTUthSXpxd0tpdUpnTEhMUVNjbWpRLXVfMVY4U3dGcS1jYmEzaUI2a01wWVN1d0YwdnR6b1pJMENpekdCYTJkdlp0V2FHZGJPSG85ajJ1N25EdnFLSmxjOTFzbUJXQy1Cb0tUdjlaWWk0Ni1Id3ZndDlv?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-10T13:00:00+00:00",
-      "published_human": "10.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Общие новости отрасли",
-      "company": "",
-      "holding": "",
-      "query": "производство пластиковой упаковки",
       "ai_written": false
     }
   ],
