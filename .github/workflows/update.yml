@@ -1,9 +1,14 @@
 name: Weekly news update
 
-on:
+"on":
   schedule:
     - cron: '0 5 * * 1'   # строго раз в неделю — понедельник 08:00 МСК
-  workflow_dispatch:       # ручной запуск — НЕ ЖАТЬ без необходимости
+  workflow_dispatch:
+    inputs:
+      send_email:
+        description: 'Отправить письмо подписчикам при ручном запуске'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -28,10 +33,14 @@ jobs:
           python-version: '3.11'
 
       - name: Install deps
-        run: pip install feedparser requests beautifulsoup4
+        run: pip install feedparser requests beautifulsoup4 lxml
+
+      - name: Test competitor collector
+        run: python -m unittest -v test_competitor.py test_integration.py
 
       - name: Collect news
         env:
+          SKIP_EMAIL: ${{ github.event_name == 'workflow_dispatch' && !inputs.send_email }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
