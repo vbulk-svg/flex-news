@@ -13,6 +13,8 @@ import feedparser
 import requests
 from bs4 import BeautifulSoup
 
+from competitor import collect_competitors, verified_archive, age_status, parse_date, canonical, identity
+
 # ---------------- настройки ----------------
 ISSUE_DAYS = 7
 ARCHIVE_DAYS = 30
@@ -225,27 +227,8 @@ def classify_theme(text: str) -> str:
 
 
 def parse_date_from_text(txt: str):
-    """Ищет дату в тексте: DD.MM.YYYY или DD месяца YYYY."""
-    if not txt:
-        return None
-    m = re.search(r"(\d{1,2})[./](\d{1,2})[./](\d{4})", txt)
-    if m:
-        d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        try:
-            return datetime(y, mo, d, tzinfo=timezone.utc)
-        except Exception:
-            pass
-    m = re.search(r"(\d{1,2})\s+([а-яё]+)\s+(\d{4})", txt, re.IGNORECASE)
-    if m:
-        d = int(m.group(1))
-        mo = MONTHS.get(m.group(2).lower())
-        y = int(m.group(3))
-        if mo:
-            try:
-                return datetime(y, mo, d, tzinfo=timezone.utc)
-            except Exception:
-                pass
-    return None
+    """Распознаёт ISO, RFC и русские даты."""
+    return parse_date(txt)
 
 
 def parse_date_from_url(url: str):
@@ -431,14 +414,13 @@ def fetch_feed(url, source_label, category, query="", company_name=None, holding
                 if not INDUSTRY_RE.search(combined):
                     continue
 
-            published = entry.get("published_parsed") or entry.get("updated_parsed")
+            published = entry.get("published_parsed")
             if published:
                 dt = datetime(*published[:6], tzinfo=timezone.utc)
             else:
-                dt = datetime.now(timezone.utc)
-
-            age_days = (datetime.now(timezone.utc) - dt).days
-            if age_days > ISSUE_DAYS and category != "competitor":
+                dt = parse_date(entry.get("published", ""))
+            status = age_status(dt, datetime.now(timezone.utc), ISSUE_DAYS, ARCHIVE_DAYS)
+            if status not in ("fresh", "archive") or (category != "competitor" and status != "fresh"):
                 continue
 
             link = entry.get("link", "")
@@ -452,7 +434,7 @@ def fetch_feed(url, source_label, category, query="", company_name=None, holding
                 "source": source_label,
                 "published": dt.isoformat(),
                 "published_human": dt.strftime("%d.%m.%Y"),
-                "is_fresh": age_days <= ISSUE_DAYS,
+                "is_fresh": status == "fresh",
                 "category": category,
                 "theme": classify_theme(combined),
                 "company": company_name or "",
@@ -526,8 +508,8 @@ def fetch_direct_page(url, source_label, category, company_name=None, holding=No
                 # без даты не берём, чтобы не тащить старый контент
                 continue
 
-            age_days = (datetime.now(timezone.utc) - dt).days
-            if age_days > ISSUE_DAYS and category != "competitor":
+            status = age_status(dt, datetime.now(timezone.utc), ISSUE_DAYS, ARCHIVE_DAYS)
+            if status not in ("fresh", "archive") or (category != "competitor" and status != "fresh"):
                 continue
 
             items.append({
@@ -537,7 +519,7 @@ def fetch_direct_page(url, source_label, category, company_name=None, holding=No
                 "source": source_label,
                 "published": dt.isoformat(),
                 "published_human": dt.strftime("%d.%m.%Y"),
-                "is_fresh": age_days <= ISSUE_DAYS,
+                "is_fresh": status == "fresh",
                 "category": category,
                 "theme": classify_theme(combined),
                 "company": company_name or "",
@@ -555,22 +537,25 @@ def fetch_direct_page(url, source_label, category, company_name=None, holding=No
 
 def dedupe(items):
     seen_links, seen_titles, out = set(), set(), []
-    for it in sorted(items, key=lambda x: x.get("published", ""), reverse=True):
-        link = it.get("link", "")
-        nt = norm_text(it.get("title", ""))[:90]
-        if link and link in seen_links:
+    # Prefer competitor classification and direct publication over a syndicated copy.
+    def priority(x):
+        return (x.get("category") == "competitor", x.get("date_source", "").startswith(("article:", "listing:")), x.get("published", ""))
+    for it in sorted(items, key=priority, reverse=True):
+        link = canonical(it.get("link", ""))
+        nt = identity(it.get("title", ""))
+        if (link and link in seen_links) or (nt and nt in seen_titles):
             continue
-        if nt and nt in seen_titles:
-            continue
-        seen_links.add(link)
-        seen_titles.add(nt)
+        if link: seen_links.add(link)
+        if nt: seen_titles.add(nt)
         out.append(it)
-    return out
+    return sorted(out, key=lambda x: x.get("published", ""), reverse=True)
 
 
 def enrich_leads(items):
     fetched = 0
     for it in items:
+        if it.get("category") == "competitor":
+            continue  # Competitor titles/dates came from their actual source or dated RSS.
         if "news.google.com" in it.get("link", ""):
             it["link"] = resolve_url(it["link"])
         if it.get("summary"):
@@ -834,12 +819,6 @@ def main():
         all_items += got
         time.sleep(REQUEST_DELAY)
 
-    print("--- Прямые страницы конкурентов ---")
-    for name, url, holding in DIRECT_COMPETITOR_SOURCES:
-        got = fetch_direct_page(url, name, "competitor", company_name=name, holding=holding)
-        print(f"  {name}: {len(got)}")
-        all_items += got
-
     with open("companies.json", "r", encoding="utf-8") as f:
         data = json.load(f)
 
@@ -849,36 +828,35 @@ def main():
             c["_holding"] = h["holding"]
             flat.append(c)
 
-    print("--- Google News конкуренты ---")
-    for comp in flat:
-        name = comp["name"]
-        query = f'{name} упаковка OR пленка'
-        got = fetch_feed(
-            google_news_url(query), name, "competitor", query=query,
-            company_name=name, holding=comp["_holding"],
-        )
-        if got:
-            print(f"  {name}: {len(got)}")
-        all_items += got
-        time.sleep(REQUEST_DELAY)
-
+    print("--- Мониторинг конкурентов: сайты, RSS и Google News ---")
+    now = datetime.now(timezone.utc)
+    competitor_items, diagnostics = collect_competitors(
+        flat, DIRECT_COMPETITOR_SOURCES, HEADERS, classify_theme, now, ISSUE_DAYS, ARCHIVE_DAYS
+    )
+    # Recover only genuinely dated records produced by the new collector. Legacy archive
+    # entries without provenance were previously assigned the collection time; Git retains them.
+    old_archive, rejected = verified_archive(load_existing_archive(), now, ISSUE_DAYS, ARCHIVE_DAYS)
+    print(f"[monitor] Архив: сохранено проверенных={len(old_archive)}, исключено непроверенных/устаревших={rejected}")
+    all_items += competitor_items + old_archive
     all_items = dedupe(all_items)
     all_items = enrich_leads(all_items)
-
     now = datetime.now(timezone.utc)
+    for x in all_items:
+        x["is_fresh"] = age_status(parse_date(x.get("published")), now, ISSUE_DAYS, ARCHIVE_DAYS) == "fresh"
     weekly_items = [x for x in all_items if x["is_fresh"]]
     print(f"[i] Собрано за 7 дней: {len(weekly_items)}")
 
+    if not competitor_items and not any(d.get("status") == "ok" for d in diagnostics):
+        raise RuntimeError("Все источники конкурентов недоступны/не распознаны — предыдущие JSON сохранены")
     if len(weekly_items) == 0:
-        print("[!] Ничего не собрано — проверь доступность сайтов/Google News")
-        return
+        print("[!] Нет подтверждённых публикаций за неделю; будет опубликован пустой выпуск без вымышленных новостей")
 
     fresh_market = [x for x in weekly_items if x["category"] == "market"][:16]
     fresh_comp = [x for x in weekly_items if x["category"] == "competitor"][:16]
     fresh_client = [x for x in weekly_items if x["category"] == "client"][:16]
 
     prompt = build_prompt(fresh_market, fresh_comp, fresh_client)
-    llm_data, used_source = call_groq(prompt)
+    llm_data, used_source = call_groq(prompt) if weekly_items else (None, None)
 
     if llm_data:
         summary_map = {}
@@ -930,20 +908,12 @@ def main():
             "model": "local-fallback",
         }
 
-    old_archive = load_existing_archive()
-    comp_all = [x for x in all_items if x["category"] == "competitor"] + old_archive
-    comp_all = dedupe(comp_all)
-    archive_kept = []
-    for it in comp_all:
-        try:
-            dt = datetime.fromisoformat(it["published"])
-            if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=timezone.utc)
-            if (now - dt).days <= ARCHIVE_DAYS:
-                archive_kept.append(it)
-        except Exception:
-            pass
+    if not fresh_comp:
+        digest_block["competitor_summary"] = "Подтверждённых публикаций конкурентов за период не найдено."
+        digest_block["competitor_bullets"] = []
 
+    archive_kept, _ = verified_archive([x for x in all_items if x["category"] == "competitor"], now, ISSUE_DAYS, ARCHIVE_DAYS)
+    archive_kept = dedupe(archive_kept)
     with open("archive.json", "w", encoding="utf-8") as f:
         json.dump({
             "updated_at": now.isoformat(),
@@ -985,6 +955,7 @@ def main():
             "companies_with_news": len({x["company"] for x in weekly_items if x["company"]}),
         },
         "digest": digest_block,
+        "competitor_diagnostics": diagnostics,
         "items": weekly_items,
         "top_competitors": ranked,
     }
@@ -994,7 +965,10 @@ def main():
 
     subject = f"PE Packaging Digest · {result['period_from']} — {result['period_to']}"
     html_body = build_email_html(result, digest_block, ranked)
-    send_email(subject, html_body)
+    if os.getenv("SKIP_EMAIL", "").lower() not in ("1", "true", "yes"):
+        send_email(subject, html_body)
+    else:
+        print("[i] Проверочный запуск: отправка письма отключена")
 
     print(
         f"Готово. За неделю: {len(weekly_items)} "
