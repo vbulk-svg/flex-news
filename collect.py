@@ -14,8 +14,8 @@ import requests
 from bs4 import BeautifulSoup
 
 # ---------------- настройки ----------------
-ISSUE_DAYS = 7             # выпуск строго за 7 дней
-ARCHIVE_DAYS = 30          # архив конкурентов за 30 дней
+ISSUE_DAYS = 7
+ARCHIVE_DAYS = 30
 REQUEST_DELAY = 0.5
 MAX_ITEMS_PER_FEED = 25
 MAX_PAGE_FETCH = 45
@@ -47,6 +47,14 @@ INDUSTRY_KEYWORDS = [
     "переработка полиэтилена упаковка",
     "flexible packaging polyethylene",
     "barrier film packaging recycling",
+]
+
+# Клиенты: агро, ритейл, зообизнес — только то, что важно для рынка гибкой упаковки
+CLIENT_SOURCES = [
+    ("СпецАгроРесурс", "site:specagro.ru упаковка OR пленка OR фасовка OR маркировка OR пакет OR мешок"),
+    ("Агроинвестор", "site:agroinvestor.ru упаковка OR пленка OR фасовка OR маркировка OR пакет OR мешок"),
+    ("Retail.ru", "site:retail.ru упаковка OR пленка OR фасовка OR маркировка OR пакет OR дой-пак OR pouch"),
+    ("Zooinform", "site:zooinform.ru упаковка OR пленка OR фасовка OR маркировка OR пакет OR дой-пак OR pouch"),
 ]
 
 GENERIC_COMPANY_RULES = {
@@ -88,6 +96,33 @@ INDUSTRY_RE = re.compile(
     r"(упаков|плёнк|пленк|полимер|полиэтилен|флекс|ламинац|экструз|барьер|"
     r"рециклинг|переработк|пластик|компаунд|BOPP|CPP|PE\b|LDPE|HDPE|"
     r"flexible|polyethylene|film|laminate|barrier|recycl|packaging|poly)",
+    re.IGNORECASE,
+)
+
+# Упаковочный контекст для новостей клиентов (только значимые упоминания)
+CLIENT_RE = re.compile(
+    r"(упаков(?:ка|ки|ок|очн|ыва|ован|ывают|ой)|"
+    r"плёнк|пленк|"
+    r"фасов(?:ка|ки|очн|ать|анн|кой)|"
+    r"дой[-\s]?пак|doypack|пауч|pouch|саше|стик[-\s]?пак|"
+    r"flow[-\s]?pack|флоупак|термоусад|вакуумн[а-я]*\s+упаков|"
+    r"полиэтилен|LDPE|HDPE|BOPP|CPP|мешк(?:и|ов|ах|ом)|"
+    r"ламинац|барьерн[а-я]*\s+упаков|гибк[а-я]*\s+упаков|"
+    r"маркировк[а-я]*\s+(?:упаков|товар|продукц)|честный знак|"
+    r"упаковочн[а-я]*\s+(?:лини|оборудован|материал)|"
+    r"фасовочн[а-я]*\s+(?:лини|оборудован)|"
+    r"пакет[а-я]*\s+(?:для|с|из|под)\s+"
+    r"(?:продукт|корм|молок|круп|сахар|мук|макарон|специ|удобрен|семен|"
+    r"ветеринар|мяс|птиц|рыб|сыр|творог|сметан|напит|сок|вод|кофе|чай|"
+    r"кондитер|хлеб|снек|чипс|заморозк|полуфабрикат))",
+    re.IGNORECASE,
+)
+
+# Стоп-фразы, чтобы «пакет акций» и прочее не попадали в клиентские новости
+CLIENT_NOISE_RE = re.compile(
+    r"(пакет[а-я]*\s+(?:акци|мер|документ|предложен|помощ|санкц|закон|поправ|"
+    r"антикриз|стимул|льгот|услуг|программ|инвест|социальн|транспортн|мобильн)|"
+    r"пакет\s+акций|пакет\s+ТВ|пакет\s+интернет|транспортн[а-я]*\s+пакет)",
     re.IGNORECASE,
 )
 
@@ -259,6 +294,11 @@ def fetch_feed(url, source_label, category, query="", company_name=None, holding
             if category == "competitor":
                 if not company_allowed(combined, company_name, holding):
                     continue
+            elif category == "client":
+                if CLIENT_NOISE_RE.search(combined):
+                    continue
+                if not CLIENT_RE.search(combined):
+                    continue
             else:
                 if not INDUSTRY_RE.search(combined):
                     continue
@@ -348,7 +388,7 @@ def clean_json_response(content: str):
             return None
 
 
-def build_prompt(market_items, comp_items):
+def build_prompt(market_items, comp_items, client_items):
     payload = {
         "market": [
             {
@@ -363,7 +403,7 @@ def build_prompt(market_items, comp_items):
         ],
         "competitors": [
             {
-                "id": i,
+                "id": 1000 + i,
                 "title": it["title"],
                 "lead": it.get("summary", ""),
                 "source": it["source"],
@@ -373,25 +413,43 @@ def build_prompt(market_items, comp_items):
             }
             for i, it in enumerate(comp_items[:16])
         ],
+        "clients": [
+            {
+                "id": 2000 + i,
+                "title": it["title"],
+                "lead": it.get("summary", ""),
+                "source": it["source"],
+                "date": it["published_human"],
+            }
+            for i, it in enumerate(client_items[:16])
+        ],
     }
 
     return f"""Ты главный редактор делового журнала о рынке гибкой упаковки из полиэтилена (PE) в России.
-Сформируй структурированный дайджест за неделю на русском языке строго в формате JSON.
+Сформируй структурированный еженедельный дайджест на русском языке строго в формате JSON.
+
+На входе три блока новостей:
+- market — рынок и технологии;
+- competitors — конкуренты;
+- clients — клиенты и спрос (агро, ритейл, зообизнес): что меняется в их упаковке.
 
 Верни JSON строго такой структуры:
 {{
   "lead": "1-2 предложения — главный вывод недели.",
   "market_summary": "Связный обзор рынка на 3-5 предложений.",
   "competitor_summary": "Связный обзор активности конкурентов на 3-5 предложений.",
+  "client_summary": "Связный обзор спроса и требований клиентов на 2-4 предложения: новые продукты/упаковка/маркировка/фасовка.",
   "market_bullets": ["3-4 коротких тезиса по рынку"],
   "competitor_bullets": ["3-4 коротких тезиса по конкурентам"],
+  "client_bullets": ["2-4 коротких тезиса по клиентам и спросу"],
   "items": [{{"id": 0, "summary": "1-2 предложения: суть новости без повторения заголовка."}}]
 }}
 
 Правила:
 - НЕ придумывай цифры, даты, названия и факты, которых нет в заголовке или лиде.
+- В clients оставляй только то, что реально важно для гибкой упаковки: запуск продукта в новой упаковке, смена формата, маркировка, фасовка, тендеры, отказ от пластика/переход на рециклинг.
 - Пиши деловым, ясным языком, без воды.
-- В items верни summary для каждого переданного id.
+- В items верни summary для каждого переданного id (id у market начинаются с 0, у competitors — с 1000, у clients — с 2000).
 
 Новости:
 {json.dumps(payload, ensure_ascii=False)}
@@ -438,12 +496,13 @@ def call_groq(prompt: str):
 
 
 def build_email_html(result, digest, top_competitors):
-    market_items = [x for x in result["items"] if x["category"] == "market" and x["is_fresh"]][:7]
-    comp_items = [x for x in result["items"] if x["category"] == "competitor" and x["is_fresh"]][:8]
+    market_items = [x for x in result["items"] if x["category"] == "market"][:7]
+    comp_items = [x for x in result["items"] if x["category"] == "competitor"][:8]
+    client_items = [x for x in result["items"] if x["category"] == "client"][:6]
 
     def card_html(it):
-        badge = "Рынок" if it["category"] == "market" else "Конкурент"
-        color = "#6044C4" if it["category"] == "market" else "#FC6732"
+        badge_map = {"market": ("Рынок", "#6044C4"), "competitor": ("Конкурент", "#FC6732"), "client": ("Клиент", "#7C9AFC")}
+        badge, color = badge_map.get(it["category"], ("Новость", "#6b7280"))
         summary = f'<div style="font-size:13px;color:#333;margin:5px 0 9px;">{html.escape(it.get("summary", ""))}</div>' if it.get("summary") else ""
         return f"""
         <div style="background:#fff;border:1px solid #dde3f5;border-left:3px solid #7C9AFC;padding:14px 16px;margin-bottom:10px;">
@@ -461,6 +520,7 @@ def build_email_html(result, digest, top_competitors):
 
     market_cards = "".join(card_html(it) for it in market_items)
     comp_cards = "".join(card_html(it) for it in comp_items)
+    client_cards = "".join(card_html(it) for it in client_items)
 
     top_rows = ""
     for c in top_competitors[:5]:
@@ -474,12 +534,13 @@ def build_email_html(result, digest, top_competitors):
         </tr>
         """
 
-    market_bullets = "".join(f"<li>{html.escape(b)}</li>" for b in digest.get("market_bullets", []))
-    comp_bullets = "".join(f"<li>{html.escape(b)}</li>" for b in digest.get("competitor_bullets", []))
+    def bullets(key):
+        return "".join(f"<li>{html.escape(b)}</li>" for b in digest.get(key, []))
 
     lead = html.escape(digest.get("lead", ""))
     market_summary = html.escape(digest.get("market_summary", ""))
     comp_summary = html.escape(digest.get("competitor_summary", ""))
+    client_summary = html.escape(digest.get("client_summary", ""))
 
     return f"""<!DOCTYPE html>
 <html lang="ru">
@@ -491,7 +552,7 @@ def build_email_html(result, digest, top_competitors):
     <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#63677e;margin-top:4px;">Еженедельный дайджест · {html.escape(result['period_from'])} — {html.escape(result['period_to'])}</div>
   </div>
 
-  <div style="background:#fff;border-left:6px solid #FC6732;border-top:1px solid #dde3f5;border-right:1px solid #dde3f5;border-bottom:1px solid #dde3f5;padding:18px 20px;margin-bottom:18px;">
+  <div style="background:#fff;border-left:6px solid #FC6732;border:1px solid #dde3f5;padding:18px 20px;margin-bottom:18px;">
     <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#FC6732;margin-bottom:6px;">Главное за неделю</div>
     <p style="margin:0;font-size:20px;font-weight:700;line-height:1.38;">{lead}</p>
   </div>
@@ -499,16 +560,23 @@ def build_email_html(result, digest, top_competitors):
   <div style="background:#fff;border:1px solid #dde3f5;border-left:4px solid #6044C4;padding:16px 18px;margin-bottom:16px;">
     <div style="font-size:18px;font-weight:800;margin:0 0 8px;border-bottom:2px solid #7C9AFC;color:#6044C4;">Рынок и технологии</div>
     <p style="font-size:14px;margin:0 0 8px;">{market_summary}</p>
-    <ul style="margin:0;padding-left:18px;font-size:13px;">{market_bullets}</ul>
+    <ul style="margin:0;padding-left:18px;font-size:13px;">{bullets("market_bullets")}</ul>
   </div>
   {market_cards}
 
   <div style="background:#fff;border:1px solid #dde3f5;border-left:4px solid #6044C4;padding:16px 18px;margin-bottom:16px;">
     <div style="font-size:18px;font-weight:800;margin:0 0 8px;border-bottom:2px solid #7C9AFC;color:#6044C4;">Конкуренты</div>
     <p style="font-size:14px;margin:0 0 8px;">{comp_summary}</p>
-    <ul style="margin:0;padding-left:18px;font-size:13px;">{comp_bullets}</ul>
+    <ul style="margin:0;padding-left:18px;font-size:13px;">{bullets("competitor_bullets")}</ul>
   </div>
   {comp_cards}
+
+  <div style="background:#fff;border:1px solid #dde3f5;border-left:4px solid #7C9AFC;padding:16px 18px;margin-bottom:16px;">
+    <div style="font-size:18px;font-weight:800;margin:0 0 8px;border-bottom:2px solid #7C9AFC;color:#6044C4;">Клиенты и спрос</div>
+    <p style="font-size:14px;margin:0 0 8px;">{client_summary}</p>
+    <ul style="margin:0;padding-left:18px;font-size:13px;">{bullets("client_bullets")}</ul>
+  </div>
+  {client_cards}
 
   <div style="text-align:center;font-size:11px;color:#63677e;margin-top:20px;">
     <a href="https://vbulk-svg.github.io/flex-news/" style="color:#6044C4;">Открыть дашборд</a>
@@ -568,6 +636,11 @@ def main():
         all_items += fetch_feed(google_news_url(kw), "Отраслевые СМИ", "market", query=kw)
         time.sleep(REQUEST_DELAY)
 
+    for name, query in CLIENT_SOURCES:
+        print(f"Клиенты: {name}")
+        all_items += fetch_feed(google_news_url(query), name, "client", query=query)
+        time.sleep(REQUEST_DELAY)
+
     with open("companies.json", "r", encoding="utf-8") as f:
         data = json.load(f)
 
@@ -592,26 +665,28 @@ def main():
 
     now = datetime.now(timezone.utc)
 
-    # 1) Недельный выпуск: только новости за последние 7 дней
     weekly_items = [x for x in all_items if x["is_fresh"]]
     print(f"[i] Собрано за 7 дней: {len(weekly_items)}")
 
-    # 2) Если вдруг 0 — не затираем прошлый news.json
     if len(weekly_items) == 0:
         print("[!] За 7 дней ничего не собрано — оставляю прошлый news.json без изменений")
         return
 
     fresh_market = [x for x in weekly_items if x["category"] == "market"][:16]
     fresh_comp = [x for x in weekly_items if x["category"] == "competitor"][:16]
+    fresh_client = [x for x in weekly_items if x["category"] == "client"][:16]
 
-    prompt = build_prompt(fresh_market, fresh_comp)
+    prompt = build_prompt(fresh_market, fresh_comp, fresh_client)
     llm_data, used_source = call_groq(prompt)
 
     if llm_data:
         summary_map = {}
         for res in llm_data.get("items", []):
             if isinstance(res, dict) and "id" in res and res.get("summary"):
-                summary_map[int(res["id"])] = str(res["summary"]).strip()
+                try:
+                    summary_map[int(res["id"])] = str(res["summary"]).strip()
+                except Exception:
+                    pass
 
         for i, it in enumerate(fresh_market):
             if i in summary_map and not is_same_as_title(summary_map[i], it["title"]):
@@ -619,16 +694,25 @@ def main():
                 it["ai_written"] = True
 
         for i, it in enumerate(fresh_comp):
-            if i in summary_map and not is_same_as_title(summary_map[i], it["title"]):
-                it["summary"] = summary_map[i]
+            key = 1000 + i
+            if key in summary_map and not is_same_as_title(summary_map[key], it["title"]):
+                it["summary"] = summary_map[key]
+                it["ai_written"] = True
+
+        for i, it in enumerate(fresh_client):
+            key = 2000 + i
+            if key in summary_map and not is_same_as_title(summary_map[key], it["title"]):
+                it["summary"] = summary_map[key]
                 it["ai_written"] = True
 
         digest_block = {
             "lead": str(llm_data.get("lead", "")).strip(),
             "market_summary": str(llm_data.get("market_summary", "")).strip(),
             "competitor_summary": str(llm_data.get("competitor_summary", "")).strip(),
+            "client_summary": str(llm_data.get("client_summary", "")).strip(),
             "market_bullets": [str(b).strip() for b in llm_data.get("market_bullets", []) if str(b).strip()],
             "competitor_bullets": [str(b).strip() for b in llm_data.get("competitor_bullets", []) if str(b).strip()],
+            "client_bullets": [str(b).strip() for b in llm_data.get("client_bullets", []) if str(b).strip()],
             "ai_generated": True,
             "model": used_source or "",
         }
@@ -637,13 +721,15 @@ def main():
             "lead": "Обзор ключевых публикаций недели.",
             "market_summary": " ".join(x["title"] for x in fresh_market[:4]),
             "competitor_summary": " ".join(x["title"] for x in fresh_comp[:4]),
+            "client_summary": " ".join(x["title"] for x in fresh_client[:4]),
             "market_bullets": [x["title"] for x in fresh_market[:4]],
             "competitor_bullets": [x["title"] for x in fresh_comp[:4]],
+            "client_bullets": [x["title"] for x in fresh_client[:4]],
             "ai_generated": False,
             "model": "local-fallback",
         }
 
-    # 3) Архив конкурентов за 30 дней (накопление)
+    # Архив конкурентов за 30 дней (только competitor)
     old_archive = load_existing_archive()
     comp_all = [x for x in all_items if x["category"] == "competitor"] + old_archive
     comp_all = dedupe(comp_all)
@@ -695,6 +781,7 @@ def main():
         "stats": {
             "market_fresh": len([x for x in weekly_items if x["category"] == "market"]),
             "competitor_fresh": len([x for x in weekly_items if x["category"] == "competitor"]),
+            "client_fresh": len([x for x in weekly_items if x["category"] == "client"]),
             "companies_with_news": len({x["company"] for x in weekly_items if x["company"]}),
         },
         "digest": digest_block,
@@ -709,7 +796,13 @@ def main():
     html_body = build_email_html(result, digest_block, ranked)
     send_email(subject, html_body)
 
-    print(f"Готово. За неделю: {len(weekly_items)}, архив: {len(archive_kept)}, AI: {digest_block['ai_generated']}")
+    print(
+        f"Готово. За неделю: {len(weekly_items)} "
+        f"(рынок {result['stats']['market_fresh']}, "
+        f"конкуренты {result['stats']['competitor_fresh']}, "
+        f"клиенты {result['stats']['client_fresh']}), "
+        f"архив: {len(archive_kept)}, AI: {digest_block['ai_generated']}"
+    )
 
 
 if __name__ == "__main__":
