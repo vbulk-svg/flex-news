@@ -1,33 +1,33 @@
 {
-  "updated_at": "2026-12-18T13:07:58.696758+00:00",
-  "updated_human": "18.12.2026 13:07 UTC",
+  "updated_at": "2026-12-18T13:12:08.257749+00:00",
+  "updated_human": "18.12.2026 13:12 UTC",
   "period_from": "11.12.2026",
   "period_to": "18.12.2026",
-  "total": 23,
-  "fresh_total": 23,
-  "archive_total": 8,
+  "total": 14,
+  "fresh_total": 14,
+  "archive_total": 9,
   "stats": {
-    "market_fresh": 20,
+    "market_fresh": 11,
     "competitor_fresh": 0,
     "client_fresh": 3,
     "companies_with_news": 0
   },
   "digest": {
-    "lead": "На этой неделе рынок гибкой упаковки из ПЭ в России демонстрирует рост интереса к переработке и готовится к ужесточению регулятивных требований, что усиливает спрос на инновационные материалы и решения.",
-    "market_summary": "Отчёт о рынке инструктивной упаковки для детских игрушек показывает устойчивый объём и позитивный прогноз до 2035 года, подчёркивая важность безопасных материалов. В Санкт‑Петербурге наблюдается резкое увеличение доли неперерабатываемой упаковки, что усиливает давление на производителей. Появляются новые данные о рынке ПЭ, полученного механическим и химическим рециклингом, с акцентом на рост объёмов. Планируемые изменения правил упаковки потребуют от производителей дополнительных расходов. Кроме того, рынок биополимерных пленок в России также расширяется, предлагая альтернативы традиционным ПЭ‑плёнкам.",
+    "lead": "На этой неделе отрасль гибкой упаковки в России отмечает рост интереса к альтернативным материалам и усиление регуляторных требований к маркировке.",
+    "market_summary": "В отрасли появились новые решения, такие как бумажная упаковка Tetra Reva от Tetra Pak, ориентированная на йогурты и десерты, а также открытие завода полимерных труб в ХМАО, расширяющего производство ПЭ. Активно обсуждаются технологии химической переработки ПЭТ и перспективы механического и химического рециклинга ПЭ до 2035 года. Появляются новые TPV‑компаунды с высоким удлинением и биополимерные пленки, а также барьерные пленки Sihl для струйной печати. Ожидаются более строгие правила упаковки, которые увеличат издержки производителей.",
     "competitor_summary": "Подтверждённых публикаций конкурентов за период не найдено.",
-    "client_summary": "Самозанятые предприниматели сталкиваются с новыми требованиями по маркировке товаров, что требует адаптации упаковочных решений. Тенденции shrink‑inflation, порционности и ESG‑факторов заставляют бренды пересматривать дизайн и материал упаковки. Минпромторг планирует переложить обязанности по маркировке зарубежных заказов на маркетплейсы, что изменит логистику и требования к упаковке.",
+    "client_summary": "Клиенты сталкиваются с ростом требований к маркировке товаров, в том числе для самозанятых, а также с влиянием шринкфляции и ESG‑трендов, которые меняют подход к размеру и материалам упаковки. Минпромторг планирует переложить обязанности по маркировке зарубежных заказов на маркетплейсы, усиливая регуляторное давление.",
     "market_bullets": [
-      "Рост объёма рынка инструктивной упаковки для детских игрушек с прогнозом до 2035 г.",
-      "Увеличение доли неперерабатываемой упаковки в Санкт‑Петербурге усиливает регулятивное давление.",
-      "Переработанный ПЭ (механический и химический) набирает долю на рынке гибкой упаковки.",
-      "Подготовка к новым правилам повышает издержки производителей гибкой упаковки."
+      "Запуск Tetra Reva – первая бумажная упаковка для йогуртов в России;",
+      "Открытие завода полимерных труб в Когалыме расширяет локальное производство ПЭ;",
+      "Разрабатываются новые технологии химического рециклинга ПЭТ и ПЭ;",
+      "Новые регуляции упаковки повысят стоимость продукции для производителей."
     ],
     "competitor_bullets": [],
     "client_bullets": [
-      "Самозанятые нуждаются в ясных инструкциях по маркировке продукции.",
-      "Shrink‑inflation и ESG требуют более гибких и экологичных упаковочных решений.",
-      "Маркировку зарубежных заказов планируют передать маркетплейсам, меняя требования к упаковке."
+      "Самозанятые должны учитывать новые требования к маркировке товаров;",
+      "Шринкфляция и ESG требуют более гибких и экологичных решений упаковки;",
+      "Маркетплейсы могут стать ответственными за маркировку зарубежных заказов."
     ],
     "ai_generated": true,
     "model": "groq:openai/gpt-oss-120b"
@@ -273,8 +273,9 @@
     {
       "source": "Лидер-Пак",
       "type": "google-rss",
-      "status": "ok",
-      "query": "((\"Лидер-Пак\") (упаковка OR плёнка OR полиграфия OR пластик OR packaging) OR (Лидер-Пак упаковка)) when:30d"
+      "status": "error",
+      "query": "((\"Лидер-Пак\") (упаковка OR плёнка OR полиграфия OR пластик OR packaging) OR (Лидер-Пак упаковка)) when:30d",
+      "error": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28%28%22%D0%9B%D0%B8%D0%B4%D0%B5%D1%80-%D0%9F%D0%B0%D0%BA%22%29+%28%D1%83%D0%BF%D0%B0%D0%BA%D0%BE%D0%B2%D0%BA%D0%B0+OR+%D0%BF%D0%BB%D1%91%D0%BD%D0%BA%D0%B0+OR+%D0%BF%D"
     },
     {
       "source": "ФСК (Флексо-Сервис)",
@@ -345,8 +346,9 @@
     {
       "source": "СоюзПолимер",
       "type": "google-rss",
-      "status": "ok",
-      "query": "(\"СоюзПолимер\" OR \"Союз Полимер\") when:30d"
+      "status": "error",
+      "query": "(\"СоюзПолимер\" OR \"Союз Полимер\") when:30d",
+      "error": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28%22%D0%A1%D0%BE%D1%8E%D0%B7%D0%9F%D0%BE%D0%BB%D0%B8%D0%BC%D0%B5%D1%80%22+OR+%22%D0%A1%D0%BE%D1%8E%D0%B7+%D0%9F%D0%BE%D0%BB%D0%B8%D0%BC%D0%B5%D1%80%22%29+when%3A30d&h"
     },
     {
       "source": "Неопак",
@@ -377,8 +379,9 @@
     {
       "source": "ИМПРЕСС АРТ",
       "type": "google-rss",
-      "status": "ok",
-      "query": "(\"ИМПРЕСС АРТ\" OR \"Impress Art\") when:30d"
+      "status": "error",
+      "query": "(\"ИМПРЕСС АРТ\" OR \"Impress Art\") when:30d",
+      "error": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28%22%D0%98%D0%9C%D0%9F%D0%A0%D0%95%D0%A1%D0%A1+%D0%90%D0%A0%D0%A2%22+OR+%22Impress+Art%22%29+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru"
     },
     {
       "source": "Гаммафлекс",
@@ -411,8 +414,8 @@
       "type": "site-rss",
       "status": "ok",
       "query": "site:novaroll.ru when:30d",
-      "entries": 2,
-      "archive": 2
+      "entries": 1,
+      "archive": 1
     },
     {
       "source": "Импресс",
@@ -427,14 +430,18 @@
       "type": "google-rss",
       "status": "ok",
       "query": "(\"Neopolis\" OR \"NEOPOLIS\" OR \"Неополис\") when:30d",
-      "entries": 1,
+      "entries": 2,
+      "archive": 1,
       "unmatched": 1
     },
     {
       "source": "Neopolis",
       "type": "site-rss",
       "status": "ok",
-      "query": "site:neopolis.company when:30d"
+      "query": "site:neopolis.company when:30d",
+      "entries": 2,
+      "old": 1,
+      "archive": 1
     },
     {
       "source": "Витон (tvoypaket)",
@@ -451,21 +458,6 @@
   ],
   "items": [
     {
-      "title": "Рынок инструктивной упаковки для игрушек для малышей в России: объём, тенденции и прогноз до 2035 года",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxORUNNVXhfdWs2ZVdWMXcyTEVoN1BGamsxYmxCYVNHdV9KbTQ5eWtIR1dKZ1dlWm9BVXNUbzFtMHFfazdyT1k5cndlTkpmSU9FS2h2VzJINjdXUVR6ZjBhMjdIRFZmbkFMY2hjOVlRVEZHYWtvTm1KUU9RVDB4ZGZSbTZMTC1CMHpyZVFwbUJCVERyYVVvTkMxd3ZGRVN6MzhublpwekRrZW5ZRVN0MnJsM2FRZTl3YjFGczRRQjY4VHVESTZNRkxJXy1sSQ?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-18T08:22:26+00:00",
-      "published_human": "18.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Рынок и финансы",
-      "company": "",
-      "holding": "",
-      "query": "производство пластиковой упаковки",
-      "ai_written": false
-    },
-    {
       "title": "Tetra Pak представила бумажную упаковку Tetra Reva для йогуртов и десертов",
       "summary": "По заявлению компании, Tetra Reva — одна из важнейших упаковочных инноваций Tetra Pak за последние годы, которая позволяет выйти в новый сегмент рынка. Квадратная форма упаковки отличается от традиционных круглых стаканчиков и дает большую поверхность для элементов брендинга и информации о продукте. Технология наполнения позволяет производить как…",
       "link": "https://polymerbranch.com/2026/12/tetrapak-tetra-reva-packaging/",
@@ -481,23 +473,8 @@
       "ai_written": false
     },
     {
-      "title": "На КПО Петербурга резко увеличилась доля неперерабатываемой упаковки - Business FM Санкт-Петербург",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQV3ZpUHA5ZlJPMnRZUXplQ3p4aGJkbW9hTGpyM1RzNUxIQVVBaUVIVmExSlp5Q3dQbXhGXzc4QUU0VFBoR3g4M3UzYm9DZ2FTX3VJRzNpejlvZDIxNkctd1Y2dlE2b2swQldvTkpkM2J5dHRHWFdlbzRFcVc2bW4yRm5LWWdCbElwUGxhSzVKSVphaE1Ud091MXFqdXVuUWR6?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-17T16:31:26+00:00",
-      "published_human": "17.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Рынок и финансы",
-      "company": "",
-      "holding": "",
-      "query": "многослойная пленка упаковка",
-      "ai_written": false
-    },
-    {
       "title": "ЦРПТ: как самозанятым работать с товарами, подлежащими маркировке?",
-      "summary": "",
+      "summary": "В статье Retail.ru рассматриваются особенности работы самозанятых с товарами, подлежащими обязательной маркировке, что повышает требования к упаковке.",
       "link": "https://www.retail.ru/news/tsrpt-kak-samozanyatym-rabotat-s-tovarami-podlezhashchimi-markirovke--17-dekabrya-2026-285775/",
       "source": "Retail.ru",
       "published": "2026-12-17T14:56:00+00:00",
@@ -508,7 +485,7 @@
       "company": "",
       "holding": "",
       "query": "direct:https://www.retail.ru/news/",
-      "ai_written": false
+      "ai_written": true
     },
     {
       "title": "Завод по выпуску полимерных труб запущен в ХМАО",
@@ -542,7 +519,7 @@
     },
     {
       "title": "Рынок полиэтилена, полученного механическим и химическим рециклингом в России: объём, тенденции и прогноз до 2035 года",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
+      "summary": "",
       "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNck5BZGp0dk02X0FaRl9EM1lkYVZ5aWEwbUVuRTRvai1POE44VWc3M0s1Unc4TnlSbnlfTnkxMVcxcXhQd2I4Y2xPakhod2FibVJOMXB0UzlFNTM5WFpULThfMVptY19fMmJZSThCMGw2Q3k1RjZDMmpFMy0yaEdrY1g0Y1lBVFRoZF9LcUlxSTNvMkg0aWJiUFo1aHNXWFl0Q3REMkFLeXpaN05ZajZlb0xjTGVtNXlqcUZOekRneV9hOUtxVTdrRE54X3NiQQ?oc=5",
       "source": "Отраслевые СМИ",
       "published": "2026-12-17T11:53:19+00:00",
@@ -567,7 +544,7 @@
       "theme": "Рынок и финансы",
       "company": "",
       "holding": "",
-      "query": "многослойная пленка упаковка",
+      "query": "переработка полиэтилена упаковка",
       "ai_written": false
     },
     {
@@ -631,21 +608,6 @@
       "ai_written": false
     },
     {
-      "title": "В Петербурге стремительно выросла доля неперерабатываемой упаковки",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
-      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1sbllTLVZaZ2NQWkVibUxfbkFxaVBMRDJXQ0pCb3VnZWxERVg1dEtITGlNbTgtN0FOMi14TXRVczl6ekw1OUpkNWhLZi1UYXJWQmt5SDBWUUZZREJ4V1czcnFjMmp5RTlFWUpCTGdVa09Pczh1Q2w40gGCAUFVX3lxTE1HZHBLV01SZTFCQ1ljRThaWERvajBib0M1M0hYUW0wS2NjR19WdlRYUDBTSWVXcElpQmtZbnlPQ0V4T2R4MDRIOFlfS3BwRlZUWHp5SFVoMHpNa3Q3UVBYYXFZOWZSUFdXN3hfYzNBeW9FdG1Sd2N0cEx1RVBJMGo4bnc?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-17T03:58:47+00:00",
-      "published_human": "17.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Рынок и финансы",
-      "company": "",
-      "holding": "",
-      "query": "многослойная пленка упаковка",
-      "ai_written": false
-    },
-    {
       "title": "Приоритеты развития индустрии упаковки и самоклеящихся материалов на 2027 год",
       "summary": "О том, как устроена эта разработка и какие перспективы она открывает для отечественной нефтехимии, рассказала проректор по научно-исследовательской работе, директор Центра прогрессивных материалов и аддитивных технологий КБГУ, доктор химических наук, профессор, член-корреспондент РАН Светлана",
       "link": "https://article.unipack.ru/108483/",
@@ -662,7 +624,7 @@
     },
     {
       "title": "Шринкфляция, порционность и ESG кардинально меняют упаковочные решения, считают в Infoline",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
+      "summary": "По мнению Infoline, шринкфляция, порционность и ESG‑требования заставляют компании переосмысливать упаковочные решения, делая их более компактными и экологичными.",
       "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQNjF3LUgtb1BHaWhNZmRVYlNxUm15a19VSzcxcDdVZ2wyR3NZa1pYQnpqSTc5aTZJTG8wY0o5WWE2Y2xkRmpteW8teFJFMTF4YVJhYlhkWWZLcG9BeGkxY21QLWdfaVZCYmZNdFpQVmF5SWhZc19XLUtyYnpqbGRnSTNuWWRLV2U5QTdGWjZZTEhkYktWVkdlRVZoMXYwWjdXdVFVNDJXVV9NTGs2YXpFOXRuU0pfZEdCVnVDSUpPYTRMTDVPa2xRTDJhLXptYUJ0MjNvbXlR?oc=5",
       "source": "Retail.ru",
       "published": "2026-12-16T08:22:55+00:00",
@@ -673,11 +635,11 @@
       "company": "",
       "holding": "",
       "query": "site:retail.ru упаковка OR пленка OR фасовка OR маркировка OR пакет OR дой-пак OR pouch",
-      "ai_written": false
+      "ai_written": true
     },
     {
       "title": "Минпромторг хочет возложить маркировку зарубежных заказов на маркетплейсы",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
+      "summary": "Минпромторг планирует возложить обязанность маркировки зарубежных заказов на маркетплейсы, усиливая регуляторное давление на поставщиков упаковки.",
       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPVlVNQXM5d09DdHhIZFQxcEVIc3Foc2RmeFVObU9sTXBQYXBmRDJPTXdsbDJOa0dmWEZZZURDLVFtRm9yTHhMSFRKRXRtRVJ6djNhOFBoa3JjOWlyeE00U1AwUnMtLVg2MlE4bXhEclp2ZGcyT2U1eWpTaC1ub08tOE9CT04tUU1SazdUbkkzVElmWHdsUDVmUWVxTkx0bFhyTDRjMHRQblNlRmpTUFo4YmQtOUN6eXd2dzl2WllhSF9ONkJ3bXJuRQ?oc=5",
       "source": "Retail.ru",
       "published": "2026-12-16T04:10:11+00:00",
@@ -688,67 +650,7 @@
       "company": "",
       "holding": "",
       "query": "site:retail.ru упаковка OR пленка OR фасовка OR маркировка OR пакет OR дой-пак OR pouch",
-      "ai_written": false
-    },
-    {
-      "title": "Как технологии производства упаковки меняют привычные товары",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQMExCMEdrVk1vN091TlFOYjZ6RS05RlVkV0FzRzc1UmdZam5yLWV2NWJRSGZEU0EtYllhaU1wa3N0cHdITDZoOVZ3cnNBZkpMM1QzZU5kT1Bxa184RUw3ck5XNUc0NFUyVUpRb2pqT3NxSjY4cU5qTkRsS0VwNHZCU0RhY1hUc0VPLXMxcHIteVFWRThab3fSAZYBQVVfeXFMUDBMQjBHa1ZNbzdPdU5RTmI2ekUtOUZVZFdBc0c3NVJnWWpuci1ldjViUUhmRFNBLWJZYWlNcGtzdHB3SEw2aDlWd3JzQWZKTDNUM2VOZE9QcWtfOEVMN3JOVzVHNDRVMlVKUW9qak9zcUo2OHFOak5EbEtFcDR2QlNEYWNYVHNFTy1zMXByLXlRVkU4Wm93?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-15T08:00:49+00:00",
-      "published_human": "15.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Технологии и оборудование",
-      "company": "",
-      "holding": "",
-      "query": "производство пластиковой упаковки",
-      "ai_written": false
-    },
-    {
-      "title": "В Туркестанской области открыли завод пластиковой упаковки - Check-point.kz",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8yMTdtcklyYmU0dE1NOFBSMk1WMXRwdWgzQXlOaW13SnBtSzBfZVRIVUk1R21pVjR3OTJFdlpPYUY3V1VwRUNRZEdwYjVBMGdERzVNbFlB?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-14T16:43:54+00:00",
-      "published_human": "14.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Технологии и оборудование",
-      "company": "",
-      "holding": "",
-      "query": "производство пластиковой упаковки",
-      "ai_written": false
-    },
-    {
-      "title": "Мешки для Казахстана на $40 млн: что надо знать о рынке упаковки",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVGNrUU1PSnVZUVNmbDJ5ZHNBbmtYR01BLVp3YlM3U0NrbTdHYkVKZ2xrUTE2TWtlVWlqNXAwNVA4M0ZxWm82Nk80ekgxN0lGTUY1ZERNMUcwbzhSUFJjaWFULTQxRkU1NTNtalhST3ViSmViaDY3SDFHekZSUUVTV1ZFV0dvV0RtSlAxTkY4OVViZlREaVZJcU5haGY?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-14T11:01:56+00:00",
-      "published_human": "14.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Общие новости отрасли",
-      "company": "",
-      "holding": "",
-      "query": "производство пластиковой упаковки",
-      "ai_written": false
-    },
-    {
-      "title": "Портал Пластикс – индустрия переработки пластмасс и полимеров",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
-      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPVGhvR1g4NGFhbi1CSTlSVm81REowNTljdGhNWm8zWHE3dFptcVBIQ1BTbE9pSkM5eDNRY3hCd1NjMWRsYmdya1R6cjFpYnA3Sk9BbzdhcU5Qd29zTHI2TnVnUXdBc1hMeXNtb0NrcHhtVU00ZGxBckhaX1BweXBBVDJrTkFoaEZtcHZpQlIzX0JEcHpWSGk1LWNDcExSVm9fOFFqcU5uWjNDcFBCZmw2VXM2V094NGRTVlliQzhlOTRiM05HZG1aLWJ3M0szOVBUVWl0Tw?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-14T08:00:00+00:00",
-      "published_human": "14.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Сырьё и материалы",
-      "company": "",
-      "holding": "",
-      "query": "производство пластиковой упаковки",
-      "ai_written": false
+      "ai_written": true
     },
     {
       "title": "гибкая полимерная упаковка",
@@ -763,36 +665,6 @@
       "company": "",
       "holding": "",
       "query": "site:unipack.ru гибкая упаковка OR пленка OR полиэтилен",
-      "ai_written": false
-    },
-    {
-      "title": "В Туркестане открыли завод по производству пластиковой упаковки - Check-point.kz",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9RcnJLMF9NVFdLX1h2WThpcllPWE16RTNRaG83cGRIWEREdUlKMUMxYVVPNHUtbjNnMnBMb3RTQXUyTWZyakJ6RVY3N0VTVWtXSm5pbHFn?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-11T16:21:32+00:00",
-      "published_human": "11.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Технологии и оборудование",
-      "company": "",
-      "holding": "",
-      "query": "производство пластиковой упаковки",
-      "ai_written": false
-    },
-    {
-      "title": "В Туркестане ввели производство пластиковой упаковки — Тазабек CA",
-      "summary": "Исчерпывающая и актуальная информация, собранная службой \"Новости Google\" со всего",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBWT2RkRTVQUWhOQXI3d3hDWkh2ZWNZMEVlWTdGeUJpbUpzOUZMemoweXlPUWtCZmMyZVFyazUxNUlLQ2d0WnJIVWxpakI0Zw?oc=5",
-      "source": "Отраслевые СМИ",
-      "published": "2026-12-11T13:51:59+00:00",
-      "published_human": "11.12.2026",
-      "is_fresh": true,
-      "category": "market",
-      "theme": "Технологии и оборудование",
-      "company": "",
-      "holding": "",
-      "query": "производство пластиковой упаковки",
       "ai_written": false
     }
   ],

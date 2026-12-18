@@ -1,9 +1,26 @@
 {
-  "updated_at": "2026-12-18T13:07:58.696758+00:00",
-  "updated_human": "18.12.2026 13:07 UTC",
+  "updated_at": "2026-12-18T13:12:08.257749+00:00",
+  "updated_human": "18.12.2026 13:12 UTC",
   "archive_days": 30,
-  "total": 8,
+  "total": 9,
   "items": [
+    {
+      "title": "ДОБРО ПОЖАЛОВАТЬ в «ФОРМУЛУ-НЕО»",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBvSnJ3YkRJdDhucFBFOTEwT243X1pTdzY4Ym9CZWVqMXJZWmQwSlhqUmwxQUx3Z1d5dDFFblp3X2dvTkRxQ3drT3d0WUdUcnRqZFBJR0hhQ1E4UkgwXzVvT1VVQUdESk5UZklsUlRfNmJFSjdtbDBjX1ZR",
+      "source": "Neopolis.company",
+      "published": "2026-12-04T08:00:00+00:00",
+      "published_human": "04.12.2026",
+      "is_fresh": false,
+      "category": "competitor",
+      "theme": "Общие новости отрасли",
+      "company": "Neopolis",
+      "holding": "Независимые игроки",
+      "query": "site:neopolis.company when:30d",
+      "ai_written": false,
+      "date_verified": true,
+      "date_source": "rss:published"
+    },
     {
       "title": "NEOPOLIS продемонстрировала упаковку для фармацевтических компаний",
       "summary": "",
