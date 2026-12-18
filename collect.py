@@ -19,7 +19,8 @@ ARCHIVE_DAYS = 30
 REQUEST_DELAY = 0.5
 MAX_ITEMS_PER_FEED = 25
 MAX_PAGE_FETCH = 45
-MAX_DIRECT_PER_SOURCE = 12
+MAX_DIRECT_PER_SOURCE = 15
+MAX_PAGE_DATE_FETCH = 20
 
 HEADERS = {
     "User-Agent": (
@@ -29,7 +30,6 @@ HEADERS = {
     "Accept-Language": "ru-RU,ru;q=0.9,en;q=0.8",
 }
 
-# Google News RSS по отрасли
 INDUSTRY_SOURCES = [
     ("Unipack.ru", "site:unipack.ru гибкая упаковка OR пленка OR полиэтилен"),
     ("Полимеры & Пак", "site:polymerbranch.com гибкая упаковка OR полиэтилен"),
@@ -40,7 +40,6 @@ INDUSTRY_SOURCES = [
     ("РБК", "site:rbc.ru гибкая упаковка OR полиэтилен OR упаковка"),
 ]
 
-# Прямые страницы новостей российских отраслевых источников (страховка, если Google News молчит)
 DIRECT_MARKET_SOURCES = [
     ("Unipack.ru", "https://unipack.ru/news/"),
     ("Полимеры & Пак", "https://polymerbranch.com/news/"),
@@ -60,7 +59,6 @@ INDUSTRY_KEYWORDS = [
     "barrier film packaging recycling",
 ]
 
-# Клиенты через Google News
 CLIENT_SOURCES = [
     ("СпецАгроРесурс", "site:specagro.ru упаковка OR пленка OR фасовка OR маркировка OR пакет OR мешок"),
     ("Агроинвестор", "site:agroinvestor.ru упаковка OR пленка OR фасовка OR маркировка OR пакет OR мешок"),
@@ -68,7 +66,6 @@ CLIENT_SOURCES = [
     ("Zooinform", "site:zooinform.ru упаковка OR пленка OR фасовка OR маркировка OR пакет OR дой-пак OR pouch"),
 ]
 
-# Прямые страницы клиентов
 DIRECT_CLIENT_SOURCES = [
     ("СпецАгроРесурс", "https://specagro.ru/news"),
     ("Агроинвестор", "https://www.agroinvestor.ru/news/"),
@@ -76,7 +73,6 @@ DIRECT_CLIENT_SOURCES = [
     ("Zooinform", "https://zooinform.ru/allnews/"),
 ]
 
-# Прямые страницы новостей/блогов конкурентов
 DIRECT_COMPETITOR_SOURCES = [
     ("НТЛ", "https://ntlpacking.ru/news/", "Данафлекс"),
     ("Таурас-Пласт", "https://tauras-pack.ru/news/", "Независимые игроки"),
@@ -134,7 +130,6 @@ INDUSTRY_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Расширенный фильтр для клиентских новостей (все падежи)
 CLIENT_RE = re.compile(
     r"(упаков[а-я]*|плёнк[а-я]*|пленк[а-я]*|фасов[а-я]*|дой[-\s]?пак[а-я]*|doypack|"
     r"пауч[а-я]*|pouch|саше|стик[-\s]?пак[а-я]*|flow[-\s]?pack|флоупак[а-я]*|"
@@ -164,6 +159,16 @@ NOISE_RE = re.compile(
     re.IGNORECASE,
 )
 
+JUNK_TITLE_RE = re.compile(
+    r"(пользовательское\s+соглашение|политика\s+конфиденциальности|"
+    r"оферта|публичная\s+оферта|cookie|куки|"
+    r"согласие\s+на\s+обработку|обработка\s+персональных\s+данных|"
+    r"реквизиты|карта\s+сайта|обратная\s+связь|"
+    r"как\s+нас\s+найти|схема\s+проезда|контакты|о\s+компании|"
+    r"вакансии|партнеры|дилерам|поставщикам|тендеры|закупки)",
+    re.IGNORECASE,
+)
+
 THEME_RULES = [
     ("Сырьё и материалы", re.compile(r"(полиэтилен|сырь|гранул|смол|BOPP|CPP|LDPE|HDPE|PE\b|полимер|компаунд|цен[аы] на|маржинальн)", re.I)),
     ("Экология и регулирование", re.compile(r"(рециклинг|переработк|эколог|запрет|регулир|РЭО|утилизац|сбор|пошлин|сертификац|стандарт|ISO|EPR|recycl|sustainab|regulation)", re.I)),
@@ -172,12 +177,11 @@ THEME_RULES = [
 ]
 
 TITLE_SUFFIX_RE = re.compile(r"\s+[-–—]\s+[^-–—]{2,45}$")
-NAV_WORDS_RE = re.compile(
-    r"^(подробнее|читать далее|все новости|назад|контакты|о компании|каталог|"
-    r"главная|новости|блог|медиа-центр|написать нам|перезвоните мне|"
-    r"политика конфиденциальности|©|все права защищены)",
-    re.IGNORECASE,
-)
+
+MONTHS = {
+    "января": 1, "февраля": 2, "марта": 3, "апреля": 4, "мая": 5, "июня": 6,
+    "июля": 7, "августа": 8, "сентября": 9, "октября": 10, "ноября": 11, "декабря": 12,
+}
 
 
 def clean_text(s: str) -> str:
@@ -218,6 +222,91 @@ def classify_theme(text: str) -> str:
         if rx.search(text):
             return name
     return "Общие новости отрасли"
+
+
+def parse_date_from_text(txt: str):
+    """Ищет дату в тексте: DD.MM.YYYY или DD месяца YYYY."""
+    if not txt:
+        return None
+    m = re.search(r"(\d{1,2})[./](\d{1,2})[./](\d{4})", txt)
+    if m:
+        d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        try:
+            return datetime(y, mo, d, tzinfo=timezone.utc)
+        except Exception:
+            pass
+    m = re.search(r"(\d{1,2})\s+([а-яё]+)\s+(\d{4})", txt, re.IGNORECASE)
+    if m:
+        d = int(m.group(1))
+        mo = MONTHS.get(m.group(2).lower())
+        y = int(m.group(3))
+        if mo:
+            try:
+                return datetime(y, mo, d, tzinfo=timezone.utc)
+            except Exception:
+                pass
+    return None
+
+
+def parse_date_from_url(url: str):
+    """Ищет дату в URL: /2026/05/26/ или /2026-05-26/."""
+    if not url:
+        return None
+    m = re.search(r"/(20\d{2})/(\d{1,2})/(\d{1,2})/", url)
+    if m:
+        try:
+            return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)), tzinfo=timezone.utc)
+        except Exception:
+            pass
+    m = re.search(r"/(20\d{2})-(\d{2})-(\d{2})/", url)
+    if m:
+        try:
+            return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)), tzinfo=timezone.utc)
+        except Exception:
+            pass
+    return None
+
+
+def extract_date_from_soup(soup):
+    """Ищет дату в мета-тегах, time[datetime], JSON-LD."""
+    for key, val in [
+        ("property", "article:published_time"),
+        ("name", "article:published_time"),
+        ("property", "og:published_time"),
+    ]:
+        tag = soup.find("meta", attrs={key: val})
+        if tag and tag.get("content"):
+            dt = parse_date_from_text(tag["content"]) or parse_date_from_text(tag["content"].replace("T", " "))
+            if dt:
+                return dt
+    for t in soup.find_all("time"):
+        if t.get("datetime"):
+            dt = parse_date_from_text(t["datetime"]) or parse_date_from_text(t.get_text(" "))
+            if dt:
+                return dt
+    for script in soup.find_all("script", type="application/ld+json"):
+        txt = script.string or ""
+        m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', txt)
+        if m:
+            dt = parse_date_from_text(m.group(1).replace("T", " "))
+            if dt:
+                return dt
+    body_txt = soup.get_text(" ")
+    m = re.search(r"(?:Дата\s+публикации|Опубликовано|Дата)\s*:?\s*(\d{1,2}[./]\d{1,2}[./]\d{4})", body_txt, re.IGNORECASE)
+    if m:
+        return parse_date_from_text(m.group(1))
+    return None
+
+
+def fetch_page_date(url: str):
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=8, allow_redirects=True)
+        if r.status_code >= 400:
+            return None
+        soup = BeautifulSoup(r.text, "html.parser")
+        return extract_date_from_soup(soup)
+    except Exception:
+        return None
 
 
 def google_news_url(query: str) -> str:
@@ -324,7 +413,7 @@ def fetch_feed(url, source_label, category, query="", company_name=None, holding
         feed = feedparser.parse(r.content)
         for entry in feed.entries[:MAX_ITEMS_PER_FEED]:
             title = clean_title(entry.get("title", ""))
-            if not title:
+            if not title or JUNK_TITLE_RE.search(title):
                 continue
             summary = extract_summary(entry, title)
             combined = f"{title} {summary}"
@@ -336,9 +425,7 @@ def fetch_feed(url, source_label, category, query="", company_name=None, holding
                 if not company_allowed(combined, company_name, holding):
                     continue
             elif category == "client":
-                if CLIENT_NOISE_RE.search(combined):
-                    continue
-                if not CLIENT_RE.search(combined):
+                if CLIENT_NOISE_RE.search(combined) or not CLIENT_RE.search(combined):
                     continue
             else:
                 if not INDUSTRY_RE.search(combined):
@@ -389,6 +476,8 @@ def fetch_direct_page(url, source_label, category, company_name=None, holding=No
         seen_href = set()
         seen_title = set()
         count = 0
+        page_date_fetches = 0
+
         for a in soup.find_all("a", href=True):
             href = a["href"].strip()
             if not href or href.startswith(("#", "mailto:", "tel:", "javascript:")):
@@ -399,7 +488,7 @@ def fetch_direct_page(url, source_label, category, company_name=None, holding=No
             title = clean_text(a.get_text(" ")) or clean_text(a.get("title", ""))
             if len(title) < 25 or len(title) > 180:
                 continue
-            if NAV_WORDS_RE.search(title):
+            if JUNK_TITLE_RE.search(title):
                 continue
 
             combined = title
@@ -419,15 +508,36 @@ def fetch_direct_page(url, source_label, category, company_name=None, holding=No
             seen_href.add(full_url)
             seen_title.add(nt)
 
-            now = datetime.now(timezone.utc)
+            # пытаемся найти дату в контексте ссылки
+            dt = None
+            for el in [a, a.parent, a.parent.parent if a.parent else None]:
+                if not el:
+                    continue
+                dt = parse_date_from_text(el.get_text(" "))
+                if dt:
+                    break
+            if not dt:
+                dt = parse_date_from_url(full_url)
+            if not dt and page_date_fetches < MAX_PAGE_DATE_FETCH:
+                dt = fetch_page_date(full_url)
+                page_date_fetches += 1
+
+            if not dt:
+                # без даты не берём, чтобы не тащить старый контент
+                continue
+
+            age_days = (datetime.now(timezone.utc) - dt).days
+            if age_days > ISSUE_DAYS and category != "competitor":
+                continue
+
             items.append({
                 "title": title,
                 "summary": "",
                 "link": full_url,
                 "source": source_label,
-                "published": now.isoformat(),
-                "published_human": now.strftime("%d.%m.%Y"),
-                "is_fresh": True,
+                "published": dt.isoformat(),
+                "published_human": dt.strftime("%d.%m.%Y"),
+                "is_fresh": age_days <= ISSUE_DAYS,
                 "category": category,
                 "theme": classify_theme(combined),
                 "company": company_name or "",
@@ -742,7 +852,7 @@ def main():
     print("--- Google News конкуренты ---")
     for comp in flat:
         name = comp["name"]
-        query = f'{name} упаковка OR пленка'  # без кавычек, чтобы находило шире
+        query = f'{name} упаковка OR пленка'
         got = fetch_feed(
             google_news_url(query), name, "competitor", query=query,
             company_name=name, holding=comp["_holding"],
@@ -820,7 +930,6 @@ def main():
             "model": "local-fallback",
         }
 
-    # Архив конкурентов за 30 дней
     old_archive = load_existing_archive()
     comp_all = [x for x in all_items if x["category"] == "competitor"] + old_archive
     comp_all = dedupe(comp_all)
